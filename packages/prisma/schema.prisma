@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/client"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  PHOTOGRAPHER
+  SALESMAN
+  PRINTER
+  CLIENT
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String   @db.VarChar(100)
+  username     String   @unique @db.VarChar(50)
+  passwordHash String   @db.VarChar(255)
+  role         Role     @default(CLIENT)
+  createdAt    DateTime @default(now())
+  
+  // İlişkiler
+  printedPhotos  PrintedPhoto[] @relation("PrintedByUser")
+  soldPhotos     SoldPhoto[]    @relation("SoldByUser")
+  openedRegisters CashRegister[] @relation("OpenedByUser")
+  closedRegisters CashRegister[] @relation("ClosedByUser")
+}
+
+model Table {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique @db.VarChar(50)
+  description String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // İlişkiler
+  photos        Photo[]
+  printedPhotos PrintedPhoto[]
+  soldPhotos    SoldPhoto[]
+}
+
+model Photo {
+  id          Int      @id @default(autoincrement())
+  tableId     Int
+  fileName    String   @db.VarChar(255)
+  filePath    String   @db.VarChar(500)
+  fileSize    Int?     // bytes cinsinden
+  mimeType    String?  @db.VarChar(100) // image/jpeg, image/png vb.
+  width       Int?
+  height      Int?
+  createdAt   DateTime @default(now())
+  
+  // İlişkiler
+  table         Table          @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  printedPhotos PrintedPhoto[]
+  soldPhotos    SoldPhoto[]
+}
+
+model PrintedPhoto {
+  id          Int      @id @default(autoincrement())
+  photoId     Int
+  tableId     Int
+  printedAt   DateTime @default(now())
+  printedBy   Int?     // User ID (PRINTER role)
+  quantity    Int      @default(1) // Baskı adedi
+  notes       String?  @db.Text
+  
+  // İlişkiler
+  photo Photo @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  table Table @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  printer User? @relation("PrintedByUser", fields: [printedBy], references: [id])
+}
+
+model SoldPhoto {
+  id          Int      @id @default(autoincrement())
+  photoId     Int
+  tableId     Int
+  cashRegisterId Int
+  soldAt      DateTime @default(now())
+  soldBy      Int?     // User ID (SALESMAN role)
+  quantity    Int      @default(1) // Satış adedi
+  unitPrice   Decimal  @db.Decimal(10, 2) // Birim fiyat
+  totalPrice  Decimal  @db.Decimal(10, 2) // Toplam fiyat (quantity * unitPrice)
+  notes       String?  @db.Text
+  
+  // İlişkiler
+  photo        Photo        @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  table        Table        @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  cashRegister CashRegister @relation(fields: [cashRegisterId], references: [id], onDelete: Cascade)
+  salesman     User?        @relation("SoldByUser", fields: [soldBy], references: [id])
+}
+
+model CashRegister {
+  id          Int      @id @default(autoincrement())
+  date        DateTime @default(now()) // Kasa tarihi
+  openedAt    DateTime @default(now())
+  closedAt    DateTime?
+  openedBy    Int      // User ID (Admin veya Salesman)
+  closedBy    Int?     // User ID
+  initialBalance Decimal @db.Decimal(10, 2) @default(0) // Açılış bakiyesi
+  totalSales  Decimal  @db.Decimal(10, 2) @default(0) // Toplam satış
+  totalCash   Decimal  @db.Decimal(10, 2) @default(0) // Nakit toplam
+  totalCard   Decimal  @db.Decimal(10, 2) @default(0) // Kart toplam
+  closingBalance Decimal? @db.Decimal(10, 2) // Kapanış bakiyesi
+  notes       String?  @db.Text
+  isClosed    Boolean  @default(false)
+  
+  // İlişkiler
+  soldPhotos SoldPhoto[]
+  opener     User     @relation("OpenedByUser", fields: [openedBy], references: [id])
+  closer     User?    @relation("ClosedByUser", fields: [closedBy], references: [id])
+}
+
+

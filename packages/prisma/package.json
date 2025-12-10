@@ -1,0 +1,21 @@
+{
+  "name": "@photo/prisma",
+  "version": "1.0.0",
+  "private": true,
+  "prisma": {
+    "seed": "tsx seed.ts"
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "migrate": "prisma migrate dev",
+    "seed": "tsx seed.ts"
+  },
+  "devDependencies": {
+    "bcryptjs": "^2.4.3",
+    "prisma": "5.15.0",
+    "tsx": "^4.21.0"
+  },
+  "dependencies": {
+    "@prisma/client": "5.15.0"
+  }
+}
