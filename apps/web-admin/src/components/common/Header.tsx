@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
+import { useAuthStore } from '../../store/authStore';
+import { RiLogoutCircleLine } from "react-icons/ri";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const logout = useAuthStore((state) => state.logout);
 
   const menuItems = {
     dashboard: 'Dashboard',
@@ -10,12 +14,18 @@ const Header = () => {
     photos: {
       title: 'Fotoğraflar',
       subItems: {
-        allPhotos: 'Basılan Fotoğraflar',
-        uploadPhoto: 'Satılan Fotoğraflar',
+        photos: 'Fotoğraflar',
+        'printed-photos': 'Basılan Fotoğraflar',
       },
     },
-    register: 'Kasa Kaydı',
+    'cash-registers': 'Kasa Kayıtları',
   };
+
+
+  const handleLogout = () => {
+    logout();
+  };
+
 
   return (
     <header className="bg-gradient-to-r from-blue-600 to-indigo-600 shadow sticky top-0 z-50">
@@ -64,7 +74,14 @@ const Header = () => {
                 </>
               )}
             </div>
+
           ))}
+          <button
+            onClick={handleLogout}
+            className="mt-4 md:mt-0 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition"
+          >
+            <RiLogoutCircleLine />
+          </button>
         </nav>
 
         {/* Mobile Hamburger */}
@@ -93,9 +110,8 @@ const Header = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`md:hidden bg-white border-t shadow-md transition-transform duration-300 ${
-          mobileMenuOpen ? 'translate-y-0' : '-translate-y-full'
-        }`}
+        className={`md:hidden bg-white border-t shadow-md transition-transform duration-300 ${mobileMenuOpen ? 'translate-y-0' : '-translate-y-full'
+          }`}
       >
         <ul className="flex flex-col">
           {Object.entries(menuItems).map(([key, value]) => (
@@ -129,6 +145,7 @@ const Header = () => {
               )}
             </li>
           ))}
+
         </ul>
       </div>
     </header>

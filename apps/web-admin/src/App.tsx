@@ -6,6 +6,10 @@ import Dashboard from "./pages/Dashboard";
 import { User } from "./pages/User";
 import Header from "./components/common/Header";
 import Table from "./pages/Table";
+import Photos from "./pages/Photos";
+import PhotoDetail from "./components/Photos/PhotoDetail";
+import PrintedPhotos from "./pages/PrintedPhotos";
+import CashRegisters from "./pages/CashRegisters";
 
 function App() {
   const hydrate = useAuthStore((state) => state.hydrate);
@@ -50,6 +54,10 @@ function App() {
         <Route path="*" element={<Navigate to={user ? "/dashboard" : "/login"} replace />} />
         <Route path="/users" element={<User />} />
         <Route path="/tables" element={<Table />} />
+        <Route path="/photos" element={<Photos />} />
+        <Route path="/photos/:id" element={<PhotoDetail />} />
+        <Route path="/printed-photos" element={<PrintedPhotos />} />
+        <Route path="/cash-registers" element={<CashRegisters />} />
       </Routes>
     </Router>
     </> 

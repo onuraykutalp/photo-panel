@@ -36,6 +36,8 @@ export interface Photo {
   width: number | null;
   height: number | null;
   createdAt: Date | string;
+  // Satış bilgileri
+  isSold: boolean;
 }
 
 export interface PrintedPhoto {
@@ -46,35 +48,25 @@ export interface PrintedPhoto {
   printedBy: number | null;
   quantity: number;
   notes: string | null;
+  // Satış bilgileri
+  isSold: boolean;
 }
 
-export interface SoldPhoto {
-  id: number;
-  photoId: number;
-  tableId: number;
-  cashRegisterId: number;
-  soldAt: Date | string;
-  soldBy: number | null;
-  quantity: number;
-  unitPrice: number; // Decimal olarak number olarak temsil edilir
-  totalPrice: number;
-  notes: string | null;
-}
+export const PaymentType = {
+  Cash: "Cash",
+  Credit: "Credit",
+} as const;
+export type PaymentType = (typeof PaymentType)[keyof typeof PaymentType];
 
 export interface CashRegister {
   id: number;
-  date: Date | string;
-  openedAt: Date | string;
-  closedAt: Date | string | null;
-  openedBy: number;
-  closedBy: number | null;
-  initialBalance: number;
-  totalSales: number;
-  totalCash: number;
-  totalCard: number;
-  closingBalance: number | null;
+  registerDate: Date | string;
+  soldBy: number;
+  tableId: number;
+  price: number;
+  paymentType: PaymentType;
   notes: string | null;
-  isClosed: boolean;
+  isDayClosed: boolean;
 }
 
 // İlişkili (nested) tipler
@@ -85,26 +77,19 @@ export interface PhotoWithTable extends Photo {
 export interface PhotoWithRelations extends Photo {
   table: Table;
   printedPhotos?: PrintedPhoto[];
-  soldPhotos?: SoldPhoto[];
+  cashRegisters?: CashRegister[];
 }
 
 export interface PrintedPhotoWithRelations extends PrintedPhoto {
-  photo: Photo;
-  table: Table;
+  photo?: Photo;
+  table?: Table;
   printer?: User | null;
 }
 
-export interface SoldPhotoWithRelations extends SoldPhoto {
-  photo: Photo;
-  table: Table;
-  cashRegister: CashRegister;
-  salesman?: User | null;
-}
-
 export interface CashRegisterWithRelations extends CashRegister {
-  soldPhotos?: SoldPhotoWithRelations[];
-  opener: User;
-  closer?: User | null;
+  soldPhotos?: Photo[];
+  soldByUser?: User;
+  table?: Table;
 }
 
 export interface TableWithPhotos extends Table {
@@ -114,6 +99,5 @@ export interface TableWithPhotos extends Table {
 export interface TableWithRelations extends Table {
   photos: Photo[];
   printedPhotos: PrintedPhoto[];
-  soldPhotos: SoldPhoto[];
 }
 

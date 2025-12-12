@@ -34,11 +34,6 @@ export type Photo = $Result.DefaultSelection<Prisma.$PhotoPayload>
  */
 export type PrintedPhoto = $Result.DefaultSelection<Prisma.$PrintedPhotoPayload>
 /**
- * Model SoldPhoto
- * 
- */
-export type SoldPhoto = $Result.DefaultSelection<Prisma.$SoldPhotoPayload>
-/**
  * Model CashRegister
  * 
  */
@@ -58,11 +53,23 @@ export namespace $Enums {
 
 export type Role = (typeof Role)[keyof typeof Role]
 
+
+export const PaymentType: {
+  Cash: 'Cash',
+  Credit: 'Credit'
+};
+
+export type PaymentType = (typeof PaymentType)[keyof typeof PaymentType]
+
 }
 
 export type Role = $Enums.Role
 
 export const Role: typeof $Enums.Role
+
+export type PaymentType = $Enums.PaymentType
+
+export const PaymentType: typeof $Enums.PaymentType
 
 /**
  * ##  Prisma Client ʲˢ
@@ -225,16 +232,6 @@ export class PrismaClient<
     * ```
     */
   get printedPhoto(): Prisma.PrintedPhotoDelegate<ExtArgs>;
-
-  /**
-   * `prisma.soldPhoto`: Exposes CRUD operations for the **SoldPhoto** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more SoldPhotos
-    * const soldPhotos = await prisma.soldPhoto.findMany()
-    * ```
-    */
-  get soldPhoto(): Prisma.SoldPhotoDelegate<ExtArgs>;
 
   /**
    * `prisma.cashRegister`: Exposes CRUD operations for the **CashRegister** model.
@@ -726,7 +723,6 @@ export namespace Prisma {
     Table: 'Table',
     Photo: 'Photo',
     PrintedPhoto: 'PrintedPhoto',
-    SoldPhoto: 'SoldPhoto',
     CashRegister: 'CashRegister'
   };
 
@@ -744,7 +740,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     meta: {
-      modelProps: 'user' | 'table' | 'photo' | 'printedPhoto' | 'soldPhoto' | 'cashRegister'
+      modelProps: 'user' | 'table' | 'photo' | 'printedPhoto' | 'cashRegister'
       txIsolationLevel: Prisma.TransactionIsolationLevel
     },
     model: {
@@ -1012,72 +1008,6 @@ export namespace Prisma {
           }
         }
       }
-      SoldPhoto: {
-        payload: Prisma.$SoldPhotoPayload<ExtArgs>
-        fields: Prisma.SoldPhotoFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.SoldPhotoFindUniqueArgs<ExtArgs>,
-            result: $Utils.PayloadToResult<Prisma.$SoldPhotoPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.SoldPhotoFindUniqueOrThrowArgs<ExtArgs>,
-            result: $Utils.PayloadToResult<Prisma.$SoldPhotoPayload>
-          }
-          findFirst: {
-            args: Prisma.SoldPhotoFindFirstArgs<ExtArgs>,
-            result: $Utils.PayloadToResult<Prisma.$SoldPhotoPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.SoldPhotoFindFirstOrThrowArgs<ExtArgs>,
-            result: $Utils.PayloadToResult<Prisma.$SoldPhotoPayload>
-          }
-          findMany: {
-            args: Prisma.SoldPhotoFindManyArgs<ExtArgs>,
-            result: $Utils.PayloadToResult<Prisma.$SoldPhotoPayload>[]
-          }
-          create: {
-            args: Prisma.SoldPhotoCreateArgs<ExtArgs>,
-            result: $Utils.PayloadToResult<Prisma.$SoldPhotoPayload>
-          }
-          createMany: {
-            args: Prisma.SoldPhotoCreateManyArgs<ExtArgs>,
-            result: Prisma.BatchPayload
-          }
-          delete: {
-            args: Prisma.SoldPhotoDeleteArgs<ExtArgs>,
-            result: $Utils.PayloadToResult<Prisma.$SoldPhotoPayload>
-          }
-          update: {
-            args: Prisma.SoldPhotoUpdateArgs<ExtArgs>,
-            result: $Utils.PayloadToResult<Prisma.$SoldPhotoPayload>
-          }
-          deleteMany: {
-            args: Prisma.SoldPhotoDeleteManyArgs<ExtArgs>,
-            result: Prisma.BatchPayload
-          }
-          updateMany: {
-            args: Prisma.SoldPhotoUpdateManyArgs<ExtArgs>,
-            result: Prisma.BatchPayload
-          }
-          upsert: {
-            args: Prisma.SoldPhotoUpsertArgs<ExtArgs>,
-            result: $Utils.PayloadToResult<Prisma.$SoldPhotoPayload>
-          }
-          aggregate: {
-            args: Prisma.SoldPhotoAggregateArgs<ExtArgs>,
-            result: $Utils.Optional<AggregateSoldPhoto>
-          }
-          groupBy: {
-            args: Prisma.SoldPhotoGroupByArgs<ExtArgs>,
-            result: $Utils.Optional<SoldPhotoGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.SoldPhotoCountArgs<ExtArgs>,
-            result: $Utils.Optional<SoldPhotoCountAggregateOutputType> | number
-          }
-        }
-      }
       CashRegister: {
         payload: Prisma.$CashRegisterPayload<ExtArgs>
         fields: Prisma.CashRegisterFieldRefs
@@ -1305,16 +1235,12 @@ export namespace Prisma {
 
   export type UserCountOutputType = {
     printedPhotos: number
-    soldPhotos: number
-    openedRegisters: number
-    closedRegisters: number
+    cashRegisters: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     printedPhotos?: boolean | UserCountOutputTypeCountPrintedPhotosArgs
-    soldPhotos?: boolean | UserCountOutputTypeCountSoldPhotosArgs
-    openedRegisters?: boolean | UserCountOutputTypeCountOpenedRegistersArgs
-    closedRegisters?: boolean | UserCountOutputTypeCountClosedRegistersArgs
+    cashRegisters?: boolean | UserCountOutputTypeCountCashRegistersArgs
   }
 
   // Custom InputTypes
@@ -1338,21 +1264,7 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
-  export type UserCountOutputTypeCountSoldPhotosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: SoldPhotoWhereInput
-  }
-
-  /**
-   * UserCountOutputType without action
-   */
-  export type UserCountOutputTypeCountOpenedRegistersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: CashRegisterWhereInput
-  }
-
-  /**
-   * UserCountOutputType without action
-   */
-  export type UserCountOutputTypeCountClosedRegistersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserCountOutputTypeCountCashRegistersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CashRegisterWhereInput
   }
 
@@ -1364,13 +1276,13 @@ export namespace Prisma {
   export type TableCountOutputType = {
     photos: number
     printedPhotos: number
-    soldPhotos: number
+    cashRegisters: number
   }
 
   export type TableCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     photos?: boolean | TableCountOutputTypeCountPhotosArgs
     printedPhotos?: boolean | TableCountOutputTypeCountPrintedPhotosArgs
-    soldPhotos?: boolean | TableCountOutputTypeCountSoldPhotosArgs
+    cashRegisters?: boolean | TableCountOutputTypeCountCashRegistersArgs
   }
 
   // Custom InputTypes
@@ -1401,8 +1313,8 @@ export namespace Prisma {
   /**
    * TableCountOutputType without action
    */
-  export type TableCountOutputTypeCountSoldPhotosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: SoldPhotoWhereInput
+  export type TableCountOutputTypeCountCashRegistersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CashRegisterWhereInput
   }
 
 
@@ -1412,12 +1324,12 @@ export namespace Prisma {
 
   export type PhotoCountOutputType = {
     printedPhotos: number
-    soldPhotos: number
+    cashRegisters: number
   }
 
   export type PhotoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     printedPhotos?: boolean | PhotoCountOutputTypeCountPrintedPhotosArgs
-    soldPhotos?: boolean | PhotoCountOutputTypeCountSoldPhotosArgs
+    cashRegisters?: boolean | PhotoCountOutputTypeCountCashRegistersArgs
   }
 
   // Custom InputTypes
@@ -1441,8 +1353,8 @@ export namespace Prisma {
   /**
    * PhotoCountOutputType without action
    */
-  export type PhotoCountOutputTypeCountSoldPhotosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: SoldPhotoWhereInput
+  export type PhotoCountOutputTypeCountCashRegistersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CashRegisterWhereInput
   }
 
 
@@ -1473,7 +1385,7 @@ export namespace Prisma {
    * CashRegisterCountOutputType without action
    */
   export type CashRegisterCountOutputTypeCountSoldPhotosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: SoldPhotoWhereInput
+    where?: PhotoWhereInput
   }
 
 
@@ -1688,9 +1600,7 @@ export namespace Prisma {
     role?: boolean
     createdAt?: boolean
     printedPhotos?: boolean | User$printedPhotosArgs<ExtArgs>
-    soldPhotos?: boolean | User$soldPhotosArgs<ExtArgs>
-    openedRegisters?: boolean | User$openedRegistersArgs<ExtArgs>
-    closedRegisters?: boolean | User$closedRegistersArgs<ExtArgs>
+    cashRegisters?: boolean | User$cashRegistersArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -1706,9 +1616,7 @@ export namespace Prisma {
 
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     printedPhotos?: boolean | User$printedPhotosArgs<ExtArgs>
-    soldPhotos?: boolean | User$soldPhotosArgs<ExtArgs>
-    openedRegisters?: boolean | User$openedRegistersArgs<ExtArgs>
-    closedRegisters?: boolean | User$closedRegistersArgs<ExtArgs>
+    cashRegisters?: boolean | User$cashRegistersArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -1716,9 +1624,7 @@ export namespace Prisma {
     name: "User"
     objects: {
       printedPhotos: Prisma.$PrintedPhotoPayload<ExtArgs>[]
-      soldPhotos: Prisma.$SoldPhotoPayload<ExtArgs>[]
-      openedRegisters: Prisma.$CashRegisterPayload<ExtArgs>[]
-      closedRegisters: Prisma.$CashRegisterPayload<ExtArgs>[]
+      cashRegisters: Prisma.$CashRegisterPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -2093,11 +1999,7 @@ export namespace Prisma {
 
     printedPhotos<T extends User$printedPhotosArgs<ExtArgs> = {}>(args?: Subset<T, User$printedPhotosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PrintedPhotoPayload<ExtArgs>, T, 'findMany'> | Null>;
 
-    soldPhotos<T extends User$soldPhotosArgs<ExtArgs> = {}>(args?: Subset<T, User$soldPhotosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SoldPhotoPayload<ExtArgs>, T, 'findMany'> | Null>;
-
-    openedRegisters<T extends User$openedRegistersArgs<ExtArgs> = {}>(args?: Subset<T, User$openedRegistersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CashRegisterPayload<ExtArgs>, T, 'findMany'> | Null>;
-
-    closedRegisters<T extends User$closedRegistersArgs<ExtArgs> = {}>(args?: Subset<T, User$closedRegistersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CashRegisterPayload<ExtArgs>, T, 'findMany'> | Null>;
+    cashRegisters<T extends User$cashRegistersArgs<ExtArgs> = {}>(args?: Subset<T, User$cashRegistersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CashRegisterPayload<ExtArgs>, T, 'findMany'> | Null>;
 
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2452,49 +2354,9 @@ export namespace Prisma {
   }
 
   /**
-   * User.soldPhotos
+   * User.cashRegisters
    */
-  export type User$soldPhotosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SoldPhoto
-     */
-    select?: SoldPhotoSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SoldPhotoInclude<ExtArgs> | null
-    where?: SoldPhotoWhereInput
-    orderBy?: SoldPhotoOrderByWithRelationInput | SoldPhotoOrderByWithRelationInput[]
-    cursor?: SoldPhotoWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: SoldPhotoScalarFieldEnum | SoldPhotoScalarFieldEnum[]
-  }
-
-  /**
-   * User.openedRegisters
-   */
-  export type User$openedRegistersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the CashRegister
-     */
-    select?: CashRegisterSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CashRegisterInclude<ExtArgs> | null
-    where?: CashRegisterWhereInput
-    orderBy?: CashRegisterOrderByWithRelationInput | CashRegisterOrderByWithRelationInput[]
-    cursor?: CashRegisterWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: CashRegisterScalarFieldEnum | CashRegisterScalarFieldEnum[]
-  }
-
-  /**
-   * User.closedRegisters
-   */
-  export type User$closedRegistersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type User$cashRegistersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the CashRegister
      */
@@ -2726,7 +2588,7 @@ export namespace Prisma {
     updatedAt?: boolean
     photos?: boolean | Table$photosArgs<ExtArgs>
     printedPhotos?: boolean | Table$printedPhotosArgs<ExtArgs>
-    soldPhotos?: boolean | Table$soldPhotosArgs<ExtArgs>
+    cashRegisters?: boolean | Table$cashRegistersArgs<ExtArgs>
     _count?: boolean | TableCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["table"]>
 
@@ -2742,7 +2604,7 @@ export namespace Prisma {
   export type TableInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     photos?: boolean | Table$photosArgs<ExtArgs>
     printedPhotos?: boolean | Table$printedPhotosArgs<ExtArgs>
-    soldPhotos?: boolean | Table$soldPhotosArgs<ExtArgs>
+    cashRegisters?: boolean | Table$cashRegistersArgs<ExtArgs>
     _count?: boolean | TableCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -2751,7 +2613,7 @@ export namespace Prisma {
     objects: {
       photos: Prisma.$PhotoPayload<ExtArgs>[]
       printedPhotos: Prisma.$PrintedPhotoPayload<ExtArgs>[]
-      soldPhotos: Prisma.$SoldPhotoPayload<ExtArgs>[]
+      cashRegisters: Prisma.$CashRegisterPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -3127,7 +2989,7 @@ export namespace Prisma {
 
     printedPhotos<T extends Table$printedPhotosArgs<ExtArgs> = {}>(args?: Subset<T, Table$printedPhotosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PrintedPhotoPayload<ExtArgs>, T, 'findMany'> | Null>;
 
-    soldPhotos<T extends Table$soldPhotosArgs<ExtArgs> = {}>(args?: Subset<T, Table$soldPhotosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SoldPhotoPayload<ExtArgs>, T, 'findMany'> | Null>;
+    cashRegisters<T extends Table$cashRegistersArgs<ExtArgs> = {}>(args?: Subset<T, Table$cashRegistersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CashRegisterPayload<ExtArgs>, T, 'findMany'> | Null>;
 
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -3501,23 +3363,23 @@ export namespace Prisma {
   }
 
   /**
-   * Table.soldPhotos
+   * Table.cashRegisters
    */
-  export type Table$soldPhotosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Table$cashRegistersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the SoldPhoto
+     * Select specific fields to fetch from the CashRegister
      */
-    select?: SoldPhotoSelect<ExtArgs> | null
+    select?: CashRegisterSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SoldPhotoInclude<ExtArgs> | null
-    where?: SoldPhotoWhereInput
-    orderBy?: SoldPhotoOrderByWithRelationInput | SoldPhotoOrderByWithRelationInput[]
-    cursor?: SoldPhotoWhereUniqueInput
+    include?: CashRegisterInclude<ExtArgs> | null
+    where?: CashRegisterWhereInput
+    orderBy?: CashRegisterOrderByWithRelationInput | CashRegisterOrderByWithRelationInput[]
+    cursor?: CashRegisterWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: SoldPhotoScalarFieldEnum | SoldPhotoScalarFieldEnum[]
+    distinct?: CashRegisterScalarFieldEnum | CashRegisterScalarFieldEnum[]
   }
 
   /**
@@ -3573,6 +3435,7 @@ export namespace Prisma {
     width: number | null
     height: number | null
     createdAt: Date | null
+    isSold: boolean | null
   }
 
   export type PhotoMaxAggregateOutputType = {
@@ -3585,6 +3448,7 @@ export namespace Prisma {
     width: number | null
     height: number | null
     createdAt: Date | null
+    isSold: boolean | null
   }
 
   export type PhotoCountAggregateOutputType = {
@@ -3597,6 +3461,7 @@ export namespace Prisma {
     width: number
     height: number
     createdAt: number
+    isSold: number
     _all: number
   }
 
@@ -3627,6 +3492,7 @@ export namespace Prisma {
     width?: true
     height?: true
     createdAt?: true
+    isSold?: true
   }
 
   export type PhotoMaxAggregateInputType = {
@@ -3639,6 +3505,7 @@ export namespace Prisma {
     width?: true
     height?: true
     createdAt?: true
+    isSold?: true
   }
 
   export type PhotoCountAggregateInputType = {
@@ -3651,6 +3518,7 @@ export namespace Prisma {
     width?: true
     height?: true
     createdAt?: true
+    isSold?: true
     _all?: true
   }
 
@@ -3750,6 +3618,7 @@ export namespace Prisma {
     width: number | null
     height: number | null
     createdAt: Date
+    isSold: boolean
     _count: PhotoCountAggregateOutputType | null
     _avg: PhotoAvgAggregateOutputType | null
     _sum: PhotoSumAggregateOutputType | null
@@ -3781,9 +3650,10 @@ export namespace Prisma {
     width?: boolean
     height?: boolean
     createdAt?: boolean
+    isSold?: boolean
     table?: boolean | TableDefaultArgs<ExtArgs>
     printedPhotos?: boolean | Photo$printedPhotosArgs<ExtArgs>
-    soldPhotos?: boolean | Photo$soldPhotosArgs<ExtArgs>
+    cashRegisters?: boolean | Photo$cashRegistersArgs<ExtArgs>
     _count?: boolean | PhotoCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["photo"]>
 
@@ -3798,12 +3668,13 @@ export namespace Prisma {
     width?: boolean
     height?: boolean
     createdAt?: boolean
+    isSold?: boolean
   }
 
   export type PhotoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     table?: boolean | TableDefaultArgs<ExtArgs>
     printedPhotos?: boolean | Photo$printedPhotosArgs<ExtArgs>
-    soldPhotos?: boolean | Photo$soldPhotosArgs<ExtArgs>
+    cashRegisters?: boolean | Photo$cashRegistersArgs<ExtArgs>
     _count?: boolean | PhotoCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -3812,7 +3683,7 @@ export namespace Prisma {
     objects: {
       table: Prisma.$TablePayload<ExtArgs>
       printedPhotos: Prisma.$PrintedPhotoPayload<ExtArgs>[]
-      soldPhotos: Prisma.$SoldPhotoPayload<ExtArgs>[]
+      cashRegisters: Prisma.$CashRegisterPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -3824,6 +3695,7 @@ export namespace Prisma {
       width: number | null
       height: number | null
       createdAt: Date
+      isSold: boolean
     }, ExtArgs["result"]["photo"]>
     composites: {}
   }
@@ -4192,7 +4064,7 @@ export namespace Prisma {
 
     printedPhotos<T extends Photo$printedPhotosArgs<ExtArgs> = {}>(args?: Subset<T, Photo$printedPhotosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PrintedPhotoPayload<ExtArgs>, T, 'findMany'> | Null>;
 
-    soldPhotos<T extends Photo$soldPhotosArgs<ExtArgs> = {}>(args?: Subset<T, Photo$soldPhotosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SoldPhotoPayload<ExtArgs>, T, 'findMany'> | Null>;
+    cashRegisters<T extends Photo$cashRegistersArgs<ExtArgs> = {}>(args?: Subset<T, Photo$cashRegistersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CashRegisterPayload<ExtArgs>, T, 'findMany'> | Null>;
 
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -4231,6 +4103,7 @@ export namespace Prisma {
     readonly width: FieldRef<"Photo", 'Int'>
     readonly height: FieldRef<"Photo", 'Int'>
     readonly createdAt: FieldRef<"Photo", 'DateTime'>
+    readonly isSold: FieldRef<"Photo", 'Boolean'>
   }
     
 
@@ -4550,23 +4423,23 @@ export namespace Prisma {
   }
 
   /**
-   * Photo.soldPhotos
+   * Photo.cashRegisters
    */
-  export type Photo$soldPhotosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Photo$cashRegistersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the SoldPhoto
+     * Select specific fields to fetch from the CashRegister
      */
-    select?: SoldPhotoSelect<ExtArgs> | null
+    select?: CashRegisterSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SoldPhotoInclude<ExtArgs> | null
-    where?: SoldPhotoWhereInput
-    orderBy?: SoldPhotoOrderByWithRelationInput | SoldPhotoOrderByWithRelationInput[]
-    cursor?: SoldPhotoWhereUniqueInput
+    include?: CashRegisterInclude<ExtArgs> | null
+    where?: CashRegisterWhereInput
+    orderBy?: CashRegisterOrderByWithRelationInput | CashRegisterOrderByWithRelationInput[]
+    cursor?: CashRegisterWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: SoldPhotoScalarFieldEnum | SoldPhotoScalarFieldEnum[]
+    distinct?: CashRegisterScalarFieldEnum | CashRegisterScalarFieldEnum[]
   }
 
   /**
@@ -4620,6 +4493,7 @@ export namespace Prisma {
     printedBy: number | null
     quantity: number | null
     notes: string | null
+    isSold: boolean | null
   }
 
   export type PrintedPhotoMaxAggregateOutputType = {
@@ -4630,6 +4504,7 @@ export namespace Prisma {
     printedBy: number | null
     quantity: number | null
     notes: string | null
+    isSold: boolean | null
   }
 
   export type PrintedPhotoCountAggregateOutputType = {
@@ -4640,6 +4515,7 @@ export namespace Prisma {
     printedBy: number
     quantity: number
     notes: number
+    isSold: number
     _all: number
   }
 
@@ -4668,6 +4544,7 @@ export namespace Prisma {
     printedBy?: true
     quantity?: true
     notes?: true
+    isSold?: true
   }
 
   export type PrintedPhotoMaxAggregateInputType = {
@@ -4678,6 +4555,7 @@ export namespace Prisma {
     printedBy?: true
     quantity?: true
     notes?: true
+    isSold?: true
   }
 
   export type PrintedPhotoCountAggregateInputType = {
@@ -4688,6 +4566,7 @@ export namespace Prisma {
     printedBy?: true
     quantity?: true
     notes?: true
+    isSold?: true
     _all?: true
   }
 
@@ -4785,6 +4664,7 @@ export namespace Prisma {
     printedBy: number | null
     quantity: number
     notes: string | null
+    isSold: boolean
     _count: PrintedPhotoCountAggregateOutputType | null
     _avg: PrintedPhotoAvgAggregateOutputType | null
     _sum: PrintedPhotoSumAggregateOutputType | null
@@ -4814,6 +4694,7 @@ export namespace Prisma {
     printedBy?: boolean
     quantity?: boolean
     notes?: boolean
+    isSold?: boolean
     photo?: boolean | PhotoDefaultArgs<ExtArgs>
     table?: boolean | TableDefaultArgs<ExtArgs>
     printer?: boolean | PrintedPhoto$printerArgs<ExtArgs>
@@ -4828,6 +4709,7 @@ export namespace Prisma {
     printedBy?: boolean
     quantity?: boolean
     notes?: boolean
+    isSold?: boolean
   }
 
   export type PrintedPhotoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4851,6 +4733,7 @@ export namespace Prisma {
       printedBy: number | null
       quantity: number
       notes: string | null
+      isSold: boolean
     }, ExtArgs["result"]["printedPhoto"]>
     composites: {}
   }
@@ -5256,6 +5139,7 @@ export namespace Prisma {
     readonly printedBy: FieldRef<"PrintedPhoto", 'Int'>
     readonly quantity: FieldRef<"PrintedPhoto", 'Int'>
     readonly notes: FieldRef<"PrintedPhoto", 'String'>
+    readonly isSold: FieldRef<"PrintedPhoto", 'Boolean'>
   }
     
 
@@ -5585,1056 +5469,6 @@ export namespace Prisma {
 
 
   /**
-   * Model SoldPhoto
-   */
-
-  export type AggregateSoldPhoto = {
-    _count: SoldPhotoCountAggregateOutputType | null
-    _avg: SoldPhotoAvgAggregateOutputType | null
-    _sum: SoldPhotoSumAggregateOutputType | null
-    _min: SoldPhotoMinAggregateOutputType | null
-    _max: SoldPhotoMaxAggregateOutputType | null
-  }
-
-  export type SoldPhotoAvgAggregateOutputType = {
-    id: number | null
-    photoId: number | null
-    tableId: number | null
-    cashRegisterId: number | null
-    soldBy: number | null
-    quantity: number | null
-    unitPrice: Decimal | null
-    totalPrice: Decimal | null
-  }
-
-  export type SoldPhotoSumAggregateOutputType = {
-    id: number | null
-    photoId: number | null
-    tableId: number | null
-    cashRegisterId: number | null
-    soldBy: number | null
-    quantity: number | null
-    unitPrice: Decimal | null
-    totalPrice: Decimal | null
-  }
-
-  export type SoldPhotoMinAggregateOutputType = {
-    id: number | null
-    photoId: number | null
-    tableId: number | null
-    cashRegisterId: number | null
-    soldAt: Date | null
-    soldBy: number | null
-    quantity: number | null
-    unitPrice: Decimal | null
-    totalPrice: Decimal | null
-    notes: string | null
-  }
-
-  export type SoldPhotoMaxAggregateOutputType = {
-    id: number | null
-    photoId: number | null
-    tableId: number | null
-    cashRegisterId: number | null
-    soldAt: Date | null
-    soldBy: number | null
-    quantity: number | null
-    unitPrice: Decimal | null
-    totalPrice: Decimal | null
-    notes: string | null
-  }
-
-  export type SoldPhotoCountAggregateOutputType = {
-    id: number
-    photoId: number
-    tableId: number
-    cashRegisterId: number
-    soldAt: number
-    soldBy: number
-    quantity: number
-    unitPrice: number
-    totalPrice: number
-    notes: number
-    _all: number
-  }
-
-
-  export type SoldPhotoAvgAggregateInputType = {
-    id?: true
-    photoId?: true
-    tableId?: true
-    cashRegisterId?: true
-    soldBy?: true
-    quantity?: true
-    unitPrice?: true
-    totalPrice?: true
-  }
-
-  export type SoldPhotoSumAggregateInputType = {
-    id?: true
-    photoId?: true
-    tableId?: true
-    cashRegisterId?: true
-    soldBy?: true
-    quantity?: true
-    unitPrice?: true
-    totalPrice?: true
-  }
-
-  export type SoldPhotoMinAggregateInputType = {
-    id?: true
-    photoId?: true
-    tableId?: true
-    cashRegisterId?: true
-    soldAt?: true
-    soldBy?: true
-    quantity?: true
-    unitPrice?: true
-    totalPrice?: true
-    notes?: true
-  }
-
-  export type SoldPhotoMaxAggregateInputType = {
-    id?: true
-    photoId?: true
-    tableId?: true
-    cashRegisterId?: true
-    soldAt?: true
-    soldBy?: true
-    quantity?: true
-    unitPrice?: true
-    totalPrice?: true
-    notes?: true
-  }
-
-  export type SoldPhotoCountAggregateInputType = {
-    id?: true
-    photoId?: true
-    tableId?: true
-    cashRegisterId?: true
-    soldAt?: true
-    soldBy?: true
-    quantity?: true
-    unitPrice?: true
-    totalPrice?: true
-    notes?: true
-    _all?: true
-  }
-
-  export type SoldPhotoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which SoldPhoto to aggregate.
-     */
-    where?: SoldPhotoWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of SoldPhotos to fetch.
-     */
-    orderBy?: SoldPhotoOrderByWithRelationInput | SoldPhotoOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: SoldPhotoWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` SoldPhotos from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` SoldPhotos.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned SoldPhotos
-    **/
-    _count?: true | SoldPhotoCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: SoldPhotoAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: SoldPhotoSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: SoldPhotoMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: SoldPhotoMaxAggregateInputType
-  }
-
-  export type GetSoldPhotoAggregateType<T extends SoldPhotoAggregateArgs> = {
-        [P in keyof T & keyof AggregateSoldPhoto]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateSoldPhoto[P]>
-      : GetScalarType<T[P], AggregateSoldPhoto[P]>
-  }
-
-
-
-
-  export type SoldPhotoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: SoldPhotoWhereInput
-    orderBy?: SoldPhotoOrderByWithAggregationInput | SoldPhotoOrderByWithAggregationInput[]
-    by: SoldPhotoScalarFieldEnum[] | SoldPhotoScalarFieldEnum
-    having?: SoldPhotoScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: SoldPhotoCountAggregateInputType | true
-    _avg?: SoldPhotoAvgAggregateInputType
-    _sum?: SoldPhotoSumAggregateInputType
-    _min?: SoldPhotoMinAggregateInputType
-    _max?: SoldPhotoMaxAggregateInputType
-  }
-
-  export type SoldPhotoGroupByOutputType = {
-    id: number
-    photoId: number
-    tableId: number
-    cashRegisterId: number
-    soldAt: Date
-    soldBy: number | null
-    quantity: number
-    unitPrice: Decimal
-    totalPrice: Decimal
-    notes: string | null
-    _count: SoldPhotoCountAggregateOutputType | null
-    _avg: SoldPhotoAvgAggregateOutputType | null
-    _sum: SoldPhotoSumAggregateOutputType | null
-    _min: SoldPhotoMinAggregateOutputType | null
-    _max: SoldPhotoMaxAggregateOutputType | null
-  }
-
-  type GetSoldPhotoGroupByPayload<T extends SoldPhotoGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<SoldPhotoGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof SoldPhotoGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], SoldPhotoGroupByOutputType[P]>
-            : GetScalarType<T[P], SoldPhotoGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type SoldPhotoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    photoId?: boolean
-    tableId?: boolean
-    cashRegisterId?: boolean
-    soldAt?: boolean
-    soldBy?: boolean
-    quantity?: boolean
-    unitPrice?: boolean
-    totalPrice?: boolean
-    notes?: boolean
-    photo?: boolean | PhotoDefaultArgs<ExtArgs>
-    table?: boolean | TableDefaultArgs<ExtArgs>
-    cashRegister?: boolean | CashRegisterDefaultArgs<ExtArgs>
-    salesman?: boolean | SoldPhoto$salesmanArgs<ExtArgs>
-  }, ExtArgs["result"]["soldPhoto"]>
-
-
-  export type SoldPhotoSelectScalar = {
-    id?: boolean
-    photoId?: boolean
-    tableId?: boolean
-    cashRegisterId?: boolean
-    soldAt?: boolean
-    soldBy?: boolean
-    quantity?: boolean
-    unitPrice?: boolean
-    totalPrice?: boolean
-    notes?: boolean
-  }
-
-  export type SoldPhotoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    photo?: boolean | PhotoDefaultArgs<ExtArgs>
-    table?: boolean | TableDefaultArgs<ExtArgs>
-    cashRegister?: boolean | CashRegisterDefaultArgs<ExtArgs>
-    salesman?: boolean | SoldPhoto$salesmanArgs<ExtArgs>
-  }
-
-  export type $SoldPhotoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "SoldPhoto"
-    objects: {
-      photo: Prisma.$PhotoPayload<ExtArgs>
-      table: Prisma.$TablePayload<ExtArgs>
-      cashRegister: Prisma.$CashRegisterPayload<ExtArgs>
-      salesman: Prisma.$UserPayload<ExtArgs> | null
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: number
-      photoId: number
-      tableId: number
-      cashRegisterId: number
-      soldAt: Date
-      soldBy: number | null
-      quantity: number
-      unitPrice: Prisma.Decimal
-      totalPrice: Prisma.Decimal
-      notes: string | null
-    }, ExtArgs["result"]["soldPhoto"]>
-    composites: {}
-  }
-
-  type SoldPhotoGetPayload<S extends boolean | null | undefined | SoldPhotoDefaultArgs> = $Result.GetResult<Prisma.$SoldPhotoPayload, S>
-
-  type SoldPhotoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<SoldPhotoFindManyArgs, 'select' | 'include' | 'distinct'> & {
-      select?: SoldPhotoCountAggregateInputType | true
-    }
-
-  export interface SoldPhotoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SoldPhoto'], meta: { name: 'SoldPhoto' } }
-    /**
-     * Find zero or one SoldPhoto that matches the filter.
-     * @param {SoldPhotoFindUniqueArgs} args - Arguments to find a SoldPhoto
-     * @example
-     * // Get one SoldPhoto
-     * const soldPhoto = await prisma.soldPhoto.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-    **/
-    findUnique<T extends SoldPhotoFindUniqueArgs<ExtArgs>>(
-      args: SelectSubset<T, SoldPhotoFindUniqueArgs<ExtArgs>>
-    ): Prisma__SoldPhotoClient<$Result.GetResult<Prisma.$SoldPhotoPayload<ExtArgs>, T, 'findUnique'> | null, null, ExtArgs>
-
-    /**
-     * Find one SoldPhoto that matches the filter or throw an error with `error.code='P2025'` 
-     * if no matches were found.
-     * @param {SoldPhotoFindUniqueOrThrowArgs} args - Arguments to find a SoldPhoto
-     * @example
-     * // Get one SoldPhoto
-     * const soldPhoto = await prisma.soldPhoto.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-    **/
-    findUniqueOrThrow<T extends SoldPhotoFindUniqueOrThrowArgs<ExtArgs>>(
-      args?: SelectSubset<T, SoldPhotoFindUniqueOrThrowArgs<ExtArgs>>
-    ): Prisma__SoldPhotoClient<$Result.GetResult<Prisma.$SoldPhotoPayload<ExtArgs>, T, 'findUniqueOrThrow'>, never, ExtArgs>
-
-    /**
-     * Find the first SoldPhoto that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {SoldPhotoFindFirstArgs} args - Arguments to find a SoldPhoto
-     * @example
-     * // Get one SoldPhoto
-     * const soldPhoto = await prisma.soldPhoto.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-    **/
-    findFirst<T extends SoldPhotoFindFirstArgs<ExtArgs>>(
-      args?: SelectSubset<T, SoldPhotoFindFirstArgs<ExtArgs>>
-    ): Prisma__SoldPhotoClient<$Result.GetResult<Prisma.$SoldPhotoPayload<ExtArgs>, T, 'findFirst'> | null, null, ExtArgs>
-
-    /**
-     * Find the first SoldPhoto that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {SoldPhotoFindFirstOrThrowArgs} args - Arguments to find a SoldPhoto
-     * @example
-     * // Get one SoldPhoto
-     * const soldPhoto = await prisma.soldPhoto.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-    **/
-    findFirstOrThrow<T extends SoldPhotoFindFirstOrThrowArgs<ExtArgs>>(
-      args?: SelectSubset<T, SoldPhotoFindFirstOrThrowArgs<ExtArgs>>
-    ): Prisma__SoldPhotoClient<$Result.GetResult<Prisma.$SoldPhotoPayload<ExtArgs>, T, 'findFirstOrThrow'>, never, ExtArgs>
-
-    /**
-     * Find zero or more SoldPhotos that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {SoldPhotoFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all SoldPhotos
-     * const soldPhotos = await prisma.soldPhoto.findMany()
-     * 
-     * // Get first 10 SoldPhotos
-     * const soldPhotos = await prisma.soldPhoto.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const soldPhotoWithIdOnly = await prisma.soldPhoto.findMany({ select: { id: true } })
-     * 
-    **/
-    findMany<T extends SoldPhotoFindManyArgs<ExtArgs>>(
-      args?: SelectSubset<T, SoldPhotoFindManyArgs<ExtArgs>>
-    ): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SoldPhotoPayload<ExtArgs>, T, 'findMany'>>
-
-    /**
-     * Create a SoldPhoto.
-     * @param {SoldPhotoCreateArgs} args - Arguments to create a SoldPhoto.
-     * @example
-     * // Create one SoldPhoto
-     * const SoldPhoto = await prisma.soldPhoto.create({
-     *   data: {
-     *     // ... data to create a SoldPhoto
-     *   }
-     * })
-     * 
-    **/
-    create<T extends SoldPhotoCreateArgs<ExtArgs>>(
-      args: SelectSubset<T, SoldPhotoCreateArgs<ExtArgs>>
-    ): Prisma__SoldPhotoClient<$Result.GetResult<Prisma.$SoldPhotoPayload<ExtArgs>, T, 'create'>, never, ExtArgs>
-
-    /**
-     * Create many SoldPhotos.
-     * @param {SoldPhotoCreateManyArgs} args - Arguments to create many SoldPhotos.
-     * @example
-     * // Create many SoldPhotos
-     * const soldPhoto = await prisma.soldPhoto.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-    **/
-    createMany<T extends SoldPhotoCreateManyArgs<ExtArgs>>(
-      args?: SelectSubset<T, SoldPhotoCreateManyArgs<ExtArgs>>
-    ): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Delete a SoldPhoto.
-     * @param {SoldPhotoDeleteArgs} args - Arguments to delete one SoldPhoto.
-     * @example
-     * // Delete one SoldPhoto
-     * const SoldPhoto = await prisma.soldPhoto.delete({
-     *   where: {
-     *     // ... filter to delete one SoldPhoto
-     *   }
-     * })
-     * 
-    **/
-    delete<T extends SoldPhotoDeleteArgs<ExtArgs>>(
-      args: SelectSubset<T, SoldPhotoDeleteArgs<ExtArgs>>
-    ): Prisma__SoldPhotoClient<$Result.GetResult<Prisma.$SoldPhotoPayload<ExtArgs>, T, 'delete'>, never, ExtArgs>
-
-    /**
-     * Update one SoldPhoto.
-     * @param {SoldPhotoUpdateArgs} args - Arguments to update one SoldPhoto.
-     * @example
-     * // Update one SoldPhoto
-     * const soldPhoto = await prisma.soldPhoto.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-    **/
-    update<T extends SoldPhotoUpdateArgs<ExtArgs>>(
-      args: SelectSubset<T, SoldPhotoUpdateArgs<ExtArgs>>
-    ): Prisma__SoldPhotoClient<$Result.GetResult<Prisma.$SoldPhotoPayload<ExtArgs>, T, 'update'>, never, ExtArgs>
-
-    /**
-     * Delete zero or more SoldPhotos.
-     * @param {SoldPhotoDeleteManyArgs} args - Arguments to filter SoldPhotos to delete.
-     * @example
-     * // Delete a few SoldPhotos
-     * const { count } = await prisma.soldPhoto.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-    **/
-    deleteMany<T extends SoldPhotoDeleteManyArgs<ExtArgs>>(
-      args?: SelectSubset<T, SoldPhotoDeleteManyArgs<ExtArgs>>
-    ): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more SoldPhotos.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {SoldPhotoUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many SoldPhotos
-     * const soldPhoto = await prisma.soldPhoto.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-    **/
-    updateMany<T extends SoldPhotoUpdateManyArgs<ExtArgs>>(
-      args: SelectSubset<T, SoldPhotoUpdateManyArgs<ExtArgs>>
-    ): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create or update one SoldPhoto.
-     * @param {SoldPhotoUpsertArgs} args - Arguments to update or create a SoldPhoto.
-     * @example
-     * // Update or create a SoldPhoto
-     * const soldPhoto = await prisma.soldPhoto.upsert({
-     *   create: {
-     *     // ... data to create a SoldPhoto
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the SoldPhoto we want to update
-     *   }
-     * })
-    **/
-    upsert<T extends SoldPhotoUpsertArgs<ExtArgs>>(
-      args: SelectSubset<T, SoldPhotoUpsertArgs<ExtArgs>>
-    ): Prisma__SoldPhotoClient<$Result.GetResult<Prisma.$SoldPhotoPayload<ExtArgs>, T, 'upsert'>, never, ExtArgs>
-
-    /**
-     * Count the number of SoldPhotos.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {SoldPhotoCountArgs} args - Arguments to filter SoldPhotos to count.
-     * @example
-     * // Count the number of SoldPhotos
-     * const count = await prisma.soldPhoto.count({
-     *   where: {
-     *     // ... the filter for the SoldPhotos we want to count
-     *   }
-     * })
-    **/
-    count<T extends SoldPhotoCountArgs>(
-      args?: Subset<T, SoldPhotoCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], SoldPhotoCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a SoldPhoto.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {SoldPhotoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends SoldPhotoAggregateArgs>(args: Subset<T, SoldPhotoAggregateArgs>): Prisma.PrismaPromise<GetSoldPhotoAggregateType<T>>
-
-    /**
-     * Group by SoldPhoto.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {SoldPhotoGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends SoldPhotoGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: SoldPhotoGroupByArgs['orderBy'] }
-        : { orderBy?: SoldPhotoGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, SoldPhotoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSoldPhotoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the SoldPhoto model
-   */
-  readonly fields: SoldPhotoFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for SoldPhoto.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__SoldPhotoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: 'PrismaPromise';
-
-    photo<T extends PhotoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PhotoDefaultArgs<ExtArgs>>): Prisma__PhotoClient<$Result.GetResult<Prisma.$PhotoPayload<ExtArgs>, T, 'findUniqueOrThrow'> | Null, Null, ExtArgs>;
-
-    table<T extends TableDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TableDefaultArgs<ExtArgs>>): Prisma__TableClient<$Result.GetResult<Prisma.$TablePayload<ExtArgs>, T, 'findUniqueOrThrow'> | Null, Null, ExtArgs>;
-
-    cashRegister<T extends CashRegisterDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CashRegisterDefaultArgs<ExtArgs>>): Prisma__CashRegisterClient<$Result.GetResult<Prisma.$CashRegisterPayload<ExtArgs>, T, 'findUniqueOrThrow'> | Null, Null, ExtArgs>;
-
-    salesman<T extends SoldPhoto$salesmanArgs<ExtArgs> = {}>(args?: Subset<T, SoldPhoto$salesmanArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'findUniqueOrThrow'> | null, null, ExtArgs>;
-
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>;
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>;
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>;
-  }
-
-
-
-  /**
-   * Fields of the SoldPhoto model
-   */ 
-  interface SoldPhotoFieldRefs {
-    readonly id: FieldRef<"SoldPhoto", 'Int'>
-    readonly photoId: FieldRef<"SoldPhoto", 'Int'>
-    readonly tableId: FieldRef<"SoldPhoto", 'Int'>
-    readonly cashRegisterId: FieldRef<"SoldPhoto", 'Int'>
-    readonly soldAt: FieldRef<"SoldPhoto", 'DateTime'>
-    readonly soldBy: FieldRef<"SoldPhoto", 'Int'>
-    readonly quantity: FieldRef<"SoldPhoto", 'Int'>
-    readonly unitPrice: FieldRef<"SoldPhoto", 'Decimal'>
-    readonly totalPrice: FieldRef<"SoldPhoto", 'Decimal'>
-    readonly notes: FieldRef<"SoldPhoto", 'String'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * SoldPhoto findUnique
-   */
-  export type SoldPhotoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SoldPhoto
-     */
-    select?: SoldPhotoSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SoldPhotoInclude<ExtArgs> | null
-    /**
-     * Filter, which SoldPhoto to fetch.
-     */
-    where: SoldPhotoWhereUniqueInput
-  }
-
-  /**
-   * SoldPhoto findUniqueOrThrow
-   */
-  export type SoldPhotoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SoldPhoto
-     */
-    select?: SoldPhotoSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SoldPhotoInclude<ExtArgs> | null
-    /**
-     * Filter, which SoldPhoto to fetch.
-     */
-    where: SoldPhotoWhereUniqueInput
-  }
-
-  /**
-   * SoldPhoto findFirst
-   */
-  export type SoldPhotoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SoldPhoto
-     */
-    select?: SoldPhotoSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SoldPhotoInclude<ExtArgs> | null
-    /**
-     * Filter, which SoldPhoto to fetch.
-     */
-    where?: SoldPhotoWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of SoldPhotos to fetch.
-     */
-    orderBy?: SoldPhotoOrderByWithRelationInput | SoldPhotoOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for SoldPhotos.
-     */
-    cursor?: SoldPhotoWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` SoldPhotos from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` SoldPhotos.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of SoldPhotos.
-     */
-    distinct?: SoldPhotoScalarFieldEnum | SoldPhotoScalarFieldEnum[]
-  }
-
-  /**
-   * SoldPhoto findFirstOrThrow
-   */
-  export type SoldPhotoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SoldPhoto
-     */
-    select?: SoldPhotoSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SoldPhotoInclude<ExtArgs> | null
-    /**
-     * Filter, which SoldPhoto to fetch.
-     */
-    where?: SoldPhotoWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of SoldPhotos to fetch.
-     */
-    orderBy?: SoldPhotoOrderByWithRelationInput | SoldPhotoOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for SoldPhotos.
-     */
-    cursor?: SoldPhotoWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` SoldPhotos from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` SoldPhotos.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of SoldPhotos.
-     */
-    distinct?: SoldPhotoScalarFieldEnum | SoldPhotoScalarFieldEnum[]
-  }
-
-  /**
-   * SoldPhoto findMany
-   */
-  export type SoldPhotoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SoldPhoto
-     */
-    select?: SoldPhotoSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SoldPhotoInclude<ExtArgs> | null
-    /**
-     * Filter, which SoldPhotos to fetch.
-     */
-    where?: SoldPhotoWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of SoldPhotos to fetch.
-     */
-    orderBy?: SoldPhotoOrderByWithRelationInput | SoldPhotoOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing SoldPhotos.
-     */
-    cursor?: SoldPhotoWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` SoldPhotos from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` SoldPhotos.
-     */
-    skip?: number
-    distinct?: SoldPhotoScalarFieldEnum | SoldPhotoScalarFieldEnum[]
-  }
-
-  /**
-   * SoldPhoto create
-   */
-  export type SoldPhotoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SoldPhoto
-     */
-    select?: SoldPhotoSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SoldPhotoInclude<ExtArgs> | null
-    /**
-     * The data needed to create a SoldPhoto.
-     */
-    data: XOR<SoldPhotoCreateInput, SoldPhotoUncheckedCreateInput>
-  }
-
-  /**
-   * SoldPhoto createMany
-   */
-  export type SoldPhotoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many SoldPhotos.
-     */
-    data: SoldPhotoCreateManyInput | SoldPhotoCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * SoldPhoto update
-   */
-  export type SoldPhotoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SoldPhoto
-     */
-    select?: SoldPhotoSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SoldPhotoInclude<ExtArgs> | null
-    /**
-     * The data needed to update a SoldPhoto.
-     */
-    data: XOR<SoldPhotoUpdateInput, SoldPhotoUncheckedUpdateInput>
-    /**
-     * Choose, which SoldPhoto to update.
-     */
-    where: SoldPhotoWhereUniqueInput
-  }
-
-  /**
-   * SoldPhoto updateMany
-   */
-  export type SoldPhotoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update SoldPhotos.
-     */
-    data: XOR<SoldPhotoUpdateManyMutationInput, SoldPhotoUncheckedUpdateManyInput>
-    /**
-     * Filter which SoldPhotos to update
-     */
-    where?: SoldPhotoWhereInput
-  }
-
-  /**
-   * SoldPhoto upsert
-   */
-  export type SoldPhotoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SoldPhoto
-     */
-    select?: SoldPhotoSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SoldPhotoInclude<ExtArgs> | null
-    /**
-     * The filter to search for the SoldPhoto to update in case it exists.
-     */
-    where: SoldPhotoWhereUniqueInput
-    /**
-     * In case the SoldPhoto found by the `where` argument doesn't exist, create a new SoldPhoto with this data.
-     */
-    create: XOR<SoldPhotoCreateInput, SoldPhotoUncheckedCreateInput>
-    /**
-     * In case the SoldPhoto was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<SoldPhotoUpdateInput, SoldPhotoUncheckedUpdateInput>
-  }
-
-  /**
-   * SoldPhoto delete
-   */
-  export type SoldPhotoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SoldPhoto
-     */
-    select?: SoldPhotoSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SoldPhotoInclude<ExtArgs> | null
-    /**
-     * Filter which SoldPhoto to delete.
-     */
-    where: SoldPhotoWhereUniqueInput
-  }
-
-  /**
-   * SoldPhoto deleteMany
-   */
-  export type SoldPhotoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which SoldPhotos to delete
-     */
-    where?: SoldPhotoWhereInput
-  }
-
-  /**
-   * SoldPhoto.salesman
-   */
-  export type SoldPhoto$salesmanArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the User
-     */
-    select?: UserSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UserInclude<ExtArgs> | null
-    where?: UserWhereInput
-  }
-
-  /**
-   * SoldPhoto without action
-   */
-  export type SoldPhotoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SoldPhoto
-     */
-    select?: SoldPhotoSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SoldPhotoInclude<ExtArgs> | null
-  }
-
-
-  /**
    * Model CashRegister
    */
 
@@ -6648,144 +5482,98 @@ export namespace Prisma {
 
   export type CashRegisterAvgAggregateOutputType = {
     id: number | null
-    openedBy: number | null
-    closedBy: number | null
-    initialBalance: Decimal | null
-    totalSales: Decimal | null
-    totalCash: Decimal | null
-    totalCard: Decimal | null
-    closingBalance: Decimal | null
+    soldBy: number | null
+    tableId: number | null
+    price: Decimal | null
   }
 
   export type CashRegisterSumAggregateOutputType = {
     id: number | null
-    openedBy: number | null
-    closedBy: number | null
-    initialBalance: Decimal | null
-    totalSales: Decimal | null
-    totalCash: Decimal | null
-    totalCard: Decimal | null
-    closingBalance: Decimal | null
+    soldBy: number | null
+    tableId: number | null
+    price: Decimal | null
   }
 
   export type CashRegisterMinAggregateOutputType = {
     id: number | null
-    date: Date | null
-    openedAt: Date | null
-    closedAt: Date | null
-    openedBy: number | null
-    closedBy: number | null
-    initialBalance: Decimal | null
-    totalSales: Decimal | null
-    totalCash: Decimal | null
-    totalCard: Decimal | null
-    closingBalance: Decimal | null
+    registerDate: Date | null
+    soldBy: number | null
+    tableId: number | null
+    price: Decimal | null
+    paymentType: $Enums.PaymentType | null
     notes: string | null
-    isClosed: boolean | null
+    isDayClosed: boolean | null
   }
 
   export type CashRegisterMaxAggregateOutputType = {
     id: number | null
-    date: Date | null
-    openedAt: Date | null
-    closedAt: Date | null
-    openedBy: number | null
-    closedBy: number | null
-    initialBalance: Decimal | null
-    totalSales: Decimal | null
-    totalCash: Decimal | null
-    totalCard: Decimal | null
-    closingBalance: Decimal | null
+    registerDate: Date | null
+    soldBy: number | null
+    tableId: number | null
+    price: Decimal | null
+    paymentType: $Enums.PaymentType | null
     notes: string | null
-    isClosed: boolean | null
+    isDayClosed: boolean | null
   }
 
   export type CashRegisterCountAggregateOutputType = {
     id: number
-    date: number
-    openedAt: number
-    closedAt: number
-    openedBy: number
-    closedBy: number
-    initialBalance: number
-    totalSales: number
-    totalCash: number
-    totalCard: number
-    closingBalance: number
+    registerDate: number
+    soldBy: number
+    tableId: number
+    price: number
+    paymentType: number
     notes: number
-    isClosed: number
+    isDayClosed: number
     _all: number
   }
 
 
   export type CashRegisterAvgAggregateInputType = {
     id?: true
-    openedBy?: true
-    closedBy?: true
-    initialBalance?: true
-    totalSales?: true
-    totalCash?: true
-    totalCard?: true
-    closingBalance?: true
+    soldBy?: true
+    tableId?: true
+    price?: true
   }
 
   export type CashRegisterSumAggregateInputType = {
     id?: true
-    openedBy?: true
-    closedBy?: true
-    initialBalance?: true
-    totalSales?: true
-    totalCash?: true
-    totalCard?: true
-    closingBalance?: true
+    soldBy?: true
+    tableId?: true
+    price?: true
   }
 
   export type CashRegisterMinAggregateInputType = {
     id?: true
-    date?: true
-    openedAt?: true
-    closedAt?: true
-    openedBy?: true
-    closedBy?: true
-    initialBalance?: true
-    totalSales?: true
-    totalCash?: true
-    totalCard?: true
-    closingBalance?: true
+    registerDate?: true
+    soldBy?: true
+    tableId?: true
+    price?: true
+    paymentType?: true
     notes?: true
-    isClosed?: true
+    isDayClosed?: true
   }
 
   export type CashRegisterMaxAggregateInputType = {
     id?: true
-    date?: true
-    openedAt?: true
-    closedAt?: true
-    openedBy?: true
-    closedBy?: true
-    initialBalance?: true
-    totalSales?: true
-    totalCash?: true
-    totalCard?: true
-    closingBalance?: true
+    registerDate?: true
+    soldBy?: true
+    tableId?: true
+    price?: true
+    paymentType?: true
     notes?: true
-    isClosed?: true
+    isDayClosed?: true
   }
 
   export type CashRegisterCountAggregateInputType = {
     id?: true
-    date?: true
-    openedAt?: true
-    closedAt?: true
-    openedBy?: true
-    closedBy?: true
-    initialBalance?: true
-    totalSales?: true
-    totalCash?: true
-    totalCard?: true
-    closingBalance?: true
+    registerDate?: true
+    soldBy?: true
+    tableId?: true
+    price?: true
+    paymentType?: true
     notes?: true
-    isClosed?: true
+    isDayClosed?: true
     _all?: true
   }
 
@@ -6877,18 +5665,13 @@ export namespace Prisma {
 
   export type CashRegisterGroupByOutputType = {
     id: number
-    date: Date
-    openedAt: Date
-    closedAt: Date | null
-    openedBy: number
-    closedBy: number | null
-    initialBalance: Decimal
-    totalSales: Decimal
-    totalCash: Decimal
-    totalCard: Decimal
-    closingBalance: Decimal | null
+    registerDate: Date
+    soldBy: number
+    tableId: number
+    price: Decimal
+    paymentType: $Enums.PaymentType
     notes: string | null
-    isClosed: boolean
+    isDayClosed: boolean
     _count: CashRegisterCountAggregateOutputType | null
     _avg: CashRegisterAvgAggregateOutputType | null
     _sum: CashRegisterSumAggregateOutputType | null
@@ -6912,69 +5695,54 @@ export namespace Prisma {
 
   export type CashRegisterSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    date?: boolean
-    openedAt?: boolean
-    closedAt?: boolean
-    openedBy?: boolean
-    closedBy?: boolean
-    initialBalance?: boolean
-    totalSales?: boolean
-    totalCash?: boolean
-    totalCard?: boolean
-    closingBalance?: boolean
+    registerDate?: boolean
+    soldBy?: boolean
+    tableId?: boolean
+    price?: boolean
+    paymentType?: boolean
     notes?: boolean
-    isClosed?: boolean
+    isDayClosed?: boolean
     soldPhotos?: boolean | CashRegister$soldPhotosArgs<ExtArgs>
-    opener?: boolean | UserDefaultArgs<ExtArgs>
-    closer?: boolean | CashRegister$closerArgs<ExtArgs>
+    soldByUser?: boolean | UserDefaultArgs<ExtArgs>
+    table?: boolean | TableDefaultArgs<ExtArgs>
     _count?: boolean | CashRegisterCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["cashRegister"]>
 
 
   export type CashRegisterSelectScalar = {
     id?: boolean
-    date?: boolean
-    openedAt?: boolean
-    closedAt?: boolean
-    openedBy?: boolean
-    closedBy?: boolean
-    initialBalance?: boolean
-    totalSales?: boolean
-    totalCash?: boolean
-    totalCard?: boolean
-    closingBalance?: boolean
+    registerDate?: boolean
+    soldBy?: boolean
+    tableId?: boolean
+    price?: boolean
+    paymentType?: boolean
     notes?: boolean
-    isClosed?: boolean
+    isDayClosed?: boolean
   }
 
   export type CashRegisterInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     soldPhotos?: boolean | CashRegister$soldPhotosArgs<ExtArgs>
-    opener?: boolean | UserDefaultArgs<ExtArgs>
-    closer?: boolean | CashRegister$closerArgs<ExtArgs>
+    soldByUser?: boolean | UserDefaultArgs<ExtArgs>
+    table?: boolean | TableDefaultArgs<ExtArgs>
     _count?: boolean | CashRegisterCountOutputTypeDefaultArgs<ExtArgs>
   }
 
   export type $CashRegisterPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "CashRegister"
     objects: {
-      soldPhotos: Prisma.$SoldPhotoPayload<ExtArgs>[]
-      opener: Prisma.$UserPayload<ExtArgs>
-      closer: Prisma.$UserPayload<ExtArgs> | null
+      soldPhotos: Prisma.$PhotoPayload<ExtArgs>[]
+      soldByUser: Prisma.$UserPayload<ExtArgs>
+      table: Prisma.$TablePayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
-      date: Date
-      openedAt: Date
-      closedAt: Date | null
-      openedBy: number
-      closedBy: number | null
-      initialBalance: Prisma.Decimal
-      totalSales: Prisma.Decimal
-      totalCash: Prisma.Decimal
-      totalCard: Prisma.Decimal
-      closingBalance: Prisma.Decimal | null
+      registerDate: Date
+      soldBy: number
+      tableId: number
+      price: Prisma.Decimal
+      paymentType: $Enums.PaymentType
       notes: string | null
-      isClosed: boolean
+      isDayClosed: boolean
     }, ExtArgs["result"]["cashRegister"]>
     composites: {}
   }
@@ -7339,11 +6107,11 @@ export namespace Prisma {
   export interface Prisma__CashRegisterClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: 'PrismaPromise';
 
-    soldPhotos<T extends CashRegister$soldPhotosArgs<ExtArgs> = {}>(args?: Subset<T, CashRegister$soldPhotosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SoldPhotoPayload<ExtArgs>, T, 'findMany'> | Null>;
+    soldPhotos<T extends CashRegister$soldPhotosArgs<ExtArgs> = {}>(args?: Subset<T, CashRegister$soldPhotosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PhotoPayload<ExtArgs>, T, 'findMany'> | Null>;
 
-    opener<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'findUniqueOrThrow'> | Null, Null, ExtArgs>;
+    soldByUser<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'findUniqueOrThrow'> | Null, Null, ExtArgs>;
 
-    closer<T extends CashRegister$closerArgs<ExtArgs> = {}>(args?: Subset<T, CashRegister$closerArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'findUniqueOrThrow'> | null, null, ExtArgs>;
+    table<T extends TableDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TableDefaultArgs<ExtArgs>>): Prisma__TableClient<$Result.GetResult<Prisma.$TablePayload<ExtArgs>, T, 'findUniqueOrThrow'> | Null, Null, ExtArgs>;
 
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -7374,18 +6142,13 @@ export namespace Prisma {
    */ 
   interface CashRegisterFieldRefs {
     readonly id: FieldRef<"CashRegister", 'Int'>
-    readonly date: FieldRef<"CashRegister", 'DateTime'>
-    readonly openedAt: FieldRef<"CashRegister", 'DateTime'>
-    readonly closedAt: FieldRef<"CashRegister", 'DateTime'>
-    readonly openedBy: FieldRef<"CashRegister", 'Int'>
-    readonly closedBy: FieldRef<"CashRegister", 'Int'>
-    readonly initialBalance: FieldRef<"CashRegister", 'Decimal'>
-    readonly totalSales: FieldRef<"CashRegister", 'Decimal'>
-    readonly totalCash: FieldRef<"CashRegister", 'Decimal'>
-    readonly totalCard: FieldRef<"CashRegister", 'Decimal'>
-    readonly closingBalance: FieldRef<"CashRegister", 'Decimal'>
+    readonly registerDate: FieldRef<"CashRegister", 'DateTime'>
+    readonly soldBy: FieldRef<"CashRegister", 'Int'>
+    readonly tableId: FieldRef<"CashRegister", 'Int'>
+    readonly price: FieldRef<"CashRegister", 'Decimal'>
+    readonly paymentType: FieldRef<"CashRegister", 'PaymentType'>
     readonly notes: FieldRef<"CashRegister", 'String'>
-    readonly isClosed: FieldRef<"CashRegister", 'Boolean'>
+    readonly isDayClosed: FieldRef<"CashRegister", 'Boolean'>
   }
     
 
@@ -7689,34 +6452,19 @@ export namespace Prisma {
    */
   export type CashRegister$soldPhotosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the SoldPhoto
+     * Select specific fields to fetch from the Photo
      */
-    select?: SoldPhotoSelect<ExtArgs> | null
+    select?: PhotoSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SoldPhotoInclude<ExtArgs> | null
-    where?: SoldPhotoWhereInput
-    orderBy?: SoldPhotoOrderByWithRelationInput | SoldPhotoOrderByWithRelationInput[]
-    cursor?: SoldPhotoWhereUniqueInput
+    include?: PhotoInclude<ExtArgs> | null
+    where?: PhotoWhereInput
+    orderBy?: PhotoOrderByWithRelationInput | PhotoOrderByWithRelationInput[]
+    cursor?: PhotoWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: SoldPhotoScalarFieldEnum | SoldPhotoScalarFieldEnum[]
-  }
-
-  /**
-   * CashRegister.closer
-   */
-  export type CashRegister$closerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the User
-     */
-    select?: UserSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UserInclude<ExtArgs> | null
-    where?: UserWhereInput
+    distinct?: PhotoScalarFieldEnum | PhotoScalarFieldEnum[]
   }
 
   /**
@@ -7780,7 +6528,8 @@ export namespace Prisma {
     mimeType: 'mimeType',
     width: 'width',
     height: 'height',
-    createdAt: 'createdAt'
+    createdAt: 'createdAt',
+    isSold: 'isSold'
   };
 
   export type PhotoScalarFieldEnum = (typeof PhotoScalarFieldEnum)[keyof typeof PhotoScalarFieldEnum]
@@ -7793,42 +6542,22 @@ export namespace Prisma {
     printedAt: 'printedAt',
     printedBy: 'printedBy',
     quantity: 'quantity',
-    notes: 'notes'
+    notes: 'notes',
+    isSold: 'isSold'
   };
 
   export type PrintedPhotoScalarFieldEnum = (typeof PrintedPhotoScalarFieldEnum)[keyof typeof PrintedPhotoScalarFieldEnum]
 
 
-  export const SoldPhotoScalarFieldEnum: {
-    id: 'id',
-    photoId: 'photoId',
-    tableId: 'tableId',
-    cashRegisterId: 'cashRegisterId',
-    soldAt: 'soldAt',
-    soldBy: 'soldBy',
-    quantity: 'quantity',
-    unitPrice: 'unitPrice',
-    totalPrice: 'totalPrice',
-    notes: 'notes'
-  };
-
-  export type SoldPhotoScalarFieldEnum = (typeof SoldPhotoScalarFieldEnum)[keyof typeof SoldPhotoScalarFieldEnum]
-
-
   export const CashRegisterScalarFieldEnum: {
     id: 'id',
-    date: 'date',
-    openedAt: 'openedAt',
-    closedAt: 'closedAt',
-    openedBy: 'openedBy',
-    closedBy: 'closedBy',
-    initialBalance: 'initialBalance',
-    totalSales: 'totalSales',
-    totalCash: 'totalCash',
-    totalCard: 'totalCard',
-    closingBalance: 'closingBalance',
+    registerDate: 'registerDate',
+    soldBy: 'soldBy',
+    tableId: 'tableId',
+    price: 'price',
+    paymentType: 'paymentType',
     notes: 'notes',
-    isClosed: 'isClosed'
+    isDayClosed: 'isDayClosed'
   };
 
   export type CashRegisterScalarFieldEnum = (typeof CashRegisterScalarFieldEnum)[keyof typeof CashRegisterScalarFieldEnum]
@@ -7884,6 +6613,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
    * Reference to a field of type 'Decimal'
    */
   export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
@@ -7891,9 +6627,9 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Boolean'
+   * Reference to a field of type 'PaymentType'
    */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+  export type EnumPaymentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentType'>
     
 
 
@@ -7918,9 +6654,7 @@ export namespace Prisma {
     role?: EnumRoleFilter<"User"> | $Enums.Role
     createdAt?: DateTimeFilter<"User"> | Date | string
     printedPhotos?: PrintedPhotoListRelationFilter
-    soldPhotos?: SoldPhotoListRelationFilter
-    openedRegisters?: CashRegisterListRelationFilter
-    closedRegisters?: CashRegisterListRelationFilter
+    cashRegisters?: CashRegisterListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -7931,9 +6665,7 @@ export namespace Prisma {
     role?: SortOrder
     createdAt?: SortOrder
     printedPhotos?: PrintedPhotoOrderByRelationAggregateInput
-    soldPhotos?: SoldPhotoOrderByRelationAggregateInput
-    openedRegisters?: CashRegisterOrderByRelationAggregateInput
-    closedRegisters?: CashRegisterOrderByRelationAggregateInput
+    cashRegisters?: CashRegisterOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -7947,9 +6679,7 @@ export namespace Prisma {
     role?: EnumRoleFilter<"User"> | $Enums.Role
     createdAt?: DateTimeFilter<"User"> | Date | string
     printedPhotos?: PrintedPhotoListRelationFilter
-    soldPhotos?: SoldPhotoListRelationFilter
-    openedRegisters?: CashRegisterListRelationFilter
-    closedRegisters?: CashRegisterListRelationFilter
+    cashRegisters?: CashRegisterListRelationFilter
   }, "id" | "username">
 
   export type UserOrderByWithAggregationInput = {
@@ -7989,7 +6719,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Table"> | Date | string
     photos?: PhotoListRelationFilter
     printedPhotos?: PrintedPhotoListRelationFilter
-    soldPhotos?: SoldPhotoListRelationFilter
+    cashRegisters?: CashRegisterListRelationFilter
   }
 
   export type TableOrderByWithRelationInput = {
@@ -8000,7 +6730,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     photos?: PhotoOrderByRelationAggregateInput
     printedPhotos?: PrintedPhotoOrderByRelationAggregateInput
-    soldPhotos?: SoldPhotoOrderByRelationAggregateInput
+    cashRegisters?: CashRegisterOrderByRelationAggregateInput
   }
 
   export type TableWhereUniqueInput = Prisma.AtLeast<{
@@ -8014,7 +6744,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Table"> | Date | string
     photos?: PhotoListRelationFilter
     printedPhotos?: PrintedPhotoListRelationFilter
-    soldPhotos?: SoldPhotoListRelationFilter
+    cashRegisters?: CashRegisterListRelationFilter
   }, "id" | "code">
 
   export type TableOrderByWithAggregationInput = {
@@ -8054,9 +6784,10 @@ export namespace Prisma {
     width?: IntNullableFilter<"Photo"> | number | null
     height?: IntNullableFilter<"Photo"> | number | null
     createdAt?: DateTimeFilter<"Photo"> | Date | string
+    isSold?: BoolFilter<"Photo"> | boolean
     table?: XOR<TableRelationFilter, TableWhereInput>
     printedPhotos?: PrintedPhotoListRelationFilter
-    soldPhotos?: SoldPhotoListRelationFilter
+    cashRegisters?: CashRegisterListRelationFilter
   }
 
   export type PhotoOrderByWithRelationInput = {
@@ -8069,9 +6800,10 @@ export namespace Prisma {
     width?: SortOrderInput | SortOrder
     height?: SortOrderInput | SortOrder
     createdAt?: SortOrder
+    isSold?: SortOrder
     table?: TableOrderByWithRelationInput
     printedPhotos?: PrintedPhotoOrderByRelationAggregateInput
-    soldPhotos?: SoldPhotoOrderByRelationAggregateInput
+    cashRegisters?: CashRegisterOrderByRelationAggregateInput
   }
 
   export type PhotoWhereUniqueInput = Prisma.AtLeast<{
@@ -8087,9 +6819,10 @@ export namespace Prisma {
     width?: IntNullableFilter<"Photo"> | number | null
     height?: IntNullableFilter<"Photo"> | number | null
     createdAt?: DateTimeFilter<"Photo"> | Date | string
+    isSold?: BoolFilter<"Photo"> | boolean
     table?: XOR<TableRelationFilter, TableWhereInput>
     printedPhotos?: PrintedPhotoListRelationFilter
-    soldPhotos?: SoldPhotoListRelationFilter
+    cashRegisters?: CashRegisterListRelationFilter
   }, "id">
 
   export type PhotoOrderByWithAggregationInput = {
@@ -8102,6 +6835,7 @@ export namespace Prisma {
     width?: SortOrderInput | SortOrder
     height?: SortOrderInput | SortOrder
     createdAt?: SortOrder
+    isSold?: SortOrder
     _count?: PhotoCountOrderByAggregateInput
     _avg?: PhotoAvgOrderByAggregateInput
     _max?: PhotoMaxOrderByAggregateInput
@@ -8122,6 +6856,7 @@ export namespace Prisma {
     width?: IntNullableWithAggregatesFilter<"Photo"> | number | null
     height?: IntNullableWithAggregatesFilter<"Photo"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"Photo"> | Date | string
+    isSold?: BoolWithAggregatesFilter<"Photo"> | boolean
   }
 
   export type PrintedPhotoWhereInput = {
@@ -8135,6 +6870,7 @@ export namespace Prisma {
     printedBy?: IntNullableFilter<"PrintedPhoto"> | number | null
     quantity?: IntFilter<"PrintedPhoto"> | number
     notes?: StringNullableFilter<"PrintedPhoto"> | string | null
+    isSold?: BoolFilter<"PrintedPhoto"> | boolean
     photo?: XOR<PhotoRelationFilter, PhotoWhereInput>
     table?: XOR<TableRelationFilter, TableWhereInput>
     printer?: XOR<UserNullableRelationFilter, UserWhereInput> | null
@@ -8148,6 +6884,7 @@ export namespace Prisma {
     printedBy?: SortOrderInput | SortOrder
     quantity?: SortOrder
     notes?: SortOrderInput | SortOrder
+    isSold?: SortOrder
     photo?: PhotoOrderByWithRelationInput
     table?: TableOrderByWithRelationInput
     printer?: UserOrderByWithRelationInput
@@ -8164,6 +6901,7 @@ export namespace Prisma {
     printedBy?: IntNullableFilter<"PrintedPhoto"> | number | null
     quantity?: IntFilter<"PrintedPhoto"> | number
     notes?: StringNullableFilter<"PrintedPhoto"> | string | null
+    isSold?: BoolFilter<"PrintedPhoto"> | boolean
     photo?: XOR<PhotoRelationFilter, PhotoWhereInput>
     table?: XOR<TableRelationFilter, TableWhereInput>
     printer?: XOR<UserNullableRelationFilter, UserWhereInput> | null
@@ -8177,6 +6915,7 @@ export namespace Prisma {
     printedBy?: SortOrderInput | SortOrder
     quantity?: SortOrder
     notes?: SortOrderInput | SortOrder
+    isSold?: SortOrder
     _count?: PrintedPhotoCountOrderByAggregateInput
     _avg?: PrintedPhotoAvgOrderByAggregateInput
     _max?: PrintedPhotoMaxOrderByAggregateInput
@@ -8195,97 +6934,7 @@ export namespace Prisma {
     printedBy?: IntNullableWithAggregatesFilter<"PrintedPhoto"> | number | null
     quantity?: IntWithAggregatesFilter<"PrintedPhoto"> | number
     notes?: StringNullableWithAggregatesFilter<"PrintedPhoto"> | string | null
-  }
-
-  export type SoldPhotoWhereInput = {
-    AND?: SoldPhotoWhereInput | SoldPhotoWhereInput[]
-    OR?: SoldPhotoWhereInput[]
-    NOT?: SoldPhotoWhereInput | SoldPhotoWhereInput[]
-    id?: IntFilter<"SoldPhoto"> | number
-    photoId?: IntFilter<"SoldPhoto"> | number
-    tableId?: IntFilter<"SoldPhoto"> | number
-    cashRegisterId?: IntFilter<"SoldPhoto"> | number
-    soldAt?: DateTimeFilter<"SoldPhoto"> | Date | string
-    soldBy?: IntNullableFilter<"SoldPhoto"> | number | null
-    quantity?: IntFilter<"SoldPhoto"> | number
-    unitPrice?: DecimalFilter<"SoldPhoto"> | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFilter<"SoldPhoto"> | Decimal | DecimalJsLike | number | string
-    notes?: StringNullableFilter<"SoldPhoto"> | string | null
-    photo?: XOR<PhotoRelationFilter, PhotoWhereInput>
-    table?: XOR<TableRelationFilter, TableWhereInput>
-    cashRegister?: XOR<CashRegisterRelationFilter, CashRegisterWhereInput>
-    salesman?: XOR<UserNullableRelationFilter, UserWhereInput> | null
-  }
-
-  export type SoldPhotoOrderByWithRelationInput = {
-    id?: SortOrder
-    photoId?: SortOrder
-    tableId?: SortOrder
-    cashRegisterId?: SortOrder
-    soldAt?: SortOrder
-    soldBy?: SortOrderInput | SortOrder
-    quantity?: SortOrder
-    unitPrice?: SortOrder
-    totalPrice?: SortOrder
-    notes?: SortOrderInput | SortOrder
-    photo?: PhotoOrderByWithRelationInput
-    table?: TableOrderByWithRelationInput
-    cashRegister?: CashRegisterOrderByWithRelationInput
-    salesman?: UserOrderByWithRelationInput
-  }
-
-  export type SoldPhotoWhereUniqueInput = Prisma.AtLeast<{
-    id?: number
-    AND?: SoldPhotoWhereInput | SoldPhotoWhereInput[]
-    OR?: SoldPhotoWhereInput[]
-    NOT?: SoldPhotoWhereInput | SoldPhotoWhereInput[]
-    photoId?: IntFilter<"SoldPhoto"> | number
-    tableId?: IntFilter<"SoldPhoto"> | number
-    cashRegisterId?: IntFilter<"SoldPhoto"> | number
-    soldAt?: DateTimeFilter<"SoldPhoto"> | Date | string
-    soldBy?: IntNullableFilter<"SoldPhoto"> | number | null
-    quantity?: IntFilter<"SoldPhoto"> | number
-    unitPrice?: DecimalFilter<"SoldPhoto"> | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFilter<"SoldPhoto"> | Decimal | DecimalJsLike | number | string
-    notes?: StringNullableFilter<"SoldPhoto"> | string | null
-    photo?: XOR<PhotoRelationFilter, PhotoWhereInput>
-    table?: XOR<TableRelationFilter, TableWhereInput>
-    cashRegister?: XOR<CashRegisterRelationFilter, CashRegisterWhereInput>
-    salesman?: XOR<UserNullableRelationFilter, UserWhereInput> | null
-  }, "id">
-
-  export type SoldPhotoOrderByWithAggregationInput = {
-    id?: SortOrder
-    photoId?: SortOrder
-    tableId?: SortOrder
-    cashRegisterId?: SortOrder
-    soldAt?: SortOrder
-    soldBy?: SortOrderInput | SortOrder
-    quantity?: SortOrder
-    unitPrice?: SortOrder
-    totalPrice?: SortOrder
-    notes?: SortOrderInput | SortOrder
-    _count?: SoldPhotoCountOrderByAggregateInput
-    _avg?: SoldPhotoAvgOrderByAggregateInput
-    _max?: SoldPhotoMaxOrderByAggregateInput
-    _min?: SoldPhotoMinOrderByAggregateInput
-    _sum?: SoldPhotoSumOrderByAggregateInput
-  }
-
-  export type SoldPhotoScalarWhereWithAggregatesInput = {
-    AND?: SoldPhotoScalarWhereWithAggregatesInput | SoldPhotoScalarWhereWithAggregatesInput[]
-    OR?: SoldPhotoScalarWhereWithAggregatesInput[]
-    NOT?: SoldPhotoScalarWhereWithAggregatesInput | SoldPhotoScalarWhereWithAggregatesInput[]
-    id?: IntWithAggregatesFilter<"SoldPhoto"> | number
-    photoId?: IntWithAggregatesFilter<"SoldPhoto"> | number
-    tableId?: IntWithAggregatesFilter<"SoldPhoto"> | number
-    cashRegisterId?: IntWithAggregatesFilter<"SoldPhoto"> | number
-    soldAt?: DateTimeWithAggregatesFilter<"SoldPhoto"> | Date | string
-    soldBy?: IntNullableWithAggregatesFilter<"SoldPhoto"> | number | null
-    quantity?: IntWithAggregatesFilter<"SoldPhoto"> | number
-    unitPrice?: DecimalWithAggregatesFilter<"SoldPhoto"> | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalWithAggregatesFilter<"SoldPhoto"> | Decimal | DecimalJsLike | number | string
-    notes?: StringNullableWithAggregatesFilter<"SoldPhoto"> | string | null
+    isSold?: BoolWithAggregatesFilter<"PrintedPhoto"> | boolean
   }
 
   export type CashRegisterWhereInput = {
@@ -8293,40 +6942,30 @@ export namespace Prisma {
     OR?: CashRegisterWhereInput[]
     NOT?: CashRegisterWhereInput | CashRegisterWhereInput[]
     id?: IntFilter<"CashRegister"> | number
-    date?: DateTimeFilter<"CashRegister"> | Date | string
-    openedAt?: DateTimeFilter<"CashRegister"> | Date | string
-    closedAt?: DateTimeNullableFilter<"CashRegister"> | Date | string | null
-    openedBy?: IntFilter<"CashRegister"> | number
-    closedBy?: IntNullableFilter<"CashRegister"> | number | null
-    initialBalance?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    closingBalance?: DecimalNullableFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string | null
+    registerDate?: DateTimeFilter<"CashRegister"> | Date | string
+    soldBy?: IntFilter<"CashRegister"> | number
+    tableId?: IntFilter<"CashRegister"> | number
+    price?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFilter<"CashRegister"> | $Enums.PaymentType
     notes?: StringNullableFilter<"CashRegister"> | string | null
-    isClosed?: BoolFilter<"CashRegister"> | boolean
-    soldPhotos?: SoldPhotoListRelationFilter
-    opener?: XOR<UserRelationFilter, UserWhereInput>
-    closer?: XOR<UserNullableRelationFilter, UserWhereInput> | null
+    isDayClosed?: BoolFilter<"CashRegister"> | boolean
+    soldPhotos?: PhotoListRelationFilter
+    soldByUser?: XOR<UserRelationFilter, UserWhereInput>
+    table?: XOR<TableRelationFilter, TableWhereInput>
   }
 
   export type CashRegisterOrderByWithRelationInput = {
     id?: SortOrder
-    date?: SortOrder
-    openedAt?: SortOrder
-    closedAt?: SortOrderInput | SortOrder
-    openedBy?: SortOrder
-    closedBy?: SortOrderInput | SortOrder
-    initialBalance?: SortOrder
-    totalSales?: SortOrder
-    totalCash?: SortOrder
-    totalCard?: SortOrder
-    closingBalance?: SortOrderInput | SortOrder
+    registerDate?: SortOrder
+    soldBy?: SortOrder
+    tableId?: SortOrder
+    price?: SortOrder
+    paymentType?: SortOrder
     notes?: SortOrderInput | SortOrder
-    isClosed?: SortOrder
-    soldPhotos?: SoldPhotoOrderByRelationAggregateInput
-    opener?: UserOrderByWithRelationInput
-    closer?: UserOrderByWithRelationInput
+    isDayClosed?: SortOrder
+    soldPhotos?: PhotoOrderByRelationAggregateInput
+    soldByUser?: UserOrderByWithRelationInput
+    table?: TableOrderByWithRelationInput
   }
 
   export type CashRegisterWhereUniqueInput = Prisma.AtLeast<{
@@ -8334,37 +6973,27 @@ export namespace Prisma {
     AND?: CashRegisterWhereInput | CashRegisterWhereInput[]
     OR?: CashRegisterWhereInput[]
     NOT?: CashRegisterWhereInput | CashRegisterWhereInput[]
-    date?: DateTimeFilter<"CashRegister"> | Date | string
-    openedAt?: DateTimeFilter<"CashRegister"> | Date | string
-    closedAt?: DateTimeNullableFilter<"CashRegister"> | Date | string | null
-    openedBy?: IntFilter<"CashRegister"> | number
-    closedBy?: IntNullableFilter<"CashRegister"> | number | null
-    initialBalance?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    closingBalance?: DecimalNullableFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string | null
+    registerDate?: DateTimeFilter<"CashRegister"> | Date | string
+    soldBy?: IntFilter<"CashRegister"> | number
+    tableId?: IntFilter<"CashRegister"> | number
+    price?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFilter<"CashRegister"> | $Enums.PaymentType
     notes?: StringNullableFilter<"CashRegister"> | string | null
-    isClosed?: BoolFilter<"CashRegister"> | boolean
-    soldPhotos?: SoldPhotoListRelationFilter
-    opener?: XOR<UserRelationFilter, UserWhereInput>
-    closer?: XOR<UserNullableRelationFilter, UserWhereInput> | null
+    isDayClosed?: BoolFilter<"CashRegister"> | boolean
+    soldPhotos?: PhotoListRelationFilter
+    soldByUser?: XOR<UserRelationFilter, UserWhereInput>
+    table?: XOR<TableRelationFilter, TableWhereInput>
   }, "id">
 
   export type CashRegisterOrderByWithAggregationInput = {
     id?: SortOrder
-    date?: SortOrder
-    openedAt?: SortOrder
-    closedAt?: SortOrderInput | SortOrder
-    openedBy?: SortOrder
-    closedBy?: SortOrderInput | SortOrder
-    initialBalance?: SortOrder
-    totalSales?: SortOrder
-    totalCash?: SortOrder
-    totalCard?: SortOrder
-    closingBalance?: SortOrderInput | SortOrder
+    registerDate?: SortOrder
+    soldBy?: SortOrder
+    tableId?: SortOrder
+    price?: SortOrder
+    paymentType?: SortOrder
     notes?: SortOrderInput | SortOrder
-    isClosed?: SortOrder
+    isDayClosed?: SortOrder
     _count?: CashRegisterCountOrderByAggregateInput
     _avg?: CashRegisterAvgOrderByAggregateInput
     _max?: CashRegisterMaxOrderByAggregateInput
@@ -8377,18 +7006,13 @@ export namespace Prisma {
     OR?: CashRegisterScalarWhereWithAggregatesInput[]
     NOT?: CashRegisterScalarWhereWithAggregatesInput | CashRegisterScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"CashRegister"> | number
-    date?: DateTimeWithAggregatesFilter<"CashRegister"> | Date | string
-    openedAt?: DateTimeWithAggregatesFilter<"CashRegister"> | Date | string
-    closedAt?: DateTimeNullableWithAggregatesFilter<"CashRegister"> | Date | string | null
-    openedBy?: IntWithAggregatesFilter<"CashRegister"> | number
-    closedBy?: IntNullableWithAggregatesFilter<"CashRegister"> | number | null
-    initialBalance?: DecimalWithAggregatesFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalWithAggregatesFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalWithAggregatesFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalWithAggregatesFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    closingBalance?: DecimalNullableWithAggregatesFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string | null
+    registerDate?: DateTimeWithAggregatesFilter<"CashRegister"> | Date | string
+    soldBy?: IntWithAggregatesFilter<"CashRegister"> | number
+    tableId?: IntWithAggregatesFilter<"CashRegister"> | number
+    price?: DecimalWithAggregatesFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeWithAggregatesFilter<"CashRegister"> | $Enums.PaymentType
     notes?: StringNullableWithAggregatesFilter<"CashRegister"> | string | null
-    isClosed?: BoolWithAggregatesFilter<"CashRegister"> | boolean
+    isDayClosed?: BoolWithAggregatesFilter<"CashRegister"> | boolean
   }
 
   export type UserCreateInput = {
@@ -8398,9 +7022,7 @@ export namespace Prisma {
     role?: $Enums.Role
     createdAt?: Date | string
     printedPhotos?: PrintedPhotoCreateNestedManyWithoutPrinterInput
-    soldPhotos?: SoldPhotoCreateNestedManyWithoutSalesmanInput
-    openedRegisters?: CashRegisterCreateNestedManyWithoutOpenerInput
-    closedRegisters?: CashRegisterCreateNestedManyWithoutCloserInput
+    cashRegisters?: CashRegisterCreateNestedManyWithoutSoldByUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -8411,9 +7033,7 @@ export namespace Prisma {
     role?: $Enums.Role
     createdAt?: Date | string
     printedPhotos?: PrintedPhotoUncheckedCreateNestedManyWithoutPrinterInput
-    soldPhotos?: SoldPhotoUncheckedCreateNestedManyWithoutSalesmanInput
-    openedRegisters?: CashRegisterUncheckedCreateNestedManyWithoutOpenerInput
-    closedRegisters?: CashRegisterUncheckedCreateNestedManyWithoutCloserInput
+    cashRegisters?: CashRegisterUncheckedCreateNestedManyWithoutSoldByUserInput
   }
 
   export type UserUpdateInput = {
@@ -8423,9 +7043,7 @@ export namespace Prisma {
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     printedPhotos?: PrintedPhotoUpdateManyWithoutPrinterNestedInput
-    soldPhotos?: SoldPhotoUpdateManyWithoutSalesmanNestedInput
-    openedRegisters?: CashRegisterUpdateManyWithoutOpenerNestedInput
-    closedRegisters?: CashRegisterUpdateManyWithoutCloserNestedInput
+    cashRegisters?: CashRegisterUpdateManyWithoutSoldByUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -8436,9 +7054,7 @@ export namespace Prisma {
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     printedPhotos?: PrintedPhotoUncheckedUpdateManyWithoutPrinterNestedInput
-    soldPhotos?: SoldPhotoUncheckedUpdateManyWithoutSalesmanNestedInput
-    openedRegisters?: CashRegisterUncheckedUpdateManyWithoutOpenerNestedInput
-    closedRegisters?: CashRegisterUncheckedUpdateManyWithoutCloserNestedInput
+    cashRegisters?: CashRegisterUncheckedUpdateManyWithoutSoldByUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -8474,7 +7090,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     photos?: PhotoCreateNestedManyWithoutTableInput
     printedPhotos?: PrintedPhotoCreateNestedManyWithoutTableInput
-    soldPhotos?: SoldPhotoCreateNestedManyWithoutTableInput
+    cashRegisters?: CashRegisterCreateNestedManyWithoutTableInput
   }
 
   export type TableUncheckedCreateInput = {
@@ -8485,7 +7101,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     photos?: PhotoUncheckedCreateNestedManyWithoutTableInput
     printedPhotos?: PrintedPhotoUncheckedCreateNestedManyWithoutTableInput
-    soldPhotos?: SoldPhotoUncheckedCreateNestedManyWithoutTableInput
+    cashRegisters?: CashRegisterUncheckedCreateNestedManyWithoutTableInput
   }
 
   export type TableUpdateInput = {
@@ -8495,7 +7111,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     photos?: PhotoUpdateManyWithoutTableNestedInput
     printedPhotos?: PrintedPhotoUpdateManyWithoutTableNestedInput
-    soldPhotos?: SoldPhotoUpdateManyWithoutTableNestedInput
+    cashRegisters?: CashRegisterUpdateManyWithoutTableNestedInput
   }
 
   export type TableUncheckedUpdateInput = {
@@ -8506,7 +7122,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     photos?: PhotoUncheckedUpdateManyWithoutTableNestedInput
     printedPhotos?: PrintedPhotoUncheckedUpdateManyWithoutTableNestedInput
-    soldPhotos?: SoldPhotoUncheckedUpdateManyWithoutTableNestedInput
+    cashRegisters?: CashRegisterUncheckedUpdateManyWithoutTableNestedInput
   }
 
   export type TableCreateManyInput = {
@@ -8540,9 +7156,10 @@ export namespace Prisma {
     width?: number | null
     height?: number | null
     createdAt?: Date | string
+    isSold?: boolean
     table: TableCreateNestedOneWithoutPhotosInput
     printedPhotos?: PrintedPhotoCreateNestedManyWithoutPhotoInput
-    soldPhotos?: SoldPhotoCreateNestedManyWithoutPhotoInput
+    cashRegisters?: CashRegisterCreateNestedManyWithoutSoldPhotosInput
   }
 
   export type PhotoUncheckedCreateInput = {
@@ -8555,8 +7172,9 @@ export namespace Prisma {
     width?: number | null
     height?: number | null
     createdAt?: Date | string
+    isSold?: boolean
     printedPhotos?: PrintedPhotoUncheckedCreateNestedManyWithoutPhotoInput
-    soldPhotos?: SoldPhotoUncheckedCreateNestedManyWithoutPhotoInput
+    cashRegisters?: CashRegisterUncheckedCreateNestedManyWithoutSoldPhotosInput
   }
 
   export type PhotoUpdateInput = {
@@ -8567,9 +7185,10 @@ export namespace Prisma {
     width?: NullableIntFieldUpdateOperationsInput | number | null
     height?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isSold?: BoolFieldUpdateOperationsInput | boolean
     table?: TableUpdateOneRequiredWithoutPhotosNestedInput
     printedPhotos?: PrintedPhotoUpdateManyWithoutPhotoNestedInput
-    soldPhotos?: SoldPhotoUpdateManyWithoutPhotoNestedInput
+    cashRegisters?: CashRegisterUpdateManyWithoutSoldPhotosNestedInput
   }
 
   export type PhotoUncheckedUpdateInput = {
@@ -8582,8 +7201,9 @@ export namespace Prisma {
     width?: NullableIntFieldUpdateOperationsInput | number | null
     height?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isSold?: BoolFieldUpdateOperationsInput | boolean
     printedPhotos?: PrintedPhotoUncheckedUpdateManyWithoutPhotoNestedInput
-    soldPhotos?: SoldPhotoUncheckedUpdateManyWithoutPhotoNestedInput
+    cashRegisters?: CashRegisterUncheckedUpdateManyWithoutSoldPhotosNestedInput
   }
 
   export type PhotoCreateManyInput = {
@@ -8596,6 +7216,7 @@ export namespace Prisma {
     width?: number | null
     height?: number | null
     createdAt?: Date | string
+    isSold?: boolean
   }
 
   export type PhotoUpdateManyMutationInput = {
@@ -8606,6 +7227,7 @@ export namespace Prisma {
     width?: NullableIntFieldUpdateOperationsInput | number | null
     height?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isSold?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PhotoUncheckedUpdateManyInput = {
@@ -8618,12 +7240,14 @@ export namespace Prisma {
     width?: NullableIntFieldUpdateOperationsInput | number | null
     height?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isSold?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PrintedPhotoCreateInput = {
     printedAt?: Date | string
     quantity?: number
     notes?: string | null
+    isSold?: boolean
     photo: PhotoCreateNestedOneWithoutPrintedPhotosInput
     table: TableCreateNestedOneWithoutPrintedPhotosInput
     printer?: UserCreateNestedOneWithoutPrintedPhotosInput
@@ -8637,12 +7261,14 @@ export namespace Prisma {
     printedBy?: number | null
     quantity?: number
     notes?: string | null
+    isSold?: boolean
   }
 
   export type PrintedPhotoUpdateInput = {
     printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quantity?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isSold?: BoolFieldUpdateOperationsInput | boolean
     photo?: PhotoUpdateOneRequiredWithoutPrintedPhotosNestedInput
     table?: TableUpdateOneRequiredWithoutPrintedPhotosNestedInput
     printer?: UserUpdateOneWithoutPrintedPhotosNestedInput
@@ -8656,6 +7282,7 @@ export namespace Prisma {
     printedBy?: NullableIntFieldUpdateOperationsInput | number | null
     quantity?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isSold?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PrintedPhotoCreateManyInput = {
@@ -8666,12 +7293,14 @@ export namespace Prisma {
     printedBy?: number | null
     quantity?: number
     notes?: string | null
+    isSold?: boolean
   }
 
   export type PrintedPhotoUpdateManyMutationInput = {
     printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quantity?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isSold?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PrintedPhotoUncheckedUpdateManyInput = {
@@ -8682,201 +7311,83 @@ export namespace Prisma {
     printedBy?: NullableIntFieldUpdateOperationsInput | number | null
     quantity?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type SoldPhotoCreateInput = {
-    soldAt?: Date | string
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
-    notes?: string | null
-    photo: PhotoCreateNestedOneWithoutSoldPhotosInput
-    table: TableCreateNestedOneWithoutSoldPhotosInput
-    cashRegister: CashRegisterCreateNestedOneWithoutSoldPhotosInput
-    salesman?: UserCreateNestedOneWithoutSoldPhotosInput
-  }
-
-  export type SoldPhotoUncheckedCreateInput = {
-    id?: number
-    photoId: number
-    tableId: number
-    cashRegisterId: number
-    soldAt?: Date | string
-    soldBy?: number | null
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
-    notes?: string | null
-  }
-
-  export type SoldPhotoUpdateInput = {
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    photo?: PhotoUpdateOneRequiredWithoutSoldPhotosNestedInput
-    table?: TableUpdateOneRequiredWithoutSoldPhotosNestedInput
-    cashRegister?: CashRegisterUpdateOneRequiredWithoutSoldPhotosNestedInput
-    salesman?: UserUpdateOneWithoutSoldPhotosNestedInput
-  }
-
-  export type SoldPhotoUncheckedUpdateInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    photoId?: IntFieldUpdateOperationsInput | number
-    tableId?: IntFieldUpdateOperationsInput | number
-    cashRegisterId?: IntFieldUpdateOperationsInput | number
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    soldBy?: NullableIntFieldUpdateOperationsInput | number | null
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type SoldPhotoCreateManyInput = {
-    id?: number
-    photoId: number
-    tableId: number
-    cashRegisterId: number
-    soldAt?: Date | string
-    soldBy?: number | null
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
-    notes?: string | null
-  }
-
-  export type SoldPhotoUpdateManyMutationInput = {
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type SoldPhotoUncheckedUpdateManyInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    photoId?: IntFieldUpdateOperationsInput | number
-    tableId?: IntFieldUpdateOperationsInput | number
-    cashRegisterId?: IntFieldUpdateOperationsInput | number
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    soldBy?: NullableIntFieldUpdateOperationsInput | number | null
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isSold?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type CashRegisterCreateInput = {
-    date?: Date | string
-    openedAt?: Date | string
-    closedAt?: Date | string | null
-    initialBalance?: Decimal | DecimalJsLike | number | string
-    totalSales?: Decimal | DecimalJsLike | number | string
-    totalCash?: Decimal | DecimalJsLike | number | string
-    totalCard?: Decimal | DecimalJsLike | number | string
-    closingBalance?: Decimal | DecimalJsLike | number | string | null
+    registerDate?: Date | string
+    price: Decimal | DecimalJsLike | number | string
+    paymentType?: $Enums.PaymentType
     notes?: string | null
-    isClosed?: boolean
-    soldPhotos?: SoldPhotoCreateNestedManyWithoutCashRegisterInput
-    opener: UserCreateNestedOneWithoutOpenedRegistersInput
-    closer?: UserCreateNestedOneWithoutClosedRegistersInput
+    isDayClosed?: boolean
+    soldPhotos?: PhotoCreateNestedManyWithoutCashRegistersInput
+    soldByUser: UserCreateNestedOneWithoutCashRegistersInput
+    table: TableCreateNestedOneWithoutCashRegistersInput
   }
 
   export type CashRegisterUncheckedCreateInput = {
     id?: number
-    date?: Date | string
-    openedAt?: Date | string
-    closedAt?: Date | string | null
-    openedBy: number
-    closedBy?: number | null
-    initialBalance?: Decimal | DecimalJsLike | number | string
-    totalSales?: Decimal | DecimalJsLike | number | string
-    totalCash?: Decimal | DecimalJsLike | number | string
-    totalCard?: Decimal | DecimalJsLike | number | string
-    closingBalance?: Decimal | DecimalJsLike | number | string | null
+    registerDate?: Date | string
+    soldBy: number
+    tableId: number
+    price: Decimal | DecimalJsLike | number | string
+    paymentType?: $Enums.PaymentType
     notes?: string | null
-    isClosed?: boolean
-    soldPhotos?: SoldPhotoUncheckedCreateNestedManyWithoutCashRegisterInput
+    isDayClosed?: boolean
+    soldPhotos?: PhotoUncheckedCreateNestedManyWithoutCashRegistersInput
   }
 
   export type CashRegisterUpdateInput = {
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    initialBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    closingBalance?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    registerDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
     notes?: NullableStringFieldUpdateOperationsInput | string | null
-    isClosed?: BoolFieldUpdateOperationsInput | boolean
-    soldPhotos?: SoldPhotoUpdateManyWithoutCashRegisterNestedInput
-    opener?: UserUpdateOneRequiredWithoutOpenedRegistersNestedInput
-    closer?: UserUpdateOneWithoutClosedRegistersNestedInput
+    isDayClosed?: BoolFieldUpdateOperationsInput | boolean
+    soldPhotos?: PhotoUpdateManyWithoutCashRegistersNestedInput
+    soldByUser?: UserUpdateOneRequiredWithoutCashRegistersNestedInput
+    table?: TableUpdateOneRequiredWithoutCashRegistersNestedInput
   }
 
   export type CashRegisterUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    openedBy?: IntFieldUpdateOperationsInput | number
-    closedBy?: NullableIntFieldUpdateOperationsInput | number | null
-    initialBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    closingBalance?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    registerDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    soldBy?: IntFieldUpdateOperationsInput | number
+    tableId?: IntFieldUpdateOperationsInput | number
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
     notes?: NullableStringFieldUpdateOperationsInput | string | null
-    isClosed?: BoolFieldUpdateOperationsInput | boolean
-    soldPhotos?: SoldPhotoUncheckedUpdateManyWithoutCashRegisterNestedInput
+    isDayClosed?: BoolFieldUpdateOperationsInput | boolean
+    soldPhotos?: PhotoUncheckedUpdateManyWithoutCashRegistersNestedInput
   }
 
   export type CashRegisterCreateManyInput = {
     id?: number
-    date?: Date | string
-    openedAt?: Date | string
-    closedAt?: Date | string | null
-    openedBy: number
-    closedBy?: number | null
-    initialBalance?: Decimal | DecimalJsLike | number | string
-    totalSales?: Decimal | DecimalJsLike | number | string
-    totalCash?: Decimal | DecimalJsLike | number | string
-    totalCard?: Decimal | DecimalJsLike | number | string
-    closingBalance?: Decimal | DecimalJsLike | number | string | null
+    registerDate?: Date | string
+    soldBy: number
+    tableId: number
+    price: Decimal | DecimalJsLike | number | string
+    paymentType?: $Enums.PaymentType
     notes?: string | null
-    isClosed?: boolean
+    isDayClosed?: boolean
   }
 
   export type CashRegisterUpdateManyMutationInput = {
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    initialBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    closingBalance?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    registerDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
     notes?: NullableStringFieldUpdateOperationsInput | string | null
-    isClosed?: BoolFieldUpdateOperationsInput | boolean
+    isDayClosed?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type CashRegisterUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    openedBy?: IntFieldUpdateOperationsInput | number
-    closedBy?: NullableIntFieldUpdateOperationsInput | number | null
-    initialBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    closingBalance?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    registerDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    soldBy?: IntFieldUpdateOperationsInput | number
+    tableId?: IntFieldUpdateOperationsInput | number
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
     notes?: NullableStringFieldUpdateOperationsInput | string | null
-    isClosed?: BoolFieldUpdateOperationsInput | boolean
+    isDayClosed?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -8928,12 +7439,6 @@ export namespace Prisma {
     none?: PrintedPhotoWhereInput
   }
 
-  export type SoldPhotoListRelationFilter = {
-    every?: SoldPhotoWhereInput
-    some?: SoldPhotoWhereInput
-    none?: SoldPhotoWhereInput
-  }
-
   export type CashRegisterListRelationFilter = {
     every?: CashRegisterWhereInput
     some?: CashRegisterWhereInput
@@ -8941,10 +7446,6 @@ export namespace Prisma {
   }
 
   export type PrintedPhotoOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type SoldPhotoOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -9133,6 +7634,11 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type TableRelationFilter = {
     is?: TableWhereInput
     isNot?: TableWhereInput
@@ -9148,6 +7654,7 @@ export namespace Prisma {
     width?: SortOrder
     height?: SortOrder
     createdAt?: SortOrder
+    isSold?: SortOrder
   }
 
   export type PhotoAvgOrderByAggregateInput = {
@@ -9168,6 +7675,7 @@ export namespace Prisma {
     width?: SortOrder
     height?: SortOrder
     createdAt?: SortOrder
+    isSold?: SortOrder
   }
 
   export type PhotoMinOrderByAggregateInput = {
@@ -9180,6 +7688,7 @@ export namespace Prisma {
     width?: SortOrder
     height?: SortOrder
     createdAt?: SortOrder
+    isSold?: SortOrder
   }
 
   export type PhotoSumOrderByAggregateInput = {
@@ -9206,6 +7715,14 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
   export type PhotoRelationFilter = {
     is?: PhotoWhereInput
     isNot?: PhotoWhereInput
@@ -9224,6 +7741,7 @@ export namespace Prisma {
     printedBy?: SortOrder
     quantity?: SortOrder
     notes?: SortOrder
+    isSold?: SortOrder
   }
 
   export type PrintedPhotoAvgOrderByAggregateInput = {
@@ -9242,6 +7760,7 @@ export namespace Prisma {
     printedBy?: SortOrder
     quantity?: SortOrder
     notes?: SortOrder
+    isSold?: SortOrder
   }
 
   export type PrintedPhotoMinOrderByAggregateInput = {
@@ -9252,6 +7771,7 @@ export namespace Prisma {
     printedBy?: SortOrder
     quantity?: SortOrder
     notes?: SortOrder
+    isSold?: SortOrder
   }
 
   export type PrintedPhotoSumOrderByAggregateInput = {
@@ -9273,70 +7793,63 @@ export namespace Prisma {
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
   }
 
-  export type CashRegisterRelationFilter = {
-    is?: CashRegisterWhereInput
-    isNot?: CashRegisterWhereInput
+  export type EnumPaymentTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentType | EnumPaymentTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentType[]
+    notIn?: $Enums.PaymentType[]
+    not?: NestedEnumPaymentTypeFilter<$PrismaModel> | $Enums.PaymentType
   }
 
-  export type SoldPhotoCountOrderByAggregateInput = {
+  export type UserRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type CashRegisterCountOrderByAggregateInput = {
     id?: SortOrder
-    photoId?: SortOrder
-    tableId?: SortOrder
-    cashRegisterId?: SortOrder
-    soldAt?: SortOrder
+    registerDate?: SortOrder
     soldBy?: SortOrder
-    quantity?: SortOrder
-    unitPrice?: SortOrder
-    totalPrice?: SortOrder
+    tableId?: SortOrder
+    price?: SortOrder
+    paymentType?: SortOrder
     notes?: SortOrder
+    isDayClosed?: SortOrder
   }
 
-  export type SoldPhotoAvgOrderByAggregateInput = {
+  export type CashRegisterAvgOrderByAggregateInput = {
     id?: SortOrder
-    photoId?: SortOrder
-    tableId?: SortOrder
-    cashRegisterId?: SortOrder
     soldBy?: SortOrder
-    quantity?: SortOrder
-    unitPrice?: SortOrder
-    totalPrice?: SortOrder
+    tableId?: SortOrder
+    price?: SortOrder
   }
 
-  export type SoldPhotoMaxOrderByAggregateInput = {
+  export type CashRegisterMaxOrderByAggregateInput = {
     id?: SortOrder
-    photoId?: SortOrder
-    tableId?: SortOrder
-    cashRegisterId?: SortOrder
-    soldAt?: SortOrder
+    registerDate?: SortOrder
     soldBy?: SortOrder
-    quantity?: SortOrder
-    unitPrice?: SortOrder
-    totalPrice?: SortOrder
+    tableId?: SortOrder
+    price?: SortOrder
+    paymentType?: SortOrder
     notes?: SortOrder
+    isDayClosed?: SortOrder
   }
 
-  export type SoldPhotoMinOrderByAggregateInput = {
+  export type CashRegisterMinOrderByAggregateInput = {
     id?: SortOrder
-    photoId?: SortOrder
-    tableId?: SortOrder
-    cashRegisterId?: SortOrder
-    soldAt?: SortOrder
+    registerDate?: SortOrder
     soldBy?: SortOrder
-    quantity?: SortOrder
-    unitPrice?: SortOrder
-    totalPrice?: SortOrder
+    tableId?: SortOrder
+    price?: SortOrder
+    paymentType?: SortOrder
     notes?: SortOrder
+    isDayClosed?: SortOrder
   }
 
-  export type SoldPhotoSumOrderByAggregateInput = {
+  export type CashRegisterSumOrderByAggregateInput = {
     id?: SortOrder
-    photoId?: SortOrder
-    tableId?: SortOrder
-    cashRegisterId?: SortOrder
     soldBy?: SortOrder
-    quantity?: SortOrder
-    unitPrice?: SortOrder
-    totalPrice?: SortOrder
+    tableId?: SortOrder
+    price?: SortOrder
   }
 
   export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
@@ -9355,144 +7868,14 @@ export namespace Prisma {
     _max?: NestedDecimalFilter<$PrismaModel>
   }
 
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type DecimalNullableFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-  }
-
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
-  export type UserRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
-  }
-
-  export type CashRegisterCountOrderByAggregateInput = {
-    id?: SortOrder
-    date?: SortOrder
-    openedAt?: SortOrder
-    closedAt?: SortOrder
-    openedBy?: SortOrder
-    closedBy?: SortOrder
-    initialBalance?: SortOrder
-    totalSales?: SortOrder
-    totalCash?: SortOrder
-    totalCard?: SortOrder
-    closingBalance?: SortOrder
-    notes?: SortOrder
-    isClosed?: SortOrder
-  }
-
-  export type CashRegisterAvgOrderByAggregateInput = {
-    id?: SortOrder
-    openedBy?: SortOrder
-    closedBy?: SortOrder
-    initialBalance?: SortOrder
-    totalSales?: SortOrder
-    totalCash?: SortOrder
-    totalCard?: SortOrder
-    closingBalance?: SortOrder
-  }
-
-  export type CashRegisterMaxOrderByAggregateInput = {
-    id?: SortOrder
-    date?: SortOrder
-    openedAt?: SortOrder
-    closedAt?: SortOrder
-    openedBy?: SortOrder
-    closedBy?: SortOrder
-    initialBalance?: SortOrder
-    totalSales?: SortOrder
-    totalCash?: SortOrder
-    totalCard?: SortOrder
-    closingBalance?: SortOrder
-    notes?: SortOrder
-    isClosed?: SortOrder
-  }
-
-  export type CashRegisterMinOrderByAggregateInput = {
-    id?: SortOrder
-    date?: SortOrder
-    openedAt?: SortOrder
-    closedAt?: SortOrder
-    openedBy?: SortOrder
-    closedBy?: SortOrder
-    initialBalance?: SortOrder
-    totalSales?: SortOrder
-    totalCash?: SortOrder
-    totalCard?: SortOrder
-    closingBalance?: SortOrder
-    notes?: SortOrder
-    isClosed?: SortOrder
-  }
-
-  export type CashRegisterSumOrderByAggregateInput = {
-    id?: SortOrder
-    openedBy?: SortOrder
-    closedBy?: SortOrder
-    initialBalance?: SortOrder
-    totalSales?: SortOrder
-    totalCash?: SortOrder
-    totalCard?: SortOrder
-    closingBalance?: SortOrder
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
-  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedDecimalNullableFilter<$PrismaModel>
-    _sum?: NestedDecimalNullableFilter<$PrismaModel>
-    _min?: NestedDecimalNullableFilter<$PrismaModel>
-    _max?: NestedDecimalNullableFilter<$PrismaModel>
-  }
-
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  export type EnumPaymentTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentType | EnumPaymentTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentType[]
+    notIn?: $Enums.PaymentType[]
+    not?: NestedEnumPaymentTypeWithAggregatesFilter<$PrismaModel> | $Enums.PaymentType
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
+    _min?: NestedEnumPaymentTypeFilter<$PrismaModel>
+    _max?: NestedEnumPaymentTypeFilter<$PrismaModel>
   }
 
   export type PrintedPhotoCreateNestedManyWithoutPrinterInput = {
@@ -9502,24 +7885,10 @@ export namespace Prisma {
     connect?: PrintedPhotoWhereUniqueInput | PrintedPhotoWhereUniqueInput[]
   }
 
-  export type SoldPhotoCreateNestedManyWithoutSalesmanInput = {
-    create?: XOR<SoldPhotoCreateWithoutSalesmanInput, SoldPhotoUncheckedCreateWithoutSalesmanInput> | SoldPhotoCreateWithoutSalesmanInput[] | SoldPhotoUncheckedCreateWithoutSalesmanInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutSalesmanInput | SoldPhotoCreateOrConnectWithoutSalesmanInput[]
-    createMany?: SoldPhotoCreateManySalesmanInputEnvelope
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-  }
-
-  export type CashRegisterCreateNestedManyWithoutOpenerInput = {
-    create?: XOR<CashRegisterCreateWithoutOpenerInput, CashRegisterUncheckedCreateWithoutOpenerInput> | CashRegisterCreateWithoutOpenerInput[] | CashRegisterUncheckedCreateWithoutOpenerInput[]
-    connectOrCreate?: CashRegisterCreateOrConnectWithoutOpenerInput | CashRegisterCreateOrConnectWithoutOpenerInput[]
-    createMany?: CashRegisterCreateManyOpenerInputEnvelope
-    connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
-  }
-
-  export type CashRegisterCreateNestedManyWithoutCloserInput = {
-    create?: XOR<CashRegisterCreateWithoutCloserInput, CashRegisterUncheckedCreateWithoutCloserInput> | CashRegisterCreateWithoutCloserInput[] | CashRegisterUncheckedCreateWithoutCloserInput[]
-    connectOrCreate?: CashRegisterCreateOrConnectWithoutCloserInput | CashRegisterCreateOrConnectWithoutCloserInput[]
-    createMany?: CashRegisterCreateManyCloserInputEnvelope
+  export type CashRegisterCreateNestedManyWithoutSoldByUserInput = {
+    create?: XOR<CashRegisterCreateWithoutSoldByUserInput, CashRegisterUncheckedCreateWithoutSoldByUserInput> | CashRegisterCreateWithoutSoldByUserInput[] | CashRegisterUncheckedCreateWithoutSoldByUserInput[]
+    connectOrCreate?: CashRegisterCreateOrConnectWithoutSoldByUserInput | CashRegisterCreateOrConnectWithoutSoldByUserInput[]
+    createMany?: CashRegisterCreateManySoldByUserInputEnvelope
     connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
   }
 
@@ -9530,24 +7899,10 @@ export namespace Prisma {
     connect?: PrintedPhotoWhereUniqueInput | PrintedPhotoWhereUniqueInput[]
   }
 
-  export type SoldPhotoUncheckedCreateNestedManyWithoutSalesmanInput = {
-    create?: XOR<SoldPhotoCreateWithoutSalesmanInput, SoldPhotoUncheckedCreateWithoutSalesmanInput> | SoldPhotoCreateWithoutSalesmanInput[] | SoldPhotoUncheckedCreateWithoutSalesmanInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutSalesmanInput | SoldPhotoCreateOrConnectWithoutSalesmanInput[]
-    createMany?: SoldPhotoCreateManySalesmanInputEnvelope
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-  }
-
-  export type CashRegisterUncheckedCreateNestedManyWithoutOpenerInput = {
-    create?: XOR<CashRegisterCreateWithoutOpenerInput, CashRegisterUncheckedCreateWithoutOpenerInput> | CashRegisterCreateWithoutOpenerInput[] | CashRegisterUncheckedCreateWithoutOpenerInput[]
-    connectOrCreate?: CashRegisterCreateOrConnectWithoutOpenerInput | CashRegisterCreateOrConnectWithoutOpenerInput[]
-    createMany?: CashRegisterCreateManyOpenerInputEnvelope
-    connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
-  }
-
-  export type CashRegisterUncheckedCreateNestedManyWithoutCloserInput = {
-    create?: XOR<CashRegisterCreateWithoutCloserInput, CashRegisterUncheckedCreateWithoutCloserInput> | CashRegisterCreateWithoutCloserInput[] | CashRegisterUncheckedCreateWithoutCloserInput[]
-    connectOrCreate?: CashRegisterCreateOrConnectWithoutCloserInput | CashRegisterCreateOrConnectWithoutCloserInput[]
-    createMany?: CashRegisterCreateManyCloserInputEnvelope
+  export type CashRegisterUncheckedCreateNestedManyWithoutSoldByUserInput = {
+    create?: XOR<CashRegisterCreateWithoutSoldByUserInput, CashRegisterUncheckedCreateWithoutSoldByUserInput> | CashRegisterCreateWithoutSoldByUserInput[] | CashRegisterUncheckedCreateWithoutSoldByUserInput[]
+    connectOrCreate?: CashRegisterCreateOrConnectWithoutSoldByUserInput | CashRegisterCreateOrConnectWithoutSoldByUserInput[]
+    createMany?: CashRegisterCreateManySoldByUserInputEnvelope
     connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
   }
 
@@ -9577,45 +7932,17 @@ export namespace Prisma {
     deleteMany?: PrintedPhotoScalarWhereInput | PrintedPhotoScalarWhereInput[]
   }
 
-  export type SoldPhotoUpdateManyWithoutSalesmanNestedInput = {
-    create?: XOR<SoldPhotoCreateWithoutSalesmanInput, SoldPhotoUncheckedCreateWithoutSalesmanInput> | SoldPhotoCreateWithoutSalesmanInput[] | SoldPhotoUncheckedCreateWithoutSalesmanInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutSalesmanInput | SoldPhotoCreateOrConnectWithoutSalesmanInput[]
-    upsert?: SoldPhotoUpsertWithWhereUniqueWithoutSalesmanInput | SoldPhotoUpsertWithWhereUniqueWithoutSalesmanInput[]
-    createMany?: SoldPhotoCreateManySalesmanInputEnvelope
-    set?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    disconnect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    delete?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    update?: SoldPhotoUpdateWithWhereUniqueWithoutSalesmanInput | SoldPhotoUpdateWithWhereUniqueWithoutSalesmanInput[]
-    updateMany?: SoldPhotoUpdateManyWithWhereWithoutSalesmanInput | SoldPhotoUpdateManyWithWhereWithoutSalesmanInput[]
-    deleteMany?: SoldPhotoScalarWhereInput | SoldPhotoScalarWhereInput[]
-  }
-
-  export type CashRegisterUpdateManyWithoutOpenerNestedInput = {
-    create?: XOR<CashRegisterCreateWithoutOpenerInput, CashRegisterUncheckedCreateWithoutOpenerInput> | CashRegisterCreateWithoutOpenerInput[] | CashRegisterUncheckedCreateWithoutOpenerInput[]
-    connectOrCreate?: CashRegisterCreateOrConnectWithoutOpenerInput | CashRegisterCreateOrConnectWithoutOpenerInput[]
-    upsert?: CashRegisterUpsertWithWhereUniqueWithoutOpenerInput | CashRegisterUpsertWithWhereUniqueWithoutOpenerInput[]
-    createMany?: CashRegisterCreateManyOpenerInputEnvelope
+  export type CashRegisterUpdateManyWithoutSoldByUserNestedInput = {
+    create?: XOR<CashRegisterCreateWithoutSoldByUserInput, CashRegisterUncheckedCreateWithoutSoldByUserInput> | CashRegisterCreateWithoutSoldByUserInput[] | CashRegisterUncheckedCreateWithoutSoldByUserInput[]
+    connectOrCreate?: CashRegisterCreateOrConnectWithoutSoldByUserInput | CashRegisterCreateOrConnectWithoutSoldByUserInput[]
+    upsert?: CashRegisterUpsertWithWhereUniqueWithoutSoldByUserInput | CashRegisterUpsertWithWhereUniqueWithoutSoldByUserInput[]
+    createMany?: CashRegisterCreateManySoldByUserInputEnvelope
     set?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
     disconnect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
     delete?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
     connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
-    update?: CashRegisterUpdateWithWhereUniqueWithoutOpenerInput | CashRegisterUpdateWithWhereUniqueWithoutOpenerInput[]
-    updateMany?: CashRegisterUpdateManyWithWhereWithoutOpenerInput | CashRegisterUpdateManyWithWhereWithoutOpenerInput[]
-    deleteMany?: CashRegisterScalarWhereInput | CashRegisterScalarWhereInput[]
-  }
-
-  export type CashRegisterUpdateManyWithoutCloserNestedInput = {
-    create?: XOR<CashRegisterCreateWithoutCloserInput, CashRegisterUncheckedCreateWithoutCloserInput> | CashRegisterCreateWithoutCloserInput[] | CashRegisterUncheckedCreateWithoutCloserInput[]
-    connectOrCreate?: CashRegisterCreateOrConnectWithoutCloserInput | CashRegisterCreateOrConnectWithoutCloserInput[]
-    upsert?: CashRegisterUpsertWithWhereUniqueWithoutCloserInput | CashRegisterUpsertWithWhereUniqueWithoutCloserInput[]
-    createMany?: CashRegisterCreateManyCloserInputEnvelope
-    set?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
-    disconnect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
-    delete?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
-    connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
-    update?: CashRegisterUpdateWithWhereUniqueWithoutCloserInput | CashRegisterUpdateWithWhereUniqueWithoutCloserInput[]
-    updateMany?: CashRegisterUpdateManyWithWhereWithoutCloserInput | CashRegisterUpdateManyWithWhereWithoutCloserInput[]
+    update?: CashRegisterUpdateWithWhereUniqueWithoutSoldByUserInput | CashRegisterUpdateWithWhereUniqueWithoutSoldByUserInput[]
+    updateMany?: CashRegisterUpdateManyWithWhereWithoutSoldByUserInput | CashRegisterUpdateManyWithWhereWithoutSoldByUserInput[]
     deleteMany?: CashRegisterScalarWhereInput | CashRegisterScalarWhereInput[]
   }
 
@@ -9641,45 +7968,17 @@ export namespace Prisma {
     deleteMany?: PrintedPhotoScalarWhereInput | PrintedPhotoScalarWhereInput[]
   }
 
-  export type SoldPhotoUncheckedUpdateManyWithoutSalesmanNestedInput = {
-    create?: XOR<SoldPhotoCreateWithoutSalesmanInput, SoldPhotoUncheckedCreateWithoutSalesmanInput> | SoldPhotoCreateWithoutSalesmanInput[] | SoldPhotoUncheckedCreateWithoutSalesmanInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutSalesmanInput | SoldPhotoCreateOrConnectWithoutSalesmanInput[]
-    upsert?: SoldPhotoUpsertWithWhereUniqueWithoutSalesmanInput | SoldPhotoUpsertWithWhereUniqueWithoutSalesmanInput[]
-    createMany?: SoldPhotoCreateManySalesmanInputEnvelope
-    set?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    disconnect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    delete?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    update?: SoldPhotoUpdateWithWhereUniqueWithoutSalesmanInput | SoldPhotoUpdateWithWhereUniqueWithoutSalesmanInput[]
-    updateMany?: SoldPhotoUpdateManyWithWhereWithoutSalesmanInput | SoldPhotoUpdateManyWithWhereWithoutSalesmanInput[]
-    deleteMany?: SoldPhotoScalarWhereInput | SoldPhotoScalarWhereInput[]
-  }
-
-  export type CashRegisterUncheckedUpdateManyWithoutOpenerNestedInput = {
-    create?: XOR<CashRegisterCreateWithoutOpenerInput, CashRegisterUncheckedCreateWithoutOpenerInput> | CashRegisterCreateWithoutOpenerInput[] | CashRegisterUncheckedCreateWithoutOpenerInput[]
-    connectOrCreate?: CashRegisterCreateOrConnectWithoutOpenerInput | CashRegisterCreateOrConnectWithoutOpenerInput[]
-    upsert?: CashRegisterUpsertWithWhereUniqueWithoutOpenerInput | CashRegisterUpsertWithWhereUniqueWithoutOpenerInput[]
-    createMany?: CashRegisterCreateManyOpenerInputEnvelope
+  export type CashRegisterUncheckedUpdateManyWithoutSoldByUserNestedInput = {
+    create?: XOR<CashRegisterCreateWithoutSoldByUserInput, CashRegisterUncheckedCreateWithoutSoldByUserInput> | CashRegisterCreateWithoutSoldByUserInput[] | CashRegisterUncheckedCreateWithoutSoldByUserInput[]
+    connectOrCreate?: CashRegisterCreateOrConnectWithoutSoldByUserInput | CashRegisterCreateOrConnectWithoutSoldByUserInput[]
+    upsert?: CashRegisterUpsertWithWhereUniqueWithoutSoldByUserInput | CashRegisterUpsertWithWhereUniqueWithoutSoldByUserInput[]
+    createMany?: CashRegisterCreateManySoldByUserInputEnvelope
     set?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
     disconnect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
     delete?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
     connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
-    update?: CashRegisterUpdateWithWhereUniqueWithoutOpenerInput | CashRegisterUpdateWithWhereUniqueWithoutOpenerInput[]
-    updateMany?: CashRegisterUpdateManyWithWhereWithoutOpenerInput | CashRegisterUpdateManyWithWhereWithoutOpenerInput[]
-    deleteMany?: CashRegisterScalarWhereInput | CashRegisterScalarWhereInput[]
-  }
-
-  export type CashRegisterUncheckedUpdateManyWithoutCloserNestedInput = {
-    create?: XOR<CashRegisterCreateWithoutCloserInput, CashRegisterUncheckedCreateWithoutCloserInput> | CashRegisterCreateWithoutCloserInput[] | CashRegisterUncheckedCreateWithoutCloserInput[]
-    connectOrCreate?: CashRegisterCreateOrConnectWithoutCloserInput | CashRegisterCreateOrConnectWithoutCloserInput[]
-    upsert?: CashRegisterUpsertWithWhereUniqueWithoutCloserInput | CashRegisterUpsertWithWhereUniqueWithoutCloserInput[]
-    createMany?: CashRegisterCreateManyCloserInputEnvelope
-    set?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
-    disconnect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
-    delete?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
-    connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
-    update?: CashRegisterUpdateWithWhereUniqueWithoutCloserInput | CashRegisterUpdateWithWhereUniqueWithoutCloserInput[]
-    updateMany?: CashRegisterUpdateManyWithWhereWithoutCloserInput | CashRegisterUpdateManyWithWhereWithoutCloserInput[]
+    update?: CashRegisterUpdateWithWhereUniqueWithoutSoldByUserInput | CashRegisterUpdateWithWhereUniqueWithoutSoldByUserInput[]
+    updateMany?: CashRegisterUpdateManyWithWhereWithoutSoldByUserInput | CashRegisterUpdateManyWithWhereWithoutSoldByUserInput[]
     deleteMany?: CashRegisterScalarWhereInput | CashRegisterScalarWhereInput[]
   }
 
@@ -9697,11 +7996,11 @@ export namespace Prisma {
     connect?: PrintedPhotoWhereUniqueInput | PrintedPhotoWhereUniqueInput[]
   }
 
-  export type SoldPhotoCreateNestedManyWithoutTableInput = {
-    create?: XOR<SoldPhotoCreateWithoutTableInput, SoldPhotoUncheckedCreateWithoutTableInput> | SoldPhotoCreateWithoutTableInput[] | SoldPhotoUncheckedCreateWithoutTableInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutTableInput | SoldPhotoCreateOrConnectWithoutTableInput[]
-    createMany?: SoldPhotoCreateManyTableInputEnvelope
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
+  export type CashRegisterCreateNestedManyWithoutTableInput = {
+    create?: XOR<CashRegisterCreateWithoutTableInput, CashRegisterUncheckedCreateWithoutTableInput> | CashRegisterCreateWithoutTableInput[] | CashRegisterUncheckedCreateWithoutTableInput[]
+    connectOrCreate?: CashRegisterCreateOrConnectWithoutTableInput | CashRegisterCreateOrConnectWithoutTableInput[]
+    createMany?: CashRegisterCreateManyTableInputEnvelope
+    connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
   }
 
   export type PhotoUncheckedCreateNestedManyWithoutTableInput = {
@@ -9718,11 +8017,11 @@ export namespace Prisma {
     connect?: PrintedPhotoWhereUniqueInput | PrintedPhotoWhereUniqueInput[]
   }
 
-  export type SoldPhotoUncheckedCreateNestedManyWithoutTableInput = {
-    create?: XOR<SoldPhotoCreateWithoutTableInput, SoldPhotoUncheckedCreateWithoutTableInput> | SoldPhotoCreateWithoutTableInput[] | SoldPhotoUncheckedCreateWithoutTableInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutTableInput | SoldPhotoCreateOrConnectWithoutTableInput[]
-    createMany?: SoldPhotoCreateManyTableInputEnvelope
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
+  export type CashRegisterUncheckedCreateNestedManyWithoutTableInput = {
+    create?: XOR<CashRegisterCreateWithoutTableInput, CashRegisterUncheckedCreateWithoutTableInput> | CashRegisterCreateWithoutTableInput[] | CashRegisterUncheckedCreateWithoutTableInput[]
+    connectOrCreate?: CashRegisterCreateOrConnectWithoutTableInput | CashRegisterCreateOrConnectWithoutTableInput[]
+    createMany?: CashRegisterCreateManyTableInputEnvelope
+    connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
@@ -9757,18 +8056,18 @@ export namespace Prisma {
     deleteMany?: PrintedPhotoScalarWhereInput | PrintedPhotoScalarWhereInput[]
   }
 
-  export type SoldPhotoUpdateManyWithoutTableNestedInput = {
-    create?: XOR<SoldPhotoCreateWithoutTableInput, SoldPhotoUncheckedCreateWithoutTableInput> | SoldPhotoCreateWithoutTableInput[] | SoldPhotoUncheckedCreateWithoutTableInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutTableInput | SoldPhotoCreateOrConnectWithoutTableInput[]
-    upsert?: SoldPhotoUpsertWithWhereUniqueWithoutTableInput | SoldPhotoUpsertWithWhereUniqueWithoutTableInput[]
-    createMany?: SoldPhotoCreateManyTableInputEnvelope
-    set?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    disconnect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    delete?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    update?: SoldPhotoUpdateWithWhereUniqueWithoutTableInput | SoldPhotoUpdateWithWhereUniqueWithoutTableInput[]
-    updateMany?: SoldPhotoUpdateManyWithWhereWithoutTableInput | SoldPhotoUpdateManyWithWhereWithoutTableInput[]
-    deleteMany?: SoldPhotoScalarWhereInput | SoldPhotoScalarWhereInput[]
+  export type CashRegisterUpdateManyWithoutTableNestedInput = {
+    create?: XOR<CashRegisterCreateWithoutTableInput, CashRegisterUncheckedCreateWithoutTableInput> | CashRegisterCreateWithoutTableInput[] | CashRegisterUncheckedCreateWithoutTableInput[]
+    connectOrCreate?: CashRegisterCreateOrConnectWithoutTableInput | CashRegisterCreateOrConnectWithoutTableInput[]
+    upsert?: CashRegisterUpsertWithWhereUniqueWithoutTableInput | CashRegisterUpsertWithWhereUniqueWithoutTableInput[]
+    createMany?: CashRegisterCreateManyTableInputEnvelope
+    set?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    disconnect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    delete?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    update?: CashRegisterUpdateWithWhereUniqueWithoutTableInput | CashRegisterUpdateWithWhereUniqueWithoutTableInput[]
+    updateMany?: CashRegisterUpdateManyWithWhereWithoutTableInput | CashRegisterUpdateManyWithWhereWithoutTableInput[]
+    deleteMany?: CashRegisterScalarWhereInput | CashRegisterScalarWhereInput[]
   }
 
   export type PhotoUncheckedUpdateManyWithoutTableNestedInput = {
@@ -9799,18 +8098,18 @@ export namespace Prisma {
     deleteMany?: PrintedPhotoScalarWhereInput | PrintedPhotoScalarWhereInput[]
   }
 
-  export type SoldPhotoUncheckedUpdateManyWithoutTableNestedInput = {
-    create?: XOR<SoldPhotoCreateWithoutTableInput, SoldPhotoUncheckedCreateWithoutTableInput> | SoldPhotoCreateWithoutTableInput[] | SoldPhotoUncheckedCreateWithoutTableInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutTableInput | SoldPhotoCreateOrConnectWithoutTableInput[]
-    upsert?: SoldPhotoUpsertWithWhereUniqueWithoutTableInput | SoldPhotoUpsertWithWhereUniqueWithoutTableInput[]
-    createMany?: SoldPhotoCreateManyTableInputEnvelope
-    set?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    disconnect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    delete?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    update?: SoldPhotoUpdateWithWhereUniqueWithoutTableInput | SoldPhotoUpdateWithWhereUniqueWithoutTableInput[]
-    updateMany?: SoldPhotoUpdateManyWithWhereWithoutTableInput | SoldPhotoUpdateManyWithWhereWithoutTableInput[]
-    deleteMany?: SoldPhotoScalarWhereInput | SoldPhotoScalarWhereInput[]
+  export type CashRegisterUncheckedUpdateManyWithoutTableNestedInput = {
+    create?: XOR<CashRegisterCreateWithoutTableInput, CashRegisterUncheckedCreateWithoutTableInput> | CashRegisterCreateWithoutTableInput[] | CashRegisterUncheckedCreateWithoutTableInput[]
+    connectOrCreate?: CashRegisterCreateOrConnectWithoutTableInput | CashRegisterCreateOrConnectWithoutTableInput[]
+    upsert?: CashRegisterUpsertWithWhereUniqueWithoutTableInput | CashRegisterUpsertWithWhereUniqueWithoutTableInput[]
+    createMany?: CashRegisterCreateManyTableInputEnvelope
+    set?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    disconnect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    delete?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    update?: CashRegisterUpdateWithWhereUniqueWithoutTableInput | CashRegisterUpdateWithWhereUniqueWithoutTableInput[]
+    updateMany?: CashRegisterUpdateManyWithWhereWithoutTableInput | CashRegisterUpdateManyWithWhereWithoutTableInput[]
+    deleteMany?: CashRegisterScalarWhereInput | CashRegisterScalarWhereInput[]
   }
 
   export type TableCreateNestedOneWithoutPhotosInput = {
@@ -9826,11 +8125,10 @@ export namespace Prisma {
     connect?: PrintedPhotoWhereUniqueInput | PrintedPhotoWhereUniqueInput[]
   }
 
-  export type SoldPhotoCreateNestedManyWithoutPhotoInput = {
-    create?: XOR<SoldPhotoCreateWithoutPhotoInput, SoldPhotoUncheckedCreateWithoutPhotoInput> | SoldPhotoCreateWithoutPhotoInput[] | SoldPhotoUncheckedCreateWithoutPhotoInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutPhotoInput | SoldPhotoCreateOrConnectWithoutPhotoInput[]
-    createMany?: SoldPhotoCreateManyPhotoInputEnvelope
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
+  export type CashRegisterCreateNestedManyWithoutSoldPhotosInput = {
+    create?: XOR<CashRegisterCreateWithoutSoldPhotosInput, CashRegisterUncheckedCreateWithoutSoldPhotosInput> | CashRegisterCreateWithoutSoldPhotosInput[] | CashRegisterUncheckedCreateWithoutSoldPhotosInput[]
+    connectOrCreate?: CashRegisterCreateOrConnectWithoutSoldPhotosInput | CashRegisterCreateOrConnectWithoutSoldPhotosInput[]
+    connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
   }
 
   export type PrintedPhotoUncheckedCreateNestedManyWithoutPhotoInput = {
@@ -9840,11 +8138,10 @@ export namespace Prisma {
     connect?: PrintedPhotoWhereUniqueInput | PrintedPhotoWhereUniqueInput[]
   }
 
-  export type SoldPhotoUncheckedCreateNestedManyWithoutPhotoInput = {
-    create?: XOR<SoldPhotoCreateWithoutPhotoInput, SoldPhotoUncheckedCreateWithoutPhotoInput> | SoldPhotoCreateWithoutPhotoInput[] | SoldPhotoUncheckedCreateWithoutPhotoInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutPhotoInput | SoldPhotoCreateOrConnectWithoutPhotoInput[]
-    createMany?: SoldPhotoCreateManyPhotoInputEnvelope
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
+  export type CashRegisterUncheckedCreateNestedManyWithoutSoldPhotosInput = {
+    create?: XOR<CashRegisterCreateWithoutSoldPhotosInput, CashRegisterUncheckedCreateWithoutSoldPhotosInput> | CashRegisterCreateWithoutSoldPhotosInput[] | CashRegisterUncheckedCreateWithoutSoldPhotosInput[]
+    connectOrCreate?: CashRegisterCreateOrConnectWithoutSoldPhotosInput | CashRegisterCreateOrConnectWithoutSoldPhotosInput[]
+    connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
   }
 
   export type NullableIntFieldUpdateOperationsInput = {
@@ -9853,6 +8150,10 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
   }
 
   export type TableUpdateOneRequiredWithoutPhotosNestedInput = {
@@ -9877,18 +8178,17 @@ export namespace Prisma {
     deleteMany?: PrintedPhotoScalarWhereInput | PrintedPhotoScalarWhereInput[]
   }
 
-  export type SoldPhotoUpdateManyWithoutPhotoNestedInput = {
-    create?: XOR<SoldPhotoCreateWithoutPhotoInput, SoldPhotoUncheckedCreateWithoutPhotoInput> | SoldPhotoCreateWithoutPhotoInput[] | SoldPhotoUncheckedCreateWithoutPhotoInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutPhotoInput | SoldPhotoCreateOrConnectWithoutPhotoInput[]
-    upsert?: SoldPhotoUpsertWithWhereUniqueWithoutPhotoInput | SoldPhotoUpsertWithWhereUniqueWithoutPhotoInput[]
-    createMany?: SoldPhotoCreateManyPhotoInputEnvelope
-    set?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    disconnect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    delete?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    update?: SoldPhotoUpdateWithWhereUniqueWithoutPhotoInput | SoldPhotoUpdateWithWhereUniqueWithoutPhotoInput[]
-    updateMany?: SoldPhotoUpdateManyWithWhereWithoutPhotoInput | SoldPhotoUpdateManyWithWhereWithoutPhotoInput[]
-    deleteMany?: SoldPhotoScalarWhereInput | SoldPhotoScalarWhereInput[]
+  export type CashRegisterUpdateManyWithoutSoldPhotosNestedInput = {
+    create?: XOR<CashRegisterCreateWithoutSoldPhotosInput, CashRegisterUncheckedCreateWithoutSoldPhotosInput> | CashRegisterCreateWithoutSoldPhotosInput[] | CashRegisterUncheckedCreateWithoutSoldPhotosInput[]
+    connectOrCreate?: CashRegisterCreateOrConnectWithoutSoldPhotosInput | CashRegisterCreateOrConnectWithoutSoldPhotosInput[]
+    upsert?: CashRegisterUpsertWithWhereUniqueWithoutSoldPhotosInput | CashRegisterUpsertWithWhereUniqueWithoutSoldPhotosInput[]
+    set?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    disconnect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    delete?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    update?: CashRegisterUpdateWithWhereUniqueWithoutSoldPhotosInput | CashRegisterUpdateWithWhereUniqueWithoutSoldPhotosInput[]
+    updateMany?: CashRegisterUpdateManyWithWhereWithoutSoldPhotosInput | CashRegisterUpdateManyWithWhereWithoutSoldPhotosInput[]
+    deleteMany?: CashRegisterScalarWhereInput | CashRegisterScalarWhereInput[]
   }
 
   export type PrintedPhotoUncheckedUpdateManyWithoutPhotoNestedInput = {
@@ -9905,18 +8205,17 @@ export namespace Prisma {
     deleteMany?: PrintedPhotoScalarWhereInput | PrintedPhotoScalarWhereInput[]
   }
 
-  export type SoldPhotoUncheckedUpdateManyWithoutPhotoNestedInput = {
-    create?: XOR<SoldPhotoCreateWithoutPhotoInput, SoldPhotoUncheckedCreateWithoutPhotoInput> | SoldPhotoCreateWithoutPhotoInput[] | SoldPhotoUncheckedCreateWithoutPhotoInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutPhotoInput | SoldPhotoCreateOrConnectWithoutPhotoInput[]
-    upsert?: SoldPhotoUpsertWithWhereUniqueWithoutPhotoInput | SoldPhotoUpsertWithWhereUniqueWithoutPhotoInput[]
-    createMany?: SoldPhotoCreateManyPhotoInputEnvelope
-    set?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    disconnect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    delete?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    update?: SoldPhotoUpdateWithWhereUniqueWithoutPhotoInput | SoldPhotoUpdateWithWhereUniqueWithoutPhotoInput[]
-    updateMany?: SoldPhotoUpdateManyWithWhereWithoutPhotoInput | SoldPhotoUpdateManyWithWhereWithoutPhotoInput[]
-    deleteMany?: SoldPhotoScalarWhereInput | SoldPhotoScalarWhereInput[]
+  export type CashRegisterUncheckedUpdateManyWithoutSoldPhotosNestedInput = {
+    create?: XOR<CashRegisterCreateWithoutSoldPhotosInput, CashRegisterUncheckedCreateWithoutSoldPhotosInput> | CashRegisterCreateWithoutSoldPhotosInput[] | CashRegisterUncheckedCreateWithoutSoldPhotosInput[]
+    connectOrCreate?: CashRegisterCreateOrConnectWithoutSoldPhotosInput | CashRegisterCreateOrConnectWithoutSoldPhotosInput[]
+    upsert?: CashRegisterUpsertWithWhereUniqueWithoutSoldPhotosInput | CashRegisterUpsertWithWhereUniqueWithoutSoldPhotosInput[]
+    set?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    disconnect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    delete?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    connect?: CashRegisterWhereUniqueInput | CashRegisterWhereUniqueInput[]
+    update?: CashRegisterUpdateWithWhereUniqueWithoutSoldPhotosInput | CashRegisterUpdateWithWhereUniqueWithoutSoldPhotosInput[]
+    updateMany?: CashRegisterUpdateManyWithWhereWithoutSoldPhotosInput | CashRegisterUpdateManyWithWhereWithoutSoldPhotosInput[]
+    deleteMany?: CashRegisterScalarWhereInput | CashRegisterScalarWhereInput[]
   }
 
   export type PhotoCreateNestedOneWithoutPrintedPhotosInput = {
@@ -9963,28 +8262,28 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPrintedPhotosInput, UserUpdateWithoutPrintedPhotosInput>, UserUncheckedUpdateWithoutPrintedPhotosInput>
   }
 
-  export type PhotoCreateNestedOneWithoutSoldPhotosInput = {
-    create?: XOR<PhotoCreateWithoutSoldPhotosInput, PhotoUncheckedCreateWithoutSoldPhotosInput>
-    connectOrCreate?: PhotoCreateOrConnectWithoutSoldPhotosInput
-    connect?: PhotoWhereUniqueInput
+  export type PhotoCreateNestedManyWithoutCashRegistersInput = {
+    create?: XOR<PhotoCreateWithoutCashRegistersInput, PhotoUncheckedCreateWithoutCashRegistersInput> | PhotoCreateWithoutCashRegistersInput[] | PhotoUncheckedCreateWithoutCashRegistersInput[]
+    connectOrCreate?: PhotoCreateOrConnectWithoutCashRegistersInput | PhotoCreateOrConnectWithoutCashRegistersInput[]
+    connect?: PhotoWhereUniqueInput | PhotoWhereUniqueInput[]
   }
 
-  export type TableCreateNestedOneWithoutSoldPhotosInput = {
-    create?: XOR<TableCreateWithoutSoldPhotosInput, TableUncheckedCreateWithoutSoldPhotosInput>
-    connectOrCreate?: TableCreateOrConnectWithoutSoldPhotosInput
+  export type UserCreateNestedOneWithoutCashRegistersInput = {
+    create?: XOR<UserCreateWithoutCashRegistersInput, UserUncheckedCreateWithoutCashRegistersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCashRegistersInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type TableCreateNestedOneWithoutCashRegistersInput = {
+    create?: XOR<TableCreateWithoutCashRegistersInput, TableUncheckedCreateWithoutCashRegistersInput>
+    connectOrCreate?: TableCreateOrConnectWithoutCashRegistersInput
     connect?: TableWhereUniqueInput
   }
 
-  export type CashRegisterCreateNestedOneWithoutSoldPhotosInput = {
-    create?: XOR<CashRegisterCreateWithoutSoldPhotosInput, CashRegisterUncheckedCreateWithoutSoldPhotosInput>
-    connectOrCreate?: CashRegisterCreateOrConnectWithoutSoldPhotosInput
-    connect?: CashRegisterWhereUniqueInput
-  }
-
-  export type UserCreateNestedOneWithoutSoldPhotosInput = {
-    create?: XOR<UserCreateWithoutSoldPhotosInput, UserUncheckedCreateWithoutSoldPhotosInput>
-    connectOrCreate?: UserCreateOrConnectWithoutSoldPhotosInput
-    connect?: UserWhereUniqueInput
+  export type PhotoUncheckedCreateNestedManyWithoutCashRegistersInput = {
+    create?: XOR<PhotoCreateWithoutCashRegistersInput, PhotoUncheckedCreateWithoutCashRegistersInput> | PhotoCreateWithoutCashRegistersInput[] | PhotoUncheckedCreateWithoutCashRegistersInput[]
+    connectOrCreate?: PhotoCreateOrConnectWithoutCashRegistersInput | PhotoCreateOrConnectWithoutCashRegistersInput[]
+    connect?: PhotoWhereUniqueInput | PhotoWhereUniqueInput[]
   }
 
   export type DecimalFieldUpdateOperationsInput = {
@@ -9995,126 +8294,50 @@ export namespace Prisma {
     divide?: Decimal | DecimalJsLike | number | string
   }
 
-  export type PhotoUpdateOneRequiredWithoutSoldPhotosNestedInput = {
-    create?: XOR<PhotoCreateWithoutSoldPhotosInput, PhotoUncheckedCreateWithoutSoldPhotosInput>
-    connectOrCreate?: PhotoCreateOrConnectWithoutSoldPhotosInput
-    upsert?: PhotoUpsertWithoutSoldPhotosInput
-    connect?: PhotoWhereUniqueInput
-    update?: XOR<XOR<PhotoUpdateToOneWithWhereWithoutSoldPhotosInput, PhotoUpdateWithoutSoldPhotosInput>, PhotoUncheckedUpdateWithoutSoldPhotosInput>
+  export type EnumPaymentTypeFieldUpdateOperationsInput = {
+    set?: $Enums.PaymentType
   }
 
-  export type TableUpdateOneRequiredWithoutSoldPhotosNestedInput = {
-    create?: XOR<TableCreateWithoutSoldPhotosInput, TableUncheckedCreateWithoutSoldPhotosInput>
-    connectOrCreate?: TableCreateOrConnectWithoutSoldPhotosInput
-    upsert?: TableUpsertWithoutSoldPhotosInput
+  export type PhotoUpdateManyWithoutCashRegistersNestedInput = {
+    create?: XOR<PhotoCreateWithoutCashRegistersInput, PhotoUncheckedCreateWithoutCashRegistersInput> | PhotoCreateWithoutCashRegistersInput[] | PhotoUncheckedCreateWithoutCashRegistersInput[]
+    connectOrCreate?: PhotoCreateOrConnectWithoutCashRegistersInput | PhotoCreateOrConnectWithoutCashRegistersInput[]
+    upsert?: PhotoUpsertWithWhereUniqueWithoutCashRegistersInput | PhotoUpsertWithWhereUniqueWithoutCashRegistersInput[]
+    set?: PhotoWhereUniqueInput | PhotoWhereUniqueInput[]
+    disconnect?: PhotoWhereUniqueInput | PhotoWhereUniqueInput[]
+    delete?: PhotoWhereUniqueInput | PhotoWhereUniqueInput[]
+    connect?: PhotoWhereUniqueInput | PhotoWhereUniqueInput[]
+    update?: PhotoUpdateWithWhereUniqueWithoutCashRegistersInput | PhotoUpdateWithWhereUniqueWithoutCashRegistersInput[]
+    updateMany?: PhotoUpdateManyWithWhereWithoutCashRegistersInput | PhotoUpdateManyWithWhereWithoutCashRegistersInput[]
+    deleteMany?: PhotoScalarWhereInput | PhotoScalarWhereInput[]
+  }
+
+  export type UserUpdateOneRequiredWithoutCashRegistersNestedInput = {
+    create?: XOR<UserCreateWithoutCashRegistersInput, UserUncheckedCreateWithoutCashRegistersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCashRegistersInput
+    upsert?: UserUpsertWithoutCashRegistersInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCashRegistersInput, UserUpdateWithoutCashRegistersInput>, UserUncheckedUpdateWithoutCashRegistersInput>
+  }
+
+  export type TableUpdateOneRequiredWithoutCashRegistersNestedInput = {
+    create?: XOR<TableCreateWithoutCashRegistersInput, TableUncheckedCreateWithoutCashRegistersInput>
+    connectOrCreate?: TableCreateOrConnectWithoutCashRegistersInput
+    upsert?: TableUpsertWithoutCashRegistersInput
     connect?: TableWhereUniqueInput
-    update?: XOR<XOR<TableUpdateToOneWithWhereWithoutSoldPhotosInput, TableUpdateWithoutSoldPhotosInput>, TableUncheckedUpdateWithoutSoldPhotosInput>
+    update?: XOR<XOR<TableUpdateToOneWithWhereWithoutCashRegistersInput, TableUpdateWithoutCashRegistersInput>, TableUncheckedUpdateWithoutCashRegistersInput>
   }
 
-  export type CashRegisterUpdateOneRequiredWithoutSoldPhotosNestedInput = {
-    create?: XOR<CashRegisterCreateWithoutSoldPhotosInput, CashRegisterUncheckedCreateWithoutSoldPhotosInput>
-    connectOrCreate?: CashRegisterCreateOrConnectWithoutSoldPhotosInput
-    upsert?: CashRegisterUpsertWithoutSoldPhotosInput
-    connect?: CashRegisterWhereUniqueInput
-    update?: XOR<XOR<CashRegisterUpdateToOneWithWhereWithoutSoldPhotosInput, CashRegisterUpdateWithoutSoldPhotosInput>, CashRegisterUncheckedUpdateWithoutSoldPhotosInput>
-  }
-
-  export type UserUpdateOneWithoutSoldPhotosNestedInput = {
-    create?: XOR<UserCreateWithoutSoldPhotosInput, UserUncheckedCreateWithoutSoldPhotosInput>
-    connectOrCreate?: UserCreateOrConnectWithoutSoldPhotosInput
-    upsert?: UserUpsertWithoutSoldPhotosInput
-    disconnect?: UserWhereInput | boolean
-    delete?: UserWhereInput | boolean
-    connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSoldPhotosInput, UserUpdateWithoutSoldPhotosInput>, UserUncheckedUpdateWithoutSoldPhotosInput>
-  }
-
-  export type SoldPhotoCreateNestedManyWithoutCashRegisterInput = {
-    create?: XOR<SoldPhotoCreateWithoutCashRegisterInput, SoldPhotoUncheckedCreateWithoutCashRegisterInput> | SoldPhotoCreateWithoutCashRegisterInput[] | SoldPhotoUncheckedCreateWithoutCashRegisterInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutCashRegisterInput | SoldPhotoCreateOrConnectWithoutCashRegisterInput[]
-    createMany?: SoldPhotoCreateManyCashRegisterInputEnvelope
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-  }
-
-  export type UserCreateNestedOneWithoutOpenedRegistersInput = {
-    create?: XOR<UserCreateWithoutOpenedRegistersInput, UserUncheckedCreateWithoutOpenedRegistersInput>
-    connectOrCreate?: UserCreateOrConnectWithoutOpenedRegistersInput
-    connect?: UserWhereUniqueInput
-  }
-
-  export type UserCreateNestedOneWithoutClosedRegistersInput = {
-    create?: XOR<UserCreateWithoutClosedRegistersInput, UserUncheckedCreateWithoutClosedRegistersInput>
-    connectOrCreate?: UserCreateOrConnectWithoutClosedRegistersInput
-    connect?: UserWhereUniqueInput
-  }
-
-  export type SoldPhotoUncheckedCreateNestedManyWithoutCashRegisterInput = {
-    create?: XOR<SoldPhotoCreateWithoutCashRegisterInput, SoldPhotoUncheckedCreateWithoutCashRegisterInput> | SoldPhotoCreateWithoutCashRegisterInput[] | SoldPhotoUncheckedCreateWithoutCashRegisterInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutCashRegisterInput | SoldPhotoCreateOrConnectWithoutCashRegisterInput[]
-    createMany?: SoldPhotoCreateManyCashRegisterInputEnvelope
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
-  }
-
-  export type NullableDecimalFieldUpdateOperationsInput = {
-    set?: Decimal | DecimalJsLike | number | string | null
-    increment?: Decimal | DecimalJsLike | number | string
-    decrement?: Decimal | DecimalJsLike | number | string
-    multiply?: Decimal | DecimalJsLike | number | string
-    divide?: Decimal | DecimalJsLike | number | string
-  }
-
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
-  }
-
-  export type SoldPhotoUpdateManyWithoutCashRegisterNestedInput = {
-    create?: XOR<SoldPhotoCreateWithoutCashRegisterInput, SoldPhotoUncheckedCreateWithoutCashRegisterInput> | SoldPhotoCreateWithoutCashRegisterInput[] | SoldPhotoUncheckedCreateWithoutCashRegisterInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutCashRegisterInput | SoldPhotoCreateOrConnectWithoutCashRegisterInput[]
-    upsert?: SoldPhotoUpsertWithWhereUniqueWithoutCashRegisterInput | SoldPhotoUpsertWithWhereUniqueWithoutCashRegisterInput[]
-    createMany?: SoldPhotoCreateManyCashRegisterInputEnvelope
-    set?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    disconnect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    delete?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    update?: SoldPhotoUpdateWithWhereUniqueWithoutCashRegisterInput | SoldPhotoUpdateWithWhereUniqueWithoutCashRegisterInput[]
-    updateMany?: SoldPhotoUpdateManyWithWhereWithoutCashRegisterInput | SoldPhotoUpdateManyWithWhereWithoutCashRegisterInput[]
-    deleteMany?: SoldPhotoScalarWhereInput | SoldPhotoScalarWhereInput[]
-  }
-
-  export type UserUpdateOneRequiredWithoutOpenedRegistersNestedInput = {
-    create?: XOR<UserCreateWithoutOpenedRegistersInput, UserUncheckedCreateWithoutOpenedRegistersInput>
-    connectOrCreate?: UserCreateOrConnectWithoutOpenedRegistersInput
-    upsert?: UserUpsertWithoutOpenedRegistersInput
-    connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutOpenedRegistersInput, UserUpdateWithoutOpenedRegistersInput>, UserUncheckedUpdateWithoutOpenedRegistersInput>
-  }
-
-  export type UserUpdateOneWithoutClosedRegistersNestedInput = {
-    create?: XOR<UserCreateWithoutClosedRegistersInput, UserUncheckedCreateWithoutClosedRegistersInput>
-    connectOrCreate?: UserCreateOrConnectWithoutClosedRegistersInput
-    upsert?: UserUpsertWithoutClosedRegistersInput
-    disconnect?: UserWhereInput | boolean
-    delete?: UserWhereInput | boolean
-    connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutClosedRegistersInput, UserUpdateWithoutClosedRegistersInput>, UserUncheckedUpdateWithoutClosedRegistersInput>
-  }
-
-  export type SoldPhotoUncheckedUpdateManyWithoutCashRegisterNestedInput = {
-    create?: XOR<SoldPhotoCreateWithoutCashRegisterInput, SoldPhotoUncheckedCreateWithoutCashRegisterInput> | SoldPhotoCreateWithoutCashRegisterInput[] | SoldPhotoUncheckedCreateWithoutCashRegisterInput[]
-    connectOrCreate?: SoldPhotoCreateOrConnectWithoutCashRegisterInput | SoldPhotoCreateOrConnectWithoutCashRegisterInput[]
-    upsert?: SoldPhotoUpsertWithWhereUniqueWithoutCashRegisterInput | SoldPhotoUpsertWithWhereUniqueWithoutCashRegisterInput[]
-    createMany?: SoldPhotoCreateManyCashRegisterInputEnvelope
-    set?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    disconnect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    delete?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    connect?: SoldPhotoWhereUniqueInput | SoldPhotoWhereUniqueInput[]
-    update?: SoldPhotoUpdateWithWhereUniqueWithoutCashRegisterInput | SoldPhotoUpdateWithWhereUniqueWithoutCashRegisterInput[]
-    updateMany?: SoldPhotoUpdateManyWithWhereWithoutCashRegisterInput | SoldPhotoUpdateManyWithWhereWithoutCashRegisterInput[]
-    deleteMany?: SoldPhotoScalarWhereInput | SoldPhotoScalarWhereInput[]
+  export type PhotoUncheckedUpdateManyWithoutCashRegistersNestedInput = {
+    create?: XOR<PhotoCreateWithoutCashRegistersInput, PhotoUncheckedCreateWithoutCashRegistersInput> | PhotoCreateWithoutCashRegistersInput[] | PhotoUncheckedCreateWithoutCashRegistersInput[]
+    connectOrCreate?: PhotoCreateOrConnectWithoutCashRegistersInput | PhotoCreateOrConnectWithoutCashRegistersInput[]
+    upsert?: PhotoUpsertWithWhereUniqueWithoutCashRegistersInput | PhotoUpsertWithWhereUniqueWithoutCashRegistersInput[]
+    set?: PhotoWhereUniqueInput | PhotoWhereUniqueInput[]
+    disconnect?: PhotoWhereUniqueInput | PhotoWhereUniqueInput[]
+    delete?: PhotoWhereUniqueInput | PhotoWhereUniqueInput[]
+    connect?: PhotoWhereUniqueInput | PhotoWhereUniqueInput[]
+    update?: PhotoUpdateWithWhereUniqueWithoutCashRegistersInput | PhotoUpdateWithWhereUniqueWithoutCashRegistersInput[]
+    updateMany?: PhotoUpdateManyWithWhereWithoutCashRegistersInput | PhotoUpdateManyWithWhereWithoutCashRegistersInput[]
+    deleteMany?: PhotoScalarWhereInput | PhotoScalarWhereInput[]
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -10270,6 +8493,11 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | null
@@ -10297,6 +8525,14 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
   export type NestedDecimalFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     in?: Decimal[] | DecimalJsLike[] | number[] | string[]
@@ -10306,6 +8542,13 @@ export namespace Prisma {
     gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type NestedEnumPaymentTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentType | EnumPaymentTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentType[]
+    notIn?: $Enums.PaymentType[]
+    not?: NestedEnumPaymentTypeFilter<$PrismaModel> | $Enums.PaymentType
   }
 
   export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
@@ -10324,75 +8567,21 @@ export namespace Prisma {
     _max?: NestedDecimalFilter<$PrismaModel>
   }
 
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-  }
-
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
-  export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedDecimalNullableFilter<$PrismaModel>
-    _sum?: NestedDecimalNullableFilter<$PrismaModel>
-    _min?: NestedDecimalNullableFilter<$PrismaModel>
-    _max?: NestedDecimalNullableFilter<$PrismaModel>
-  }
-
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  export type NestedEnumPaymentTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentType | EnumPaymentTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentType[]
+    notIn?: $Enums.PaymentType[]
+    not?: NestedEnumPaymentTypeWithAggregatesFilter<$PrismaModel> | $Enums.PaymentType
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
+    _min?: NestedEnumPaymentTypeFilter<$PrismaModel>
+    _max?: NestedEnumPaymentTypeFilter<$PrismaModel>
   }
 
   export type PrintedPhotoCreateWithoutPrinterInput = {
     printedAt?: Date | string
     quantity?: number
     notes?: string | null
+    isSold?: boolean
     photo: PhotoCreateNestedOneWithoutPrintedPhotosInput
     table: TableCreateNestedOneWithoutPrintedPhotosInput
   }
@@ -10404,6 +8593,7 @@ export namespace Prisma {
     printedAt?: Date | string
     quantity?: number
     notes?: string | null
+    isSold?: boolean
   }
 
   export type PrintedPhotoCreateOrConnectWithoutPrinterInput = {
@@ -10416,118 +8606,34 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type SoldPhotoCreateWithoutSalesmanInput = {
-    soldAt?: Date | string
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
+  export type CashRegisterCreateWithoutSoldByUserInput = {
+    registerDate?: Date | string
+    price: Decimal | DecimalJsLike | number | string
+    paymentType?: $Enums.PaymentType
     notes?: string | null
-    photo: PhotoCreateNestedOneWithoutSoldPhotosInput
-    table: TableCreateNestedOneWithoutSoldPhotosInput
-    cashRegister: CashRegisterCreateNestedOneWithoutSoldPhotosInput
+    isDayClosed?: boolean
+    soldPhotos?: PhotoCreateNestedManyWithoutCashRegistersInput
+    table: TableCreateNestedOneWithoutCashRegistersInput
   }
 
-  export type SoldPhotoUncheckedCreateWithoutSalesmanInput = {
+  export type CashRegisterUncheckedCreateWithoutSoldByUserInput = {
     id?: number
-    photoId: number
+    registerDate?: Date | string
     tableId: number
-    cashRegisterId: number
-    soldAt?: Date | string
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
+    price: Decimal | DecimalJsLike | number | string
+    paymentType?: $Enums.PaymentType
     notes?: string | null
+    isDayClosed?: boolean
+    soldPhotos?: PhotoUncheckedCreateNestedManyWithoutCashRegistersInput
   }
 
-  export type SoldPhotoCreateOrConnectWithoutSalesmanInput = {
-    where: SoldPhotoWhereUniqueInput
-    create: XOR<SoldPhotoCreateWithoutSalesmanInput, SoldPhotoUncheckedCreateWithoutSalesmanInput>
-  }
-
-  export type SoldPhotoCreateManySalesmanInputEnvelope = {
-    data: SoldPhotoCreateManySalesmanInput | SoldPhotoCreateManySalesmanInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type CashRegisterCreateWithoutOpenerInput = {
-    date?: Date | string
-    openedAt?: Date | string
-    closedAt?: Date | string | null
-    initialBalance?: Decimal | DecimalJsLike | number | string
-    totalSales?: Decimal | DecimalJsLike | number | string
-    totalCash?: Decimal | DecimalJsLike | number | string
-    totalCard?: Decimal | DecimalJsLike | number | string
-    closingBalance?: Decimal | DecimalJsLike | number | string | null
-    notes?: string | null
-    isClosed?: boolean
-    soldPhotos?: SoldPhotoCreateNestedManyWithoutCashRegisterInput
-    closer?: UserCreateNestedOneWithoutClosedRegistersInput
-  }
-
-  export type CashRegisterUncheckedCreateWithoutOpenerInput = {
-    id?: number
-    date?: Date | string
-    openedAt?: Date | string
-    closedAt?: Date | string | null
-    closedBy?: number | null
-    initialBalance?: Decimal | DecimalJsLike | number | string
-    totalSales?: Decimal | DecimalJsLike | number | string
-    totalCash?: Decimal | DecimalJsLike | number | string
-    totalCard?: Decimal | DecimalJsLike | number | string
-    closingBalance?: Decimal | DecimalJsLike | number | string | null
-    notes?: string | null
-    isClosed?: boolean
-    soldPhotos?: SoldPhotoUncheckedCreateNestedManyWithoutCashRegisterInput
-  }
-
-  export type CashRegisterCreateOrConnectWithoutOpenerInput = {
+  export type CashRegisterCreateOrConnectWithoutSoldByUserInput = {
     where: CashRegisterWhereUniqueInput
-    create: XOR<CashRegisterCreateWithoutOpenerInput, CashRegisterUncheckedCreateWithoutOpenerInput>
+    create: XOR<CashRegisterCreateWithoutSoldByUserInput, CashRegisterUncheckedCreateWithoutSoldByUserInput>
   }
 
-  export type CashRegisterCreateManyOpenerInputEnvelope = {
-    data: CashRegisterCreateManyOpenerInput | CashRegisterCreateManyOpenerInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type CashRegisterCreateWithoutCloserInput = {
-    date?: Date | string
-    openedAt?: Date | string
-    closedAt?: Date | string | null
-    initialBalance?: Decimal | DecimalJsLike | number | string
-    totalSales?: Decimal | DecimalJsLike | number | string
-    totalCash?: Decimal | DecimalJsLike | number | string
-    totalCard?: Decimal | DecimalJsLike | number | string
-    closingBalance?: Decimal | DecimalJsLike | number | string | null
-    notes?: string | null
-    isClosed?: boolean
-    soldPhotos?: SoldPhotoCreateNestedManyWithoutCashRegisterInput
-    opener: UserCreateNestedOneWithoutOpenedRegistersInput
-  }
-
-  export type CashRegisterUncheckedCreateWithoutCloserInput = {
-    id?: number
-    date?: Date | string
-    openedAt?: Date | string
-    closedAt?: Date | string | null
-    openedBy: number
-    initialBalance?: Decimal | DecimalJsLike | number | string
-    totalSales?: Decimal | DecimalJsLike | number | string
-    totalCash?: Decimal | DecimalJsLike | number | string
-    totalCard?: Decimal | DecimalJsLike | number | string
-    closingBalance?: Decimal | DecimalJsLike | number | string | null
-    notes?: string | null
-    isClosed?: boolean
-    soldPhotos?: SoldPhotoUncheckedCreateNestedManyWithoutCashRegisterInput
-  }
-
-  export type CashRegisterCreateOrConnectWithoutCloserInput = {
-    where: CashRegisterWhereUniqueInput
-    create: XOR<CashRegisterCreateWithoutCloserInput, CashRegisterUncheckedCreateWithoutCloserInput>
-  }
-
-  export type CashRegisterCreateManyCloserInputEnvelope = {
-    data: CashRegisterCreateManyCloserInput | CashRegisterCreateManyCloserInput[]
+  export type CashRegisterCreateManySoldByUserInputEnvelope = {
+    data: CashRegisterCreateManySoldByUserInput | CashRegisterCreateManySoldByUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -10558,54 +8664,23 @@ export namespace Prisma {
     printedBy?: IntNullableFilter<"PrintedPhoto"> | number | null
     quantity?: IntFilter<"PrintedPhoto"> | number
     notes?: StringNullableFilter<"PrintedPhoto"> | string | null
+    isSold?: BoolFilter<"PrintedPhoto"> | boolean
   }
 
-  export type SoldPhotoUpsertWithWhereUniqueWithoutSalesmanInput = {
-    where: SoldPhotoWhereUniqueInput
-    update: XOR<SoldPhotoUpdateWithoutSalesmanInput, SoldPhotoUncheckedUpdateWithoutSalesmanInput>
-    create: XOR<SoldPhotoCreateWithoutSalesmanInput, SoldPhotoUncheckedCreateWithoutSalesmanInput>
-  }
-
-  export type SoldPhotoUpdateWithWhereUniqueWithoutSalesmanInput = {
-    where: SoldPhotoWhereUniqueInput
-    data: XOR<SoldPhotoUpdateWithoutSalesmanInput, SoldPhotoUncheckedUpdateWithoutSalesmanInput>
-  }
-
-  export type SoldPhotoUpdateManyWithWhereWithoutSalesmanInput = {
-    where: SoldPhotoScalarWhereInput
-    data: XOR<SoldPhotoUpdateManyMutationInput, SoldPhotoUncheckedUpdateManyWithoutSalesmanInput>
-  }
-
-  export type SoldPhotoScalarWhereInput = {
-    AND?: SoldPhotoScalarWhereInput | SoldPhotoScalarWhereInput[]
-    OR?: SoldPhotoScalarWhereInput[]
-    NOT?: SoldPhotoScalarWhereInput | SoldPhotoScalarWhereInput[]
-    id?: IntFilter<"SoldPhoto"> | number
-    photoId?: IntFilter<"SoldPhoto"> | number
-    tableId?: IntFilter<"SoldPhoto"> | number
-    cashRegisterId?: IntFilter<"SoldPhoto"> | number
-    soldAt?: DateTimeFilter<"SoldPhoto"> | Date | string
-    soldBy?: IntNullableFilter<"SoldPhoto"> | number | null
-    quantity?: IntFilter<"SoldPhoto"> | number
-    unitPrice?: DecimalFilter<"SoldPhoto"> | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFilter<"SoldPhoto"> | Decimal | DecimalJsLike | number | string
-    notes?: StringNullableFilter<"SoldPhoto"> | string | null
-  }
-
-  export type CashRegisterUpsertWithWhereUniqueWithoutOpenerInput = {
+  export type CashRegisterUpsertWithWhereUniqueWithoutSoldByUserInput = {
     where: CashRegisterWhereUniqueInput
-    update: XOR<CashRegisterUpdateWithoutOpenerInput, CashRegisterUncheckedUpdateWithoutOpenerInput>
-    create: XOR<CashRegisterCreateWithoutOpenerInput, CashRegisterUncheckedCreateWithoutOpenerInput>
+    update: XOR<CashRegisterUpdateWithoutSoldByUserInput, CashRegisterUncheckedUpdateWithoutSoldByUserInput>
+    create: XOR<CashRegisterCreateWithoutSoldByUserInput, CashRegisterUncheckedCreateWithoutSoldByUserInput>
   }
 
-  export type CashRegisterUpdateWithWhereUniqueWithoutOpenerInput = {
+  export type CashRegisterUpdateWithWhereUniqueWithoutSoldByUserInput = {
     where: CashRegisterWhereUniqueInput
-    data: XOR<CashRegisterUpdateWithoutOpenerInput, CashRegisterUncheckedUpdateWithoutOpenerInput>
+    data: XOR<CashRegisterUpdateWithoutSoldByUserInput, CashRegisterUncheckedUpdateWithoutSoldByUserInput>
   }
 
-  export type CashRegisterUpdateManyWithWhereWithoutOpenerInput = {
+  export type CashRegisterUpdateManyWithWhereWithoutSoldByUserInput = {
     where: CashRegisterScalarWhereInput
-    data: XOR<CashRegisterUpdateManyMutationInput, CashRegisterUncheckedUpdateManyWithoutOpenerInput>
+    data: XOR<CashRegisterUpdateManyMutationInput, CashRegisterUncheckedUpdateManyWithoutSoldByUserInput>
   }
 
   export type CashRegisterScalarWhereInput = {
@@ -10613,34 +8688,13 @@ export namespace Prisma {
     OR?: CashRegisterScalarWhereInput[]
     NOT?: CashRegisterScalarWhereInput | CashRegisterScalarWhereInput[]
     id?: IntFilter<"CashRegister"> | number
-    date?: DateTimeFilter<"CashRegister"> | Date | string
-    openedAt?: DateTimeFilter<"CashRegister"> | Date | string
-    closedAt?: DateTimeNullableFilter<"CashRegister"> | Date | string | null
-    openedBy?: IntFilter<"CashRegister"> | number
-    closedBy?: IntNullableFilter<"CashRegister"> | number | null
-    initialBalance?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
-    closingBalance?: DecimalNullableFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string | null
+    registerDate?: DateTimeFilter<"CashRegister"> | Date | string
+    soldBy?: IntFilter<"CashRegister"> | number
+    tableId?: IntFilter<"CashRegister"> | number
+    price?: DecimalFilter<"CashRegister"> | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFilter<"CashRegister"> | $Enums.PaymentType
     notes?: StringNullableFilter<"CashRegister"> | string | null
-    isClosed?: BoolFilter<"CashRegister"> | boolean
-  }
-
-  export type CashRegisterUpsertWithWhereUniqueWithoutCloserInput = {
-    where: CashRegisterWhereUniqueInput
-    update: XOR<CashRegisterUpdateWithoutCloserInput, CashRegisterUncheckedUpdateWithoutCloserInput>
-    create: XOR<CashRegisterCreateWithoutCloserInput, CashRegisterUncheckedCreateWithoutCloserInput>
-  }
-
-  export type CashRegisterUpdateWithWhereUniqueWithoutCloserInput = {
-    where: CashRegisterWhereUniqueInput
-    data: XOR<CashRegisterUpdateWithoutCloserInput, CashRegisterUncheckedUpdateWithoutCloserInput>
-  }
-
-  export type CashRegisterUpdateManyWithWhereWithoutCloserInput = {
-    where: CashRegisterScalarWhereInput
-    data: XOR<CashRegisterUpdateManyMutationInput, CashRegisterUncheckedUpdateManyWithoutCloserInput>
+    isDayClosed?: BoolFilter<"CashRegister"> | boolean
   }
 
   export type PhotoCreateWithoutTableInput = {
@@ -10651,8 +8705,9 @@ export namespace Prisma {
     width?: number | null
     height?: number | null
     createdAt?: Date | string
+    isSold?: boolean
     printedPhotos?: PrintedPhotoCreateNestedManyWithoutPhotoInput
-    soldPhotos?: SoldPhotoCreateNestedManyWithoutPhotoInput
+    cashRegisters?: CashRegisterCreateNestedManyWithoutSoldPhotosInput
   }
 
   export type PhotoUncheckedCreateWithoutTableInput = {
@@ -10664,8 +8719,9 @@ export namespace Prisma {
     width?: number | null
     height?: number | null
     createdAt?: Date | string
+    isSold?: boolean
     printedPhotos?: PrintedPhotoUncheckedCreateNestedManyWithoutPhotoInput
-    soldPhotos?: SoldPhotoUncheckedCreateNestedManyWithoutPhotoInput
+    cashRegisters?: CashRegisterUncheckedCreateNestedManyWithoutSoldPhotosInput
   }
 
   export type PhotoCreateOrConnectWithoutTableInput = {
@@ -10682,6 +8738,7 @@ export namespace Prisma {
     printedAt?: Date | string
     quantity?: number
     notes?: string | null
+    isSold?: boolean
     photo: PhotoCreateNestedOneWithoutPrintedPhotosInput
     printer?: UserCreateNestedOneWithoutPrintedPhotosInput
   }
@@ -10693,6 +8750,7 @@ export namespace Prisma {
     printedBy?: number | null
     quantity?: number
     notes?: string | null
+    isSold?: boolean
   }
 
   export type PrintedPhotoCreateOrConnectWithoutTableInput = {
@@ -10705,36 +8763,34 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type SoldPhotoCreateWithoutTableInput = {
-    soldAt?: Date | string
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
+  export type CashRegisterCreateWithoutTableInput = {
+    registerDate?: Date | string
+    price: Decimal | DecimalJsLike | number | string
+    paymentType?: $Enums.PaymentType
     notes?: string | null
-    photo: PhotoCreateNestedOneWithoutSoldPhotosInput
-    cashRegister: CashRegisterCreateNestedOneWithoutSoldPhotosInput
-    salesman?: UserCreateNestedOneWithoutSoldPhotosInput
+    isDayClosed?: boolean
+    soldPhotos?: PhotoCreateNestedManyWithoutCashRegistersInput
+    soldByUser: UserCreateNestedOneWithoutCashRegistersInput
   }
 
-  export type SoldPhotoUncheckedCreateWithoutTableInput = {
+  export type CashRegisterUncheckedCreateWithoutTableInput = {
     id?: number
-    photoId: number
-    cashRegisterId: number
-    soldAt?: Date | string
-    soldBy?: number | null
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
+    registerDate?: Date | string
+    soldBy: number
+    price: Decimal | DecimalJsLike | number | string
+    paymentType?: $Enums.PaymentType
     notes?: string | null
+    isDayClosed?: boolean
+    soldPhotos?: PhotoUncheckedCreateNestedManyWithoutCashRegistersInput
   }
 
-  export type SoldPhotoCreateOrConnectWithoutTableInput = {
-    where: SoldPhotoWhereUniqueInput
-    create: XOR<SoldPhotoCreateWithoutTableInput, SoldPhotoUncheckedCreateWithoutTableInput>
+  export type CashRegisterCreateOrConnectWithoutTableInput = {
+    where: CashRegisterWhereUniqueInput
+    create: XOR<CashRegisterCreateWithoutTableInput, CashRegisterUncheckedCreateWithoutTableInput>
   }
 
-  export type SoldPhotoCreateManyTableInputEnvelope = {
-    data: SoldPhotoCreateManyTableInput | SoldPhotoCreateManyTableInput[]
+  export type CashRegisterCreateManyTableInputEnvelope = {
+    data: CashRegisterCreateManyTableInput | CashRegisterCreateManyTableInput[]
     skipDuplicates?: boolean
   }
 
@@ -10767,6 +8823,7 @@ export namespace Prisma {
     width?: IntNullableFilter<"Photo"> | number | null
     height?: IntNullableFilter<"Photo"> | number | null
     createdAt?: DateTimeFilter<"Photo"> | Date | string
+    isSold?: BoolFilter<"Photo"> | boolean
   }
 
   export type PrintedPhotoUpsertWithWhereUniqueWithoutTableInput = {
@@ -10785,20 +8842,20 @@ export namespace Prisma {
     data: XOR<PrintedPhotoUpdateManyMutationInput, PrintedPhotoUncheckedUpdateManyWithoutTableInput>
   }
 
-  export type SoldPhotoUpsertWithWhereUniqueWithoutTableInput = {
-    where: SoldPhotoWhereUniqueInput
-    update: XOR<SoldPhotoUpdateWithoutTableInput, SoldPhotoUncheckedUpdateWithoutTableInput>
-    create: XOR<SoldPhotoCreateWithoutTableInput, SoldPhotoUncheckedCreateWithoutTableInput>
+  export type CashRegisterUpsertWithWhereUniqueWithoutTableInput = {
+    where: CashRegisterWhereUniqueInput
+    update: XOR<CashRegisterUpdateWithoutTableInput, CashRegisterUncheckedUpdateWithoutTableInput>
+    create: XOR<CashRegisterCreateWithoutTableInput, CashRegisterUncheckedCreateWithoutTableInput>
   }
 
-  export type SoldPhotoUpdateWithWhereUniqueWithoutTableInput = {
-    where: SoldPhotoWhereUniqueInput
-    data: XOR<SoldPhotoUpdateWithoutTableInput, SoldPhotoUncheckedUpdateWithoutTableInput>
+  export type CashRegisterUpdateWithWhereUniqueWithoutTableInput = {
+    where: CashRegisterWhereUniqueInput
+    data: XOR<CashRegisterUpdateWithoutTableInput, CashRegisterUncheckedUpdateWithoutTableInput>
   }
 
-  export type SoldPhotoUpdateManyWithWhereWithoutTableInput = {
-    where: SoldPhotoScalarWhereInput
-    data: XOR<SoldPhotoUpdateManyMutationInput, SoldPhotoUncheckedUpdateManyWithoutTableInput>
+  export type CashRegisterUpdateManyWithWhereWithoutTableInput = {
+    where: CashRegisterScalarWhereInput
+    data: XOR<CashRegisterUpdateManyMutationInput, CashRegisterUncheckedUpdateManyWithoutTableInput>
   }
 
   export type TableCreateWithoutPhotosInput = {
@@ -10807,7 +8864,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     printedPhotos?: PrintedPhotoCreateNestedManyWithoutTableInput
-    soldPhotos?: SoldPhotoCreateNestedManyWithoutTableInput
+    cashRegisters?: CashRegisterCreateNestedManyWithoutTableInput
   }
 
   export type TableUncheckedCreateWithoutPhotosInput = {
@@ -10817,7 +8874,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     printedPhotos?: PrintedPhotoUncheckedCreateNestedManyWithoutTableInput
-    soldPhotos?: SoldPhotoUncheckedCreateNestedManyWithoutTableInput
+    cashRegisters?: CashRegisterUncheckedCreateNestedManyWithoutTableInput
   }
 
   export type TableCreateOrConnectWithoutPhotosInput = {
@@ -10829,6 +8886,7 @@ export namespace Prisma {
     printedAt?: Date | string
     quantity?: number
     notes?: string | null
+    isSold?: boolean
     table: TableCreateNestedOneWithoutPrintedPhotosInput
     printer?: UserCreateNestedOneWithoutPrintedPhotosInput
   }
@@ -10840,6 +8898,7 @@ export namespace Prisma {
     printedBy?: number | null
     quantity?: number
     notes?: string | null
+    isSold?: boolean
   }
 
   export type PrintedPhotoCreateOrConnectWithoutPhotoInput = {
@@ -10852,37 +8911,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type SoldPhotoCreateWithoutPhotoInput = {
-    soldAt?: Date | string
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
+  export type CashRegisterCreateWithoutSoldPhotosInput = {
+    registerDate?: Date | string
+    price: Decimal | DecimalJsLike | number | string
+    paymentType?: $Enums.PaymentType
     notes?: string | null
-    table: TableCreateNestedOneWithoutSoldPhotosInput
-    cashRegister: CashRegisterCreateNestedOneWithoutSoldPhotosInput
-    salesman?: UserCreateNestedOneWithoutSoldPhotosInput
+    isDayClosed?: boolean
+    soldByUser: UserCreateNestedOneWithoutCashRegistersInput
+    table: TableCreateNestedOneWithoutCashRegistersInput
   }
 
-  export type SoldPhotoUncheckedCreateWithoutPhotoInput = {
+  export type CashRegisterUncheckedCreateWithoutSoldPhotosInput = {
     id?: number
+    registerDate?: Date | string
+    soldBy: number
     tableId: number
-    cashRegisterId: number
-    soldAt?: Date | string
-    soldBy?: number | null
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
+    price: Decimal | DecimalJsLike | number | string
+    paymentType?: $Enums.PaymentType
     notes?: string | null
+    isDayClosed?: boolean
   }
 
-  export type SoldPhotoCreateOrConnectWithoutPhotoInput = {
-    where: SoldPhotoWhereUniqueInput
-    create: XOR<SoldPhotoCreateWithoutPhotoInput, SoldPhotoUncheckedCreateWithoutPhotoInput>
-  }
-
-  export type SoldPhotoCreateManyPhotoInputEnvelope = {
-    data: SoldPhotoCreateManyPhotoInput | SoldPhotoCreateManyPhotoInput[]
-    skipDuplicates?: boolean
+  export type CashRegisterCreateOrConnectWithoutSoldPhotosInput = {
+    where: CashRegisterWhereUniqueInput
+    create: XOR<CashRegisterCreateWithoutSoldPhotosInput, CashRegisterUncheckedCreateWithoutSoldPhotosInput>
   }
 
   export type TableUpsertWithoutPhotosInput = {
@@ -10902,7 +8954,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     printedPhotos?: PrintedPhotoUpdateManyWithoutTableNestedInput
-    soldPhotos?: SoldPhotoUpdateManyWithoutTableNestedInput
+    cashRegisters?: CashRegisterUpdateManyWithoutTableNestedInput
   }
 
   export type TableUncheckedUpdateWithoutPhotosInput = {
@@ -10912,7 +8964,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     printedPhotos?: PrintedPhotoUncheckedUpdateManyWithoutTableNestedInput
-    soldPhotos?: SoldPhotoUncheckedUpdateManyWithoutTableNestedInput
+    cashRegisters?: CashRegisterUncheckedUpdateManyWithoutTableNestedInput
   }
 
   export type PrintedPhotoUpsertWithWhereUniqueWithoutPhotoInput = {
@@ -10931,20 +8983,20 @@ export namespace Prisma {
     data: XOR<PrintedPhotoUpdateManyMutationInput, PrintedPhotoUncheckedUpdateManyWithoutPhotoInput>
   }
 
-  export type SoldPhotoUpsertWithWhereUniqueWithoutPhotoInput = {
-    where: SoldPhotoWhereUniqueInput
-    update: XOR<SoldPhotoUpdateWithoutPhotoInput, SoldPhotoUncheckedUpdateWithoutPhotoInput>
-    create: XOR<SoldPhotoCreateWithoutPhotoInput, SoldPhotoUncheckedCreateWithoutPhotoInput>
+  export type CashRegisterUpsertWithWhereUniqueWithoutSoldPhotosInput = {
+    where: CashRegisterWhereUniqueInput
+    update: XOR<CashRegisterUpdateWithoutSoldPhotosInput, CashRegisterUncheckedUpdateWithoutSoldPhotosInput>
+    create: XOR<CashRegisterCreateWithoutSoldPhotosInput, CashRegisterUncheckedCreateWithoutSoldPhotosInput>
   }
 
-  export type SoldPhotoUpdateWithWhereUniqueWithoutPhotoInput = {
-    where: SoldPhotoWhereUniqueInput
-    data: XOR<SoldPhotoUpdateWithoutPhotoInput, SoldPhotoUncheckedUpdateWithoutPhotoInput>
+  export type CashRegisterUpdateWithWhereUniqueWithoutSoldPhotosInput = {
+    where: CashRegisterWhereUniqueInput
+    data: XOR<CashRegisterUpdateWithoutSoldPhotosInput, CashRegisterUncheckedUpdateWithoutSoldPhotosInput>
   }
 
-  export type SoldPhotoUpdateManyWithWhereWithoutPhotoInput = {
-    where: SoldPhotoScalarWhereInput
-    data: XOR<SoldPhotoUpdateManyMutationInput, SoldPhotoUncheckedUpdateManyWithoutPhotoInput>
+  export type CashRegisterUpdateManyWithWhereWithoutSoldPhotosInput = {
+    where: CashRegisterScalarWhereInput
+    data: XOR<CashRegisterUpdateManyMutationInput, CashRegisterUncheckedUpdateManyWithoutSoldPhotosInput>
   }
 
   export type PhotoCreateWithoutPrintedPhotosInput = {
@@ -10955,8 +9007,9 @@ export namespace Prisma {
     width?: number | null
     height?: number | null
     createdAt?: Date | string
+    isSold?: boolean
     table: TableCreateNestedOneWithoutPhotosInput
-    soldPhotos?: SoldPhotoCreateNestedManyWithoutPhotoInput
+    cashRegisters?: CashRegisterCreateNestedManyWithoutSoldPhotosInput
   }
 
   export type PhotoUncheckedCreateWithoutPrintedPhotosInput = {
@@ -10969,7 +9022,8 @@ export namespace Prisma {
     width?: number | null
     height?: number | null
     createdAt?: Date | string
-    soldPhotos?: SoldPhotoUncheckedCreateNestedManyWithoutPhotoInput
+    isSold?: boolean
+    cashRegisters?: CashRegisterUncheckedCreateNestedManyWithoutSoldPhotosInput
   }
 
   export type PhotoCreateOrConnectWithoutPrintedPhotosInput = {
@@ -10983,7 +9037,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     photos?: PhotoCreateNestedManyWithoutTableInput
-    soldPhotos?: SoldPhotoCreateNestedManyWithoutTableInput
+    cashRegisters?: CashRegisterCreateNestedManyWithoutTableInput
   }
 
   export type TableUncheckedCreateWithoutPrintedPhotosInput = {
@@ -10993,7 +9047,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     photos?: PhotoUncheckedCreateNestedManyWithoutTableInput
-    soldPhotos?: SoldPhotoUncheckedCreateNestedManyWithoutTableInput
+    cashRegisters?: CashRegisterUncheckedCreateNestedManyWithoutTableInput
   }
 
   export type TableCreateOrConnectWithoutPrintedPhotosInput = {
@@ -11007,9 +9061,7 @@ export namespace Prisma {
     passwordHash: string
     role?: $Enums.Role
     createdAt?: Date | string
-    soldPhotos?: SoldPhotoCreateNestedManyWithoutSalesmanInput
-    openedRegisters?: CashRegisterCreateNestedManyWithoutOpenerInput
-    closedRegisters?: CashRegisterCreateNestedManyWithoutCloserInput
+    cashRegisters?: CashRegisterCreateNestedManyWithoutSoldByUserInput
   }
 
   export type UserUncheckedCreateWithoutPrintedPhotosInput = {
@@ -11019,9 +9071,7 @@ export namespace Prisma {
     passwordHash: string
     role?: $Enums.Role
     createdAt?: Date | string
-    soldPhotos?: SoldPhotoUncheckedCreateNestedManyWithoutSalesmanInput
-    openedRegisters?: CashRegisterUncheckedCreateNestedManyWithoutOpenerInput
-    closedRegisters?: CashRegisterUncheckedCreateNestedManyWithoutCloserInput
+    cashRegisters?: CashRegisterUncheckedCreateNestedManyWithoutSoldByUserInput
   }
 
   export type UserCreateOrConnectWithoutPrintedPhotosInput = {
@@ -11048,8 +9098,9 @@ export namespace Prisma {
     width?: NullableIntFieldUpdateOperationsInput | number | null
     height?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isSold?: BoolFieldUpdateOperationsInput | boolean
     table?: TableUpdateOneRequiredWithoutPhotosNestedInput
-    soldPhotos?: SoldPhotoUpdateManyWithoutPhotoNestedInput
+    cashRegisters?: CashRegisterUpdateManyWithoutSoldPhotosNestedInput
   }
 
   export type PhotoUncheckedUpdateWithoutPrintedPhotosInput = {
@@ -11062,7 +9113,8 @@ export namespace Prisma {
     width?: NullableIntFieldUpdateOperationsInput | number | null
     height?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    soldPhotos?: SoldPhotoUncheckedUpdateManyWithoutPhotoNestedInput
+    isSold?: BoolFieldUpdateOperationsInput | boolean
+    cashRegisters?: CashRegisterUncheckedUpdateManyWithoutSoldPhotosNestedInput
   }
 
   export type TableUpsertWithoutPrintedPhotosInput = {
@@ -11082,7 +9134,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     photos?: PhotoUpdateManyWithoutTableNestedInput
-    soldPhotos?: SoldPhotoUpdateManyWithoutTableNestedInput
+    cashRegisters?: CashRegisterUpdateManyWithoutTableNestedInput
   }
 
   export type TableUncheckedUpdateWithoutPrintedPhotosInput = {
@@ -11092,7 +9144,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     photos?: PhotoUncheckedUpdateManyWithoutTableNestedInput
-    soldPhotos?: SoldPhotoUncheckedUpdateManyWithoutTableNestedInput
+    cashRegisters?: CashRegisterUncheckedUpdateManyWithoutTableNestedInput
   }
 
   export type UserUpsertWithoutPrintedPhotosInput = {
@@ -11112,9 +9164,7 @@ export namespace Prisma {
     passwordHash?: StringFieldUpdateOperationsInput | string
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    soldPhotos?: SoldPhotoUpdateManyWithoutSalesmanNestedInput
-    openedRegisters?: CashRegisterUpdateManyWithoutOpenerNestedInput
-    closedRegisters?: CashRegisterUpdateManyWithoutCloserNestedInput
+    cashRegisters?: CashRegisterUpdateManyWithoutSoldByUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPrintedPhotosInput = {
@@ -11124,12 +9174,10 @@ export namespace Prisma {
     passwordHash?: StringFieldUpdateOperationsInput | string
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    soldPhotos?: SoldPhotoUncheckedUpdateManyWithoutSalesmanNestedInput
-    openedRegisters?: CashRegisterUncheckedUpdateManyWithoutOpenerNestedInput
-    closedRegisters?: CashRegisterUncheckedUpdateManyWithoutCloserNestedInput
+    cashRegisters?: CashRegisterUncheckedUpdateManyWithoutSoldByUserNestedInput
   }
 
-  export type PhotoCreateWithoutSoldPhotosInput = {
+  export type PhotoCreateWithoutCashRegistersInput = {
     fileName: string
     filePath: string
     fileSize?: number | null
@@ -11137,11 +9185,12 @@ export namespace Prisma {
     width?: number | null
     height?: number | null
     createdAt?: Date | string
+    isSold?: boolean
     table: TableCreateNestedOneWithoutPhotosInput
     printedPhotos?: PrintedPhotoCreateNestedManyWithoutPhotoInput
   }
 
-  export type PhotoUncheckedCreateWithoutSoldPhotosInput = {
+  export type PhotoUncheckedCreateWithoutCashRegistersInput = {
     id?: number
     tableId: number
     fileName: string
@@ -11151,15 +9200,40 @@ export namespace Prisma {
     width?: number | null
     height?: number | null
     createdAt?: Date | string
+    isSold?: boolean
     printedPhotos?: PrintedPhotoUncheckedCreateNestedManyWithoutPhotoInput
   }
 
-  export type PhotoCreateOrConnectWithoutSoldPhotosInput = {
+  export type PhotoCreateOrConnectWithoutCashRegistersInput = {
     where: PhotoWhereUniqueInput
-    create: XOR<PhotoCreateWithoutSoldPhotosInput, PhotoUncheckedCreateWithoutSoldPhotosInput>
+    create: XOR<PhotoCreateWithoutCashRegistersInput, PhotoUncheckedCreateWithoutCashRegistersInput>
   }
 
-  export type TableCreateWithoutSoldPhotosInput = {
+  export type UserCreateWithoutCashRegistersInput = {
+    name: string
+    username: string
+    passwordHash: string
+    role?: $Enums.Role
+    createdAt?: Date | string
+    printedPhotos?: PrintedPhotoCreateNestedManyWithoutPrinterInput
+  }
+
+  export type UserUncheckedCreateWithoutCashRegistersInput = {
+    id?: number
+    name: string
+    username: string
+    passwordHash: string
+    role?: $Enums.Role
+    createdAt?: Date | string
+    printedPhotos?: PrintedPhotoUncheckedCreateNestedManyWithoutPrinterInput
+  }
+
+  export type UserCreateOrConnectWithoutCashRegistersInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCashRegistersInput, UserUncheckedCreateWithoutCashRegistersInput>
+  }
+
+  export type TableCreateWithoutCashRegistersInput = {
     code: string
     description?: string | null
     createdAt?: Date | string
@@ -11168,7 +9242,7 @@ export namespace Prisma {
     printedPhotos?: PrintedPhotoCreateNestedManyWithoutTableInput
   }
 
-  export type TableUncheckedCreateWithoutSoldPhotosInput = {
+  export type TableUncheckedCreateWithoutCashRegistersInput = {
     id?: number
     code: string
     description?: string | null
@@ -11178,123 +9252,69 @@ export namespace Prisma {
     printedPhotos?: PrintedPhotoUncheckedCreateNestedManyWithoutTableInput
   }
 
-  export type TableCreateOrConnectWithoutSoldPhotosInput = {
+  export type TableCreateOrConnectWithoutCashRegistersInput = {
     where: TableWhereUniqueInput
-    create: XOR<TableCreateWithoutSoldPhotosInput, TableUncheckedCreateWithoutSoldPhotosInput>
+    create: XOR<TableCreateWithoutCashRegistersInput, TableUncheckedCreateWithoutCashRegistersInput>
   }
 
-  export type CashRegisterCreateWithoutSoldPhotosInput = {
-    date?: Date | string
-    openedAt?: Date | string
-    closedAt?: Date | string | null
-    initialBalance?: Decimal | DecimalJsLike | number | string
-    totalSales?: Decimal | DecimalJsLike | number | string
-    totalCash?: Decimal | DecimalJsLike | number | string
-    totalCard?: Decimal | DecimalJsLike | number | string
-    closingBalance?: Decimal | DecimalJsLike | number | string | null
-    notes?: string | null
-    isClosed?: boolean
-    opener: UserCreateNestedOneWithoutOpenedRegistersInput
-    closer?: UserCreateNestedOneWithoutClosedRegistersInput
+  export type PhotoUpsertWithWhereUniqueWithoutCashRegistersInput = {
+    where: PhotoWhereUniqueInput
+    update: XOR<PhotoUpdateWithoutCashRegistersInput, PhotoUncheckedUpdateWithoutCashRegistersInput>
+    create: XOR<PhotoCreateWithoutCashRegistersInput, PhotoUncheckedCreateWithoutCashRegistersInput>
   }
 
-  export type CashRegisterUncheckedCreateWithoutSoldPhotosInput = {
-    id?: number
-    date?: Date | string
-    openedAt?: Date | string
-    closedAt?: Date | string | null
-    openedBy: number
-    closedBy?: number | null
-    initialBalance?: Decimal | DecimalJsLike | number | string
-    totalSales?: Decimal | DecimalJsLike | number | string
-    totalCash?: Decimal | DecimalJsLike | number | string
-    totalCard?: Decimal | DecimalJsLike | number | string
-    closingBalance?: Decimal | DecimalJsLike | number | string | null
-    notes?: string | null
-    isClosed?: boolean
+  export type PhotoUpdateWithWhereUniqueWithoutCashRegistersInput = {
+    where: PhotoWhereUniqueInput
+    data: XOR<PhotoUpdateWithoutCashRegistersInput, PhotoUncheckedUpdateWithoutCashRegistersInput>
   }
 
-  export type CashRegisterCreateOrConnectWithoutSoldPhotosInput = {
-    where: CashRegisterWhereUniqueInput
-    create: XOR<CashRegisterCreateWithoutSoldPhotosInput, CashRegisterUncheckedCreateWithoutSoldPhotosInput>
+  export type PhotoUpdateManyWithWhereWithoutCashRegistersInput = {
+    where: PhotoScalarWhereInput
+    data: XOR<PhotoUpdateManyMutationInput, PhotoUncheckedUpdateManyWithoutCashRegistersInput>
   }
 
-  export type UserCreateWithoutSoldPhotosInput = {
-    name: string
-    username: string
-    passwordHash: string
-    role?: $Enums.Role
-    createdAt?: Date | string
-    printedPhotos?: PrintedPhotoCreateNestedManyWithoutPrinterInput
-    openedRegisters?: CashRegisterCreateNestedManyWithoutOpenerInput
-    closedRegisters?: CashRegisterCreateNestedManyWithoutCloserInput
+  export type UserUpsertWithoutCashRegistersInput = {
+    update: XOR<UserUpdateWithoutCashRegistersInput, UserUncheckedUpdateWithoutCashRegistersInput>
+    create: XOR<UserCreateWithoutCashRegistersInput, UserUncheckedCreateWithoutCashRegistersInput>
+    where?: UserWhereInput
   }
 
-  export type UserUncheckedCreateWithoutSoldPhotosInput = {
-    id?: number
-    name: string
-    username: string
-    passwordHash: string
-    role?: $Enums.Role
-    createdAt?: Date | string
-    printedPhotos?: PrintedPhotoUncheckedCreateNestedManyWithoutPrinterInput
-    openedRegisters?: CashRegisterUncheckedCreateNestedManyWithoutOpenerInput
-    closedRegisters?: CashRegisterUncheckedCreateNestedManyWithoutCloserInput
+  export type UserUpdateToOneWithWhereWithoutCashRegistersInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCashRegistersInput, UserUncheckedUpdateWithoutCashRegistersInput>
   }
 
-  export type UserCreateOrConnectWithoutSoldPhotosInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutSoldPhotosInput, UserUncheckedCreateWithoutSoldPhotosInput>
-  }
-
-  export type PhotoUpsertWithoutSoldPhotosInput = {
-    update: XOR<PhotoUpdateWithoutSoldPhotosInput, PhotoUncheckedUpdateWithoutSoldPhotosInput>
-    create: XOR<PhotoCreateWithoutSoldPhotosInput, PhotoUncheckedCreateWithoutSoldPhotosInput>
-    where?: PhotoWhereInput
-  }
-
-  export type PhotoUpdateToOneWithWhereWithoutSoldPhotosInput = {
-    where?: PhotoWhereInput
-    data: XOR<PhotoUpdateWithoutSoldPhotosInput, PhotoUncheckedUpdateWithoutSoldPhotosInput>
-  }
-
-  export type PhotoUpdateWithoutSoldPhotosInput = {
-    fileName?: StringFieldUpdateOperationsInput | string
-    filePath?: StringFieldUpdateOperationsInput | string
-    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
-    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
-    width?: NullableIntFieldUpdateOperationsInput | number | null
-    height?: NullableIntFieldUpdateOperationsInput | number | null
+  export type UserUpdateWithoutCashRegistersInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    table?: TableUpdateOneRequiredWithoutPhotosNestedInput
-    printedPhotos?: PrintedPhotoUpdateManyWithoutPhotoNestedInput
+    printedPhotos?: PrintedPhotoUpdateManyWithoutPrinterNestedInput
   }
 
-  export type PhotoUncheckedUpdateWithoutSoldPhotosInput = {
+  export type UserUncheckedUpdateWithoutCashRegistersInput = {
     id?: IntFieldUpdateOperationsInput | number
-    tableId?: IntFieldUpdateOperationsInput | number
-    fileName?: StringFieldUpdateOperationsInput | string
-    filePath?: StringFieldUpdateOperationsInput | string
-    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
-    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
-    width?: NullableIntFieldUpdateOperationsInput | number | null
-    height?: NullableIntFieldUpdateOperationsInput | number | null
+    name?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    printedPhotos?: PrintedPhotoUncheckedUpdateManyWithoutPhotoNestedInput
+    printedPhotos?: PrintedPhotoUncheckedUpdateManyWithoutPrinterNestedInput
   }
 
-  export type TableUpsertWithoutSoldPhotosInput = {
-    update: XOR<TableUpdateWithoutSoldPhotosInput, TableUncheckedUpdateWithoutSoldPhotosInput>
-    create: XOR<TableCreateWithoutSoldPhotosInput, TableUncheckedCreateWithoutSoldPhotosInput>
+  export type TableUpsertWithoutCashRegistersInput = {
+    update: XOR<TableUpdateWithoutCashRegistersInput, TableUncheckedUpdateWithoutCashRegistersInput>
+    create: XOR<TableCreateWithoutCashRegistersInput, TableUncheckedCreateWithoutCashRegistersInput>
     where?: TableWhereInput
   }
 
-  export type TableUpdateToOneWithWhereWithoutSoldPhotosInput = {
+  export type TableUpdateToOneWithWhereWithoutCashRegistersInput = {
     where?: TableWhereInput
-    data: XOR<TableUpdateWithoutSoldPhotosInput, TableUncheckedUpdateWithoutSoldPhotosInput>
+    data: XOR<TableUpdateWithoutCashRegistersInput, TableUncheckedUpdateWithoutCashRegistersInput>
   }
 
-  export type TableUpdateWithoutSoldPhotosInput = {
+  export type TableUpdateWithoutCashRegistersInput = {
     code?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -11303,7 +9323,7 @@ export namespace Prisma {
     printedPhotos?: PrintedPhotoUpdateManyWithoutTableNestedInput
   }
 
-  export type TableUncheckedUpdateWithoutSoldPhotosInput = {
+  export type TableUncheckedUpdateWithoutCashRegistersInput = {
     id?: IntFieldUpdateOperationsInput | number
     code?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -11313,255 +9333,6 @@ export namespace Prisma {
     printedPhotos?: PrintedPhotoUncheckedUpdateManyWithoutTableNestedInput
   }
 
-  export type CashRegisterUpsertWithoutSoldPhotosInput = {
-    update: XOR<CashRegisterUpdateWithoutSoldPhotosInput, CashRegisterUncheckedUpdateWithoutSoldPhotosInput>
-    create: XOR<CashRegisterCreateWithoutSoldPhotosInput, CashRegisterUncheckedCreateWithoutSoldPhotosInput>
-    where?: CashRegisterWhereInput
-  }
-
-  export type CashRegisterUpdateToOneWithWhereWithoutSoldPhotosInput = {
-    where?: CashRegisterWhereInput
-    data: XOR<CashRegisterUpdateWithoutSoldPhotosInput, CashRegisterUncheckedUpdateWithoutSoldPhotosInput>
-  }
-
-  export type CashRegisterUpdateWithoutSoldPhotosInput = {
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    initialBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    closingBalance?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    isClosed?: BoolFieldUpdateOperationsInput | boolean
-    opener?: UserUpdateOneRequiredWithoutOpenedRegistersNestedInput
-    closer?: UserUpdateOneWithoutClosedRegistersNestedInput
-  }
-
-  export type CashRegisterUncheckedUpdateWithoutSoldPhotosInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    openedBy?: IntFieldUpdateOperationsInput | number
-    closedBy?: NullableIntFieldUpdateOperationsInput | number | null
-    initialBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    closingBalance?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    isClosed?: BoolFieldUpdateOperationsInput | boolean
-  }
-
-  export type UserUpsertWithoutSoldPhotosInput = {
-    update: XOR<UserUpdateWithoutSoldPhotosInput, UserUncheckedUpdateWithoutSoldPhotosInput>
-    create: XOR<UserCreateWithoutSoldPhotosInput, UserUncheckedCreateWithoutSoldPhotosInput>
-    where?: UserWhereInput
-  }
-
-  export type UserUpdateToOneWithWhereWithoutSoldPhotosInput = {
-    where?: UserWhereInput
-    data: XOR<UserUpdateWithoutSoldPhotosInput, UserUncheckedUpdateWithoutSoldPhotosInput>
-  }
-
-  export type UserUpdateWithoutSoldPhotosInput = {
-    name?: StringFieldUpdateOperationsInput | string
-    username?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    printedPhotos?: PrintedPhotoUpdateManyWithoutPrinterNestedInput
-    openedRegisters?: CashRegisterUpdateManyWithoutOpenerNestedInput
-    closedRegisters?: CashRegisterUpdateManyWithoutCloserNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutSoldPhotosInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    name?: StringFieldUpdateOperationsInput | string
-    username?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    printedPhotos?: PrintedPhotoUncheckedUpdateManyWithoutPrinterNestedInput
-    openedRegisters?: CashRegisterUncheckedUpdateManyWithoutOpenerNestedInput
-    closedRegisters?: CashRegisterUncheckedUpdateManyWithoutCloserNestedInput
-  }
-
-  export type SoldPhotoCreateWithoutCashRegisterInput = {
-    soldAt?: Date | string
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
-    notes?: string | null
-    photo: PhotoCreateNestedOneWithoutSoldPhotosInput
-    table: TableCreateNestedOneWithoutSoldPhotosInput
-    salesman?: UserCreateNestedOneWithoutSoldPhotosInput
-  }
-
-  export type SoldPhotoUncheckedCreateWithoutCashRegisterInput = {
-    id?: number
-    photoId: number
-    tableId: number
-    soldAt?: Date | string
-    soldBy?: number | null
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
-    notes?: string | null
-  }
-
-  export type SoldPhotoCreateOrConnectWithoutCashRegisterInput = {
-    where: SoldPhotoWhereUniqueInput
-    create: XOR<SoldPhotoCreateWithoutCashRegisterInput, SoldPhotoUncheckedCreateWithoutCashRegisterInput>
-  }
-
-  export type SoldPhotoCreateManyCashRegisterInputEnvelope = {
-    data: SoldPhotoCreateManyCashRegisterInput | SoldPhotoCreateManyCashRegisterInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type UserCreateWithoutOpenedRegistersInput = {
-    name: string
-    username: string
-    passwordHash: string
-    role?: $Enums.Role
-    createdAt?: Date | string
-    printedPhotos?: PrintedPhotoCreateNestedManyWithoutPrinterInput
-    soldPhotos?: SoldPhotoCreateNestedManyWithoutSalesmanInput
-    closedRegisters?: CashRegisterCreateNestedManyWithoutCloserInput
-  }
-
-  export type UserUncheckedCreateWithoutOpenedRegistersInput = {
-    id?: number
-    name: string
-    username: string
-    passwordHash: string
-    role?: $Enums.Role
-    createdAt?: Date | string
-    printedPhotos?: PrintedPhotoUncheckedCreateNestedManyWithoutPrinterInput
-    soldPhotos?: SoldPhotoUncheckedCreateNestedManyWithoutSalesmanInput
-    closedRegisters?: CashRegisterUncheckedCreateNestedManyWithoutCloserInput
-  }
-
-  export type UserCreateOrConnectWithoutOpenedRegistersInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutOpenedRegistersInput, UserUncheckedCreateWithoutOpenedRegistersInput>
-  }
-
-  export type UserCreateWithoutClosedRegistersInput = {
-    name: string
-    username: string
-    passwordHash: string
-    role?: $Enums.Role
-    createdAt?: Date | string
-    printedPhotos?: PrintedPhotoCreateNestedManyWithoutPrinterInput
-    soldPhotos?: SoldPhotoCreateNestedManyWithoutSalesmanInput
-    openedRegisters?: CashRegisterCreateNestedManyWithoutOpenerInput
-  }
-
-  export type UserUncheckedCreateWithoutClosedRegistersInput = {
-    id?: number
-    name: string
-    username: string
-    passwordHash: string
-    role?: $Enums.Role
-    createdAt?: Date | string
-    printedPhotos?: PrintedPhotoUncheckedCreateNestedManyWithoutPrinterInput
-    soldPhotos?: SoldPhotoUncheckedCreateNestedManyWithoutSalesmanInput
-    openedRegisters?: CashRegisterUncheckedCreateNestedManyWithoutOpenerInput
-  }
-
-  export type UserCreateOrConnectWithoutClosedRegistersInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutClosedRegistersInput, UserUncheckedCreateWithoutClosedRegistersInput>
-  }
-
-  export type SoldPhotoUpsertWithWhereUniqueWithoutCashRegisterInput = {
-    where: SoldPhotoWhereUniqueInput
-    update: XOR<SoldPhotoUpdateWithoutCashRegisterInput, SoldPhotoUncheckedUpdateWithoutCashRegisterInput>
-    create: XOR<SoldPhotoCreateWithoutCashRegisterInput, SoldPhotoUncheckedCreateWithoutCashRegisterInput>
-  }
-
-  export type SoldPhotoUpdateWithWhereUniqueWithoutCashRegisterInput = {
-    where: SoldPhotoWhereUniqueInput
-    data: XOR<SoldPhotoUpdateWithoutCashRegisterInput, SoldPhotoUncheckedUpdateWithoutCashRegisterInput>
-  }
-
-  export type SoldPhotoUpdateManyWithWhereWithoutCashRegisterInput = {
-    where: SoldPhotoScalarWhereInput
-    data: XOR<SoldPhotoUpdateManyMutationInput, SoldPhotoUncheckedUpdateManyWithoutCashRegisterInput>
-  }
-
-  export type UserUpsertWithoutOpenedRegistersInput = {
-    update: XOR<UserUpdateWithoutOpenedRegistersInput, UserUncheckedUpdateWithoutOpenedRegistersInput>
-    create: XOR<UserCreateWithoutOpenedRegistersInput, UserUncheckedCreateWithoutOpenedRegistersInput>
-    where?: UserWhereInput
-  }
-
-  export type UserUpdateToOneWithWhereWithoutOpenedRegistersInput = {
-    where?: UserWhereInput
-    data: XOR<UserUpdateWithoutOpenedRegistersInput, UserUncheckedUpdateWithoutOpenedRegistersInput>
-  }
-
-  export type UserUpdateWithoutOpenedRegistersInput = {
-    name?: StringFieldUpdateOperationsInput | string
-    username?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    printedPhotos?: PrintedPhotoUpdateManyWithoutPrinterNestedInput
-    soldPhotos?: SoldPhotoUpdateManyWithoutSalesmanNestedInput
-    closedRegisters?: CashRegisterUpdateManyWithoutCloserNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutOpenedRegistersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    name?: StringFieldUpdateOperationsInput | string
-    username?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    printedPhotos?: PrintedPhotoUncheckedUpdateManyWithoutPrinterNestedInput
-    soldPhotos?: SoldPhotoUncheckedUpdateManyWithoutSalesmanNestedInput
-    closedRegisters?: CashRegisterUncheckedUpdateManyWithoutCloserNestedInput
-  }
-
-  export type UserUpsertWithoutClosedRegistersInput = {
-    update: XOR<UserUpdateWithoutClosedRegistersInput, UserUncheckedUpdateWithoutClosedRegistersInput>
-    create: XOR<UserCreateWithoutClosedRegistersInput, UserUncheckedCreateWithoutClosedRegistersInput>
-    where?: UserWhereInput
-  }
-
-  export type UserUpdateToOneWithWhereWithoutClosedRegistersInput = {
-    where?: UserWhereInput
-    data: XOR<UserUpdateWithoutClosedRegistersInput, UserUncheckedUpdateWithoutClosedRegistersInput>
-  }
-
-  export type UserUpdateWithoutClosedRegistersInput = {
-    name?: StringFieldUpdateOperationsInput | string
-    username?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    printedPhotos?: PrintedPhotoUpdateManyWithoutPrinterNestedInput
-    soldPhotos?: SoldPhotoUpdateManyWithoutSalesmanNestedInput
-    openedRegisters?: CashRegisterUpdateManyWithoutOpenerNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutClosedRegistersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    name?: StringFieldUpdateOperationsInput | string
-    username?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    printedPhotos?: PrintedPhotoUncheckedUpdateManyWithoutPrinterNestedInput
-    soldPhotos?: SoldPhotoUncheckedUpdateManyWithoutSalesmanNestedInput
-    openedRegisters?: CashRegisterUncheckedUpdateManyWithoutOpenerNestedInput
-  }
-
   export type PrintedPhotoCreateManyPrinterInput = {
     id?: number
     photoId: number
@@ -11569,54 +9340,24 @@ export namespace Prisma {
     printedAt?: Date | string
     quantity?: number
     notes?: string | null
+    isSold?: boolean
   }
 
-  export type SoldPhotoCreateManySalesmanInput = {
+  export type CashRegisterCreateManySoldByUserInput = {
     id?: number
-    photoId: number
+    registerDate?: Date | string
     tableId: number
-    cashRegisterId: number
-    soldAt?: Date | string
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
+    price: Decimal | DecimalJsLike | number | string
+    paymentType?: $Enums.PaymentType
     notes?: string | null
-  }
-
-  export type CashRegisterCreateManyOpenerInput = {
-    id?: number
-    date?: Date | string
-    openedAt?: Date | string
-    closedAt?: Date | string | null
-    closedBy?: number | null
-    initialBalance?: Decimal | DecimalJsLike | number | string
-    totalSales?: Decimal | DecimalJsLike | number | string
-    totalCash?: Decimal | DecimalJsLike | number | string
-    totalCard?: Decimal | DecimalJsLike | number | string
-    closingBalance?: Decimal | DecimalJsLike | number | string | null
-    notes?: string | null
-    isClosed?: boolean
-  }
-
-  export type CashRegisterCreateManyCloserInput = {
-    id?: number
-    date?: Date | string
-    openedAt?: Date | string
-    closedAt?: Date | string | null
-    openedBy: number
-    initialBalance?: Decimal | DecimalJsLike | number | string
-    totalSales?: Decimal | DecimalJsLike | number | string
-    totalCash?: Decimal | DecimalJsLike | number | string
-    totalCard?: Decimal | DecimalJsLike | number | string
-    closingBalance?: Decimal | DecimalJsLike | number | string | null
-    notes?: string | null
-    isClosed?: boolean
+    isDayClosed?: boolean
   }
 
   export type PrintedPhotoUpdateWithoutPrinterInput = {
     printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quantity?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isSold?: BoolFieldUpdateOperationsInput | boolean
     photo?: PhotoUpdateOneRequiredWithoutPrintedPhotosNestedInput
     table?: TableUpdateOneRequiredWithoutPrintedPhotosNestedInput
   }
@@ -11628,6 +9369,7 @@ export namespace Prisma {
     printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quantity?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isSold?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PrintedPhotoUncheckedUpdateManyWithoutPrinterInput = {
@@ -11637,133 +9379,38 @@ export namespace Prisma {
     printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quantity?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isSold?: BoolFieldUpdateOperationsInput | boolean
   }
 
-  export type SoldPhotoUpdateWithoutSalesmanInput = {
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  export type CashRegisterUpdateWithoutSoldByUserInput = {
+    registerDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
     notes?: NullableStringFieldUpdateOperationsInput | string | null
-    photo?: PhotoUpdateOneRequiredWithoutSoldPhotosNestedInput
-    table?: TableUpdateOneRequiredWithoutSoldPhotosNestedInput
-    cashRegister?: CashRegisterUpdateOneRequiredWithoutSoldPhotosNestedInput
+    isDayClosed?: BoolFieldUpdateOperationsInput | boolean
+    soldPhotos?: PhotoUpdateManyWithoutCashRegistersNestedInput
+    table?: TableUpdateOneRequiredWithoutCashRegistersNestedInput
   }
 
-  export type SoldPhotoUncheckedUpdateWithoutSalesmanInput = {
+  export type CashRegisterUncheckedUpdateWithoutSoldByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
-    photoId?: IntFieldUpdateOperationsInput | number
+    registerDate?: DateTimeFieldUpdateOperationsInput | Date | string
     tableId?: IntFieldUpdateOperationsInput | number
-    cashRegisterId?: IntFieldUpdateOperationsInput | number
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isDayClosed?: BoolFieldUpdateOperationsInput | boolean
+    soldPhotos?: PhotoUncheckedUpdateManyWithoutCashRegistersNestedInput
   }
 
-  export type SoldPhotoUncheckedUpdateManyWithoutSalesmanInput = {
+  export type CashRegisterUncheckedUpdateManyWithoutSoldByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
-    photoId?: IntFieldUpdateOperationsInput | number
+    registerDate?: DateTimeFieldUpdateOperationsInput | Date | string
     tableId?: IntFieldUpdateOperationsInput | number
-    cashRegisterId?: IntFieldUpdateOperationsInput | number
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
     notes?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type CashRegisterUpdateWithoutOpenerInput = {
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    initialBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    closingBalance?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    isClosed?: BoolFieldUpdateOperationsInput | boolean
-    soldPhotos?: SoldPhotoUpdateManyWithoutCashRegisterNestedInput
-    closer?: UserUpdateOneWithoutClosedRegistersNestedInput
-  }
-
-  export type CashRegisterUncheckedUpdateWithoutOpenerInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    closedBy?: NullableIntFieldUpdateOperationsInput | number | null
-    initialBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    closingBalance?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    isClosed?: BoolFieldUpdateOperationsInput | boolean
-    soldPhotos?: SoldPhotoUncheckedUpdateManyWithoutCashRegisterNestedInput
-  }
-
-  export type CashRegisterUncheckedUpdateManyWithoutOpenerInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    closedBy?: NullableIntFieldUpdateOperationsInput | number | null
-    initialBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    closingBalance?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    isClosed?: BoolFieldUpdateOperationsInput | boolean
-  }
-
-  export type CashRegisterUpdateWithoutCloserInput = {
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    initialBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    closingBalance?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    isClosed?: BoolFieldUpdateOperationsInput | boolean
-    soldPhotos?: SoldPhotoUpdateManyWithoutCashRegisterNestedInput
-    opener?: UserUpdateOneRequiredWithoutOpenedRegistersNestedInput
-  }
-
-  export type CashRegisterUncheckedUpdateWithoutCloserInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    openedBy?: IntFieldUpdateOperationsInput | number
-    initialBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    closingBalance?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    isClosed?: BoolFieldUpdateOperationsInput | boolean
-    soldPhotos?: SoldPhotoUncheckedUpdateManyWithoutCashRegisterNestedInput
-  }
-
-  export type CashRegisterUncheckedUpdateManyWithoutCloserInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    date?: DateTimeFieldUpdateOperationsInput | Date | string
-    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    openedBy?: IntFieldUpdateOperationsInput | number
-    initialBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCash?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalCard?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    closingBalance?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    isClosed?: BoolFieldUpdateOperationsInput | boolean
+    isDayClosed?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PhotoCreateManyTableInput = {
@@ -11775,6 +9422,7 @@ export namespace Prisma {
     width?: number | null
     height?: number | null
     createdAt?: Date | string
+    isSold?: boolean
   }
 
   export type PrintedPhotoCreateManyTableInput = {
@@ -11784,18 +9432,17 @@ export namespace Prisma {
     printedBy?: number | null
     quantity?: number
     notes?: string | null
+    isSold?: boolean
   }
 
-  export type SoldPhotoCreateManyTableInput = {
+  export type CashRegisterCreateManyTableInput = {
     id?: number
-    photoId: number
-    cashRegisterId: number
-    soldAt?: Date | string
-    soldBy?: number | null
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
+    registerDate?: Date | string
+    soldBy: number
+    price: Decimal | DecimalJsLike | number | string
+    paymentType?: $Enums.PaymentType
     notes?: string | null
+    isDayClosed?: boolean
   }
 
   export type PhotoUpdateWithoutTableInput = {
@@ -11806,8 +9453,9 @@ export namespace Prisma {
     width?: NullableIntFieldUpdateOperationsInput | number | null
     height?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isSold?: BoolFieldUpdateOperationsInput | boolean
     printedPhotos?: PrintedPhotoUpdateManyWithoutPhotoNestedInput
-    soldPhotos?: SoldPhotoUpdateManyWithoutPhotoNestedInput
+    cashRegisters?: CashRegisterUpdateManyWithoutSoldPhotosNestedInput
   }
 
   export type PhotoUncheckedUpdateWithoutTableInput = {
@@ -11819,8 +9467,9 @@ export namespace Prisma {
     width?: NullableIntFieldUpdateOperationsInput | number | null
     height?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isSold?: BoolFieldUpdateOperationsInput | boolean
     printedPhotos?: PrintedPhotoUncheckedUpdateManyWithoutPhotoNestedInput
-    soldPhotos?: SoldPhotoUncheckedUpdateManyWithoutPhotoNestedInput
+    cashRegisters?: CashRegisterUncheckedUpdateManyWithoutSoldPhotosNestedInput
   }
 
   export type PhotoUncheckedUpdateManyWithoutTableInput = {
@@ -11832,12 +9481,14 @@ export namespace Prisma {
     width?: NullableIntFieldUpdateOperationsInput | number | null
     height?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isSold?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PrintedPhotoUpdateWithoutTableInput = {
     printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quantity?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isSold?: BoolFieldUpdateOperationsInput | boolean
     photo?: PhotoUpdateOneRequiredWithoutPrintedPhotosNestedInput
     printer?: UserUpdateOneWithoutPrintedPhotosNestedInput
   }
@@ -11849,6 +9500,7 @@ export namespace Prisma {
     printedBy?: NullableIntFieldUpdateOperationsInput | number | null
     quantity?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isSold?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PrintedPhotoUncheckedUpdateManyWithoutTableInput = {
@@ -11858,41 +9510,38 @@ export namespace Prisma {
     printedBy?: NullableIntFieldUpdateOperationsInput | number | null
     quantity?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isSold?: BoolFieldUpdateOperationsInput | boolean
   }
 
-  export type SoldPhotoUpdateWithoutTableInput = {
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  export type CashRegisterUpdateWithoutTableInput = {
+    registerDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
     notes?: NullableStringFieldUpdateOperationsInput | string | null
-    photo?: PhotoUpdateOneRequiredWithoutSoldPhotosNestedInput
-    cashRegister?: CashRegisterUpdateOneRequiredWithoutSoldPhotosNestedInput
-    salesman?: UserUpdateOneWithoutSoldPhotosNestedInput
+    isDayClosed?: BoolFieldUpdateOperationsInput | boolean
+    soldPhotos?: PhotoUpdateManyWithoutCashRegistersNestedInput
+    soldByUser?: UserUpdateOneRequiredWithoutCashRegistersNestedInput
   }
 
-  export type SoldPhotoUncheckedUpdateWithoutTableInput = {
+  export type CashRegisterUncheckedUpdateWithoutTableInput = {
     id?: IntFieldUpdateOperationsInput | number
-    photoId?: IntFieldUpdateOperationsInput | number
-    cashRegisterId?: IntFieldUpdateOperationsInput | number
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    soldBy?: NullableIntFieldUpdateOperationsInput | number | null
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    registerDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    soldBy?: IntFieldUpdateOperationsInput | number
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isDayClosed?: BoolFieldUpdateOperationsInput | boolean
+    soldPhotos?: PhotoUncheckedUpdateManyWithoutCashRegistersNestedInput
   }
 
-  export type SoldPhotoUncheckedUpdateManyWithoutTableInput = {
+  export type CashRegisterUncheckedUpdateManyWithoutTableInput = {
     id?: IntFieldUpdateOperationsInput | number
-    photoId?: IntFieldUpdateOperationsInput | number
-    cashRegisterId?: IntFieldUpdateOperationsInput | number
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    soldBy?: NullableIntFieldUpdateOperationsInput | number | null
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    registerDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    soldBy?: IntFieldUpdateOperationsInput | number
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isDayClosed?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PrintedPhotoCreateManyPhotoInput = {
@@ -11902,24 +9551,14 @@ export namespace Prisma {
     printedBy?: number | null
     quantity?: number
     notes?: string | null
-  }
-
-  export type SoldPhotoCreateManyPhotoInput = {
-    id?: number
-    tableId: number
-    cashRegisterId: number
-    soldAt?: Date | string
-    soldBy?: number | null
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
-    notes?: string | null
+    isSold?: boolean
   }
 
   export type PrintedPhotoUpdateWithoutPhotoInput = {
     printedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     quantity?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isSold?: BoolFieldUpdateOperationsInput | boolean
     table?: TableUpdateOneRequiredWithoutPrintedPhotosNestedInput
     printer?: UserUpdateOneWithoutPrintedPhotosNestedInput
   }
@@ -11931,6 +9570,7 @@ export namespace Prisma {
     printedBy?: NullableIntFieldUpdateOperationsInput | number | null
     quantity?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isSold?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PrintedPhotoUncheckedUpdateManyWithoutPhotoInput = {
@@ -11940,88 +9580,79 @@ export namespace Prisma {
     printedBy?: NullableIntFieldUpdateOperationsInput | number | null
     quantity?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isSold?: BoolFieldUpdateOperationsInput | boolean
   }
 
-  export type SoldPhotoUpdateWithoutPhotoInput = {
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  export type CashRegisterUpdateWithoutSoldPhotosInput = {
+    registerDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
     notes?: NullableStringFieldUpdateOperationsInput | string | null
-    table?: TableUpdateOneRequiredWithoutSoldPhotosNestedInput
-    cashRegister?: CashRegisterUpdateOneRequiredWithoutSoldPhotosNestedInput
-    salesman?: UserUpdateOneWithoutSoldPhotosNestedInput
+    isDayClosed?: BoolFieldUpdateOperationsInput | boolean
+    soldByUser?: UserUpdateOneRequiredWithoutCashRegistersNestedInput
+    table?: TableUpdateOneRequiredWithoutCashRegistersNestedInput
   }
 
-  export type SoldPhotoUncheckedUpdateWithoutPhotoInput = {
+  export type CashRegisterUncheckedUpdateWithoutSoldPhotosInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    registerDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    soldBy?: IntFieldUpdateOperationsInput | number
+    tableId?: IntFieldUpdateOperationsInput | number
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isDayClosed?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type CashRegisterUncheckedUpdateManyWithoutSoldPhotosInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    registerDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    soldBy?: IntFieldUpdateOperationsInput | number
+    tableId?: IntFieldUpdateOperationsInput | number
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    isDayClosed?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type PhotoUpdateWithoutCashRegistersInput = {
+    fileName?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isSold?: BoolFieldUpdateOperationsInput | boolean
+    table?: TableUpdateOneRequiredWithoutPhotosNestedInput
+    printedPhotos?: PrintedPhotoUpdateManyWithoutPhotoNestedInput
+  }
+
+  export type PhotoUncheckedUpdateWithoutCashRegistersInput = {
     id?: IntFieldUpdateOperationsInput | number
     tableId?: IntFieldUpdateOperationsInput | number
-    cashRegisterId?: IntFieldUpdateOperationsInput | number
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    soldBy?: NullableIntFieldUpdateOperationsInput | number | null
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    fileName?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isSold?: BoolFieldUpdateOperationsInput | boolean
+    printedPhotos?: PrintedPhotoUncheckedUpdateManyWithoutPhotoNestedInput
   }
 
-  export type SoldPhotoUncheckedUpdateManyWithoutPhotoInput = {
+  export type PhotoUncheckedUpdateManyWithoutCashRegistersInput = {
     id?: IntFieldUpdateOperationsInput | number
     tableId?: IntFieldUpdateOperationsInput | number
-    cashRegisterId?: IntFieldUpdateOperationsInput | number
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    soldBy?: NullableIntFieldUpdateOperationsInput | number | null
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type SoldPhotoCreateManyCashRegisterInput = {
-    id?: number
-    photoId: number
-    tableId: number
-    soldAt?: Date | string
-    soldBy?: number | null
-    quantity?: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    totalPrice: Decimal | DecimalJsLike | number | string
-    notes?: string | null
-  }
-
-  export type SoldPhotoUpdateWithoutCashRegisterInput = {
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-    photo?: PhotoUpdateOneRequiredWithoutSoldPhotosNestedInput
-    table?: TableUpdateOneRequiredWithoutSoldPhotosNestedInput
-    salesman?: UserUpdateOneWithoutSoldPhotosNestedInput
-  }
-
-  export type SoldPhotoUncheckedUpdateWithoutCashRegisterInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    photoId?: IntFieldUpdateOperationsInput | number
-    tableId?: IntFieldUpdateOperationsInput | number
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    soldBy?: NullableIntFieldUpdateOperationsInput | number | null
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type SoldPhotoUncheckedUpdateManyWithoutCashRegisterInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    photoId?: IntFieldUpdateOperationsInput | number
-    tableId?: IntFieldUpdateOperationsInput | number
-    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    soldBy?: NullableIntFieldUpdateOperationsInput | number | null
-    quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    fileName?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    fileSize?: NullableIntFieldUpdateOperationsInput | number | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isSold?: BoolFieldUpdateOperationsInput | boolean
   }
 
 
@@ -12061,10 +9692,6 @@ export namespace Prisma {
      * @deprecated Use PrintedPhotoDefaultArgs instead
      */
     export type PrintedPhotoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PrintedPhotoDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use SoldPhotoDefaultArgs instead
-     */
-    export type SoldPhotoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SoldPhotoDefaultArgs<ExtArgs>
     /**
      * @deprecated Use CashRegisterDefaultArgs instead
      */

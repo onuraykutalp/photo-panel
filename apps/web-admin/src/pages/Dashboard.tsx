@@ -2,11 +2,6 @@ import { useAuthStore } from "../store/authStore";
 
 export default function Dashboard() {
   const user = useAuthStore((state) => state.user);
-  const logout = useAuthStore((state) => state.logout);
-
-  const handleLogout = () => {
-    logout();
-  };
 
   return (
     <div className="p-6 bg-gray-100 min-h-screen">
@@ -16,15 +11,9 @@ export default function Dashboard() {
           <h1 className="text-3xl font-bold text-gray-800">Dashboard</h1>
           <p className="text-gray-600 mt-1">Hoşgeldiniz, <span className="font-medium">{user?.name}</span></p>
         </div>
-        <button
-          onClick={handleLogout}
-          className="mt-4 md:mt-0 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition"
-        >
-          Çıkış Yap
-        </button>
+        
       </div>
 
-      {/* KPI / Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div className="bg-white shadow-md rounded-lg p-4 hover:shadow-xl transition">
           <h3 className="text-gray-500 text-sm">Toplam Kullanıcı</h3>

@@ -145,7 +145,8 @@ exports.Prisma.PhotoScalarFieldEnum = {
   mimeType: 'mimeType',
   width: 'width',
   height: 'height',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  isSold: 'isSold'
 };
 
 exports.Prisma.PrintedPhotoScalarFieldEnum = {
@@ -155,36 +156,19 @@ exports.Prisma.PrintedPhotoScalarFieldEnum = {
   printedAt: 'printedAt',
   printedBy: 'printedBy',
   quantity: 'quantity',
-  notes: 'notes'
-};
-
-exports.Prisma.SoldPhotoScalarFieldEnum = {
-  id: 'id',
-  photoId: 'photoId',
-  tableId: 'tableId',
-  cashRegisterId: 'cashRegisterId',
-  soldAt: 'soldAt',
-  soldBy: 'soldBy',
-  quantity: 'quantity',
-  unitPrice: 'unitPrice',
-  totalPrice: 'totalPrice',
-  notes: 'notes'
+  notes: 'notes',
+  isSold: 'isSold'
 };
 
 exports.Prisma.CashRegisterScalarFieldEnum = {
   id: 'id',
-  date: 'date',
-  openedAt: 'openedAt',
-  closedAt: 'closedAt',
-  openedBy: 'openedBy',
-  closedBy: 'closedBy',
-  initialBalance: 'initialBalance',
-  totalSales: 'totalSales',
-  totalCash: 'totalCash',
-  totalCard: 'totalCard',
-  closingBalance: 'closingBalance',
+  registerDate: 'registerDate',
+  soldBy: 'soldBy',
+  tableId: 'tableId',
+  price: 'price',
+  paymentType: 'paymentType',
   notes: 'notes',
-  isClosed: 'isClosed'
+  isDayClosed: 'isDayClosed'
 };
 
 exports.Prisma.SortOrder = {
@@ -204,12 +188,16 @@ exports.Role = exports.$Enums.Role = {
   CLIENT: 'CLIENT'
 };
 
+exports.PaymentType = exports.$Enums.PaymentType = {
+  Cash: 'Cash',
+  Credit: 'Credit'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Table: 'Table',
   Photo: 'Photo',
   PrintedPhoto: 'PrintedPhoto',
-  SoldPhoto: 'SoldPhoto',
   CashRegister: 'CashRegister'
 };
 
