@@ -93,9 +93,9 @@ export default function CashRegisterList() {
   };
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('tr-TR', {
+    return new Intl.NumberFormat('en-US', {
       style: 'currency',
-      currency: 'TRY',
+      currency: 'EUR',
     }).format(amount);
   };
 

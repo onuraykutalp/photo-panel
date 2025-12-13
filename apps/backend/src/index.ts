@@ -80,8 +80,166 @@ app.get("/api/profile", authMiddleware, (req, res) => {
   res.json({ user: req.user });
 });
 
-app.get("/api/admin/dashboard", authMiddleware, requireRole("ADMIN"), (req, res) => {
-  res.json({ user: req.user });
+// Dashboard statistics endpoint
+app.get("/api/admin/dashboard", authMiddleware, requireRole("ADMIN"), async (req, res) => {
+  try {
+    // Get today's date range
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    // Get total users count
+    const totalUsers = await prisma.user.count();
+
+    // Get total photos count
+    const totalPhotos = await prisma.photo.count();
+    
+    // Get sold photos count
+    const soldPhotosCount = await prisma.photo.count({
+      where: { isSold: true }
+    });
+
+    // Get printed photos count
+    const printedPhotosCount = await prisma.printedPhoto.count();
+
+    // Get sold printed photos count
+    const soldPrintedPhotosCount = await prisma.printedPhoto.count({
+      where: { isSold: true }
+    });
+
+    // Get total tables count
+    const totalTables = await prisma.table.count();
+
+    // Get today's cash registers
+    const todayCashRegisters = await prisma.cashRegister.findMany({
+      where: {
+        registerDate: {
+          gte: today,
+          lt: tomorrow,
+        },
+      },
+      include: {
+        soldPhotos: true,
+      },
+    });
+
+    // Calculate today's sales
+    const todaySales = todayCashRegisters.reduce((sum, cr) => sum + Number(cr.price), 0);
+    const todayCashSales = todayCashRegisters
+      .filter(cr => cr.paymentType === 'Cash')
+      .reduce((sum, cr) => sum + Number(cr.price), 0);
+    const todayCreditSales = todayCashRegisters
+      .filter(cr => cr.paymentType === 'Credit')
+      .reduce((sum, cr) => sum + Number(cr.price), 0);
+    const todaySoldPhotosCount = todayCashRegisters.reduce(
+      (sum, cr) => sum + (cr.soldPhotos?.length || 0), 
+      0
+    );
+
+    // Get all-time total sales
+    const allCashRegisters = await prisma.cashRegister.findMany({
+      include: {
+        soldPhotos: true,
+      },
+    });
+    const totalSales = allCashRegisters.reduce((sum, cr) => sum + Number(cr.price), 0);
+
+    // Get recent cash registers (last 10)
+    const recentCashRegisters = await prisma.cashRegister.findMany({
+      take: 10,
+      orderBy: { registerDate: 'desc' },
+      include: {
+        soldByUser: {
+          select: {
+            id: true,
+            name: true,
+            username: true,
+          },
+        },
+        table: {
+          select: {
+            id: true,
+            code: true,
+          },
+        },
+        soldPhotos: {
+          take: 3,
+          select: {
+            id: true,
+            fileName: true,
+            filePath: true,
+          },
+        },
+      },
+    });
+
+    // Get recent photos (last 10)
+    const recentPhotos = await prisma.photo.findMany({
+      take: 10,
+      orderBy: { createdAt: 'desc' },
+      include: {
+        table: {
+          select: {
+            id: true,
+            code: true,
+          },
+        },
+      },
+    });
+
+    // Get recent printed photos (last 10)
+    const recentPrintedPhotos = await prisma.printedPhoto.findMany({
+      take: 10,
+      orderBy: { printedAt: 'desc' },
+      include: {
+        photo: {
+          select: {
+            id: true,
+            fileName: true,
+            filePath: true,
+          },
+        },
+        table: {
+          select: {
+            id: true,
+            code: true,
+          },
+        },
+        printer: {
+          select: {
+            id: true,
+            name: true,
+            username: true,
+          },
+        },
+      },
+    });
+
+    res.json({
+      statistics: {
+        totalUsers,
+        totalPhotos,
+        soldPhotosCount,
+        printedPhotosCount,
+        soldPrintedPhotosCount,
+        totalTables,
+        totalSales: Number(totalSales),
+        todaySales: Number(todaySales),
+        todayCashSales: Number(todayCashSales),
+        todayCreditSales: Number(todayCreditSales),
+        todaySoldPhotosCount,
+      },
+      recent: {
+        cashRegisters: recentCashRegisters,
+        photos: recentPhotos,
+        printedPhotos: recentPrintedPhotos,
+      },
+    });
+  } catch (err: any) {
+    console.error("Dashboard error:", err);
+    res.status(500).json({ error: err.message || "Something went wrong" });
+  }
 });
 
 
