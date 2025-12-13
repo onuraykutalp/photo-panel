@@ -1,11 +1,17 @@
-import React, { useState } from 'react';
-import { useAuthStore } from '../../store/authStore';
+import { useState, useEffect } from 'react';
+import { useAuthStore, setNavigate } from '../../store/authStore';
+import { useNavigate } from 'react-router-dom';
 import { RiLogoutCircleLine } from "react-icons/ri";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
+  const navigate = useNavigate();
   const logout = useAuthStore((state) => state.logout);
+
+  // Navigate fonksiyonunu store'a set et
+  useEffect(() => {
+    setNavigate(navigate);
+  }, [navigate]);
 
   const menuItems = {
     dashboard: 'Dashboard',
@@ -21,9 +27,10 @@ const Header = () => {
     'cash-registers': 'Kasa Kayıtları',
   };
 
-
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
+    // Logout fonksiyonu içinde navigate yapılıyor, ama burada da güvenlik için
+    navigate('/login');
   };
 
 

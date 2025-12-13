@@ -1,6 +1,12 @@
 import { create } from "zustand";
 import http from "../api/http";
 
+// Navigate fonksiyonu için helper
+let navigateFunction: ((path: string) => void) | null = null;
+export const setNavigate = (navigate: (path: string) => void) => {
+  navigateFunction = navigate;
+};
+
 interface User {
   id: number;
   name: string;
@@ -67,6 +73,14 @@ export const useAuthStore = create<AuthState>((set) => ({
     delete http.defaults.headers.common["Authorization"];
 
     set({ user: null, token: null });
+    
+    // Login sayfasına yönlendir
+    if (navigateFunction) {
+      navigateFunction("/login");
+    } else {
+      // Fallback: window.location kullan
+      window.location.href = "/login";
+    }
   },
 
   hydrate: async () => {
