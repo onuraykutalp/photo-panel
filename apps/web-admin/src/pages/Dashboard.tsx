@@ -35,7 +35,7 @@ const getPhotoUrl = (filePath: string) => {
 const formatCurrency = (amount: number) => {
   return new Intl.NumberFormat('tr-TR', {
     style: 'currency',
-    currency: 'TRY',
+    currency: 'EUR',
     minimumFractionDigits: 2,
   }).format(amount);
 };

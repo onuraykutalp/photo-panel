@@ -28,9 +28,9 @@ const Header = () => {
 
 
   return (
-    <header className="bg-gradient-to-r from-blue-600 to-indigo-600 shadow sticky top-0 z-50">
+    <header className="bg-gradient-to-r from-[#434E78] to-[#607B8F] shadow sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
-        <h1 className="text-2xl font-bold text-white">Photo Panel</h1>
+        <img src="/logo.png" alt="Logo" className="w-auto h-20 mt-3" />
 
         {/* Desktop Menu */}
         <nav className="hidden md:flex space-x-4 items-center">
