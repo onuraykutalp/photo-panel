@@ -21,9 +21,21 @@ const prisma = new PrismaClient();
 const app = express();
 
 // 1) CORS en üstte VE TEK KERE olmalı
+const allowedOrigins = [
+  "http://localhost:5173", // Development
+  process.env.FRONTEND_URL, // Production frontend URL
+].filter(Boolean) as string[]; // undefined değerleri filtrele
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: (origin, callback) => {
+      // Origin yoksa (mobile app, Postman, vb.) veya allowedOrigins'te varsa izin ver
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("CORS policy: Not allowed by CORS"));
+      }
+    },
     credentials: true,
   })
 );

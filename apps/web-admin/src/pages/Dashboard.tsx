@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuthStore } from "../store/authStore";
 import http from "../api/http";
-
-const API_URL = "http://localhost:4000";
+import { getPhotoUrl } from "../config/api";
 
 interface DashboardStatistics {
   totalUsers: number;
@@ -26,11 +25,6 @@ interface DashboardData {
     printedPhotos: any[];
   };
 }
-
-const getPhotoUrl = (filePath: string) => {
-  if (/^https?:\/\//.test(filePath)) return filePath;
-  return `${API_URL}${filePath.startsWith("/") ? "" : "/"}${filePath}`;
-};
 
 const formatCurrency = (amount: number) => {
   return new Intl.NumberFormat('tr-TR', {
